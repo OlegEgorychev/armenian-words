@@ -9,6 +9,20 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.0] — 2026-12-02
+
+### Added
+- **⌨️ Keyboard trainer** — a new tab that teaches where Armenian letters are on the keyboard: Explore, Find the key, Blind find, Type the word, Type the translation. Sessions of 10 / 20 / 40, result screen with accuracy, letters per minute and the 3 weakest letters; stats card with a heat map of the keyboard.
+- Works with a physical keyboard through `KeyboardEvent.code`, so the Armenian layout does not need to be installed; fully usable by touch on phones (no system keyboard).
+- `keyboards.json`: Armenian Phonetic (Windows) layout generated from Unicode CLDR (release-42) by `tools/cldr2json.py`. The format allows more layouts; a layout selector appears when there is more than one.
+- Letters you miss or find slowly come up more often. After 2 mistakes the row is highlighted, after 3 the key.
+- "Type the translation" counts as a word repetition (a due word gets the Review step; a word that is not learned yet counts as the Writing exercise).
+- New progress fields `S.kb` (per-letter stats), `S.kbSet`, `S.kbBest`. Written once per session, synced letter by letter. Old exports import with `S.kb` empty.
+
+### Changed
+- The Review step (level up / down) is now one shared function `reviewStep()`, used by Review, the daily lesson and the Keyboard trainer.
+- Roadmap: "emoji for words" moved from 0.6.0 to 0.7.0.
+
 ## [0.5.11] — 2026-11-26
 
 ### Added

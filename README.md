@@ -1,6 +1,6 @@
 # Բառեր — Armenian words trainer
 
-A small web app for learning Armenian vocabulary, inspired by LinguaLeo and Duolingo. It is one `index.html` file plus the dictionary `words.json`, with no build step and no dependencies, and it works in any browser on phone or desktop. It can be installed on the home screen and works offline.
+A small web app for learning Armenian vocabulary, inspired by LinguaLeo and Duolingo. It is one `index.html` file plus the dictionary `words.json` and the keyboard layouts `keyboards.json`, with no build step and no dependencies, and it works in any browser on phone or desktop. It can be installed on the home screen and works offline.
 
 **Open the app:** https://olegegorychev.github.io/armenian-words/
 
@@ -24,6 +24,38 @@ The interface is available in **English and Russian**. Use the RU / EN button in
 | 💪 Tricky words | only the words marked *Struggling*: up to 10, two different exercises each |
 
 A word counts as **learned** once it is answered correctly on the first try in all five core exercises. After that it moves into spaced-repetition review.
+
+## ⌨️ Keyboard trainer
+
+The **Keyboard** tab (bottom bar) teaches where the Armenian letters are, so you can type without looking. It goes from one letter to whole words:
+
+| Exercise | What happens |
+|---|---|
+| 🔍 Explore | press or tap any key: the letter big, its name and sound (audio if your device has an Armenian voice), the Shift character. No scoring |
+| 🎯 Find the key | a letter on the screen, press its key. A wrong key flashes red; after 2 mistakes the row lights up, after 3 the key itself. Letters you miss or find slowly come up more often |
+| 🙈 Blind find | the same, but the keys have no labels |
+| ⌨️ Type the word | an Armenian word (short, frequent words first), typed letter by letter; a wrong key flashes and does not move on. The translation appears when the word is done |
+| 💬 Type the translation | the RU/EN translation, you type the Armenian word. **Counts as a word repetition**: a due word gets the same step as in Review (≤ 1 wrong key = correct), a word that is not learned yet counts as the Writing exercise. "Show the word" if you don't know it |
+
+- Drills use only your **learned letters** (setting: "All 39"). If they make fewer than 5 suitable words, the typing drills explain this and show which letters to learn next.
+- Sessions of 10 / 20 / 40 items; the result screen shows accuracy, letters per minute and the 3 weakest letters.
+- Settings: key labels (all / learned only / none), Latin letter in the key corner.
+- The Keyboard tab shows overall accuracy, best letters-per-minute and a **heat map** of the keyboard (green = confident, red = weak).
+- **Works without the Armenian layout installed:** a physical keyboard is read by `KeyboardEvent.code` (the key's position), so an English layout is fine. On phones you tap the on-screen keys; no text field is used, so the system keyboard never opens.
+- **Special cases:** `ու` is two keys (ո = W, then ւ = U; ւ is also on 6). `և` has its own key, 7. Armenian marks are in Explore only: full stop `։` = Shift + `;`, `՝` = `` ` ``, `՛` = `'`, `՞` = Shift + `/`, and `.` gives `․` (միջակետ).
+
+**Progress.** Per-letter stats are stored in `S.kb` (`{n: correct presses, e: wrong presses, rt: average ms, d: last practised}`), settings in `S.kbSet`, the best speed in `S.kbBest`. They are written once at the end of a session (not on every key press) and synced letter by letter like words. Old exports without these fields import fine. XP counts toward the daily goal and streak. Balance numbers (`KB_XP`, `KB_MIN_WORDS`, `KB_MAX_WORD`, `KB_OK_SLIPS`, `KB_HINT_ROW`, `KB_HINT_KEY`…) are at the top of the *Keyboard trainer* block in `index.html`.
+
+### Layout source and adding a layout
+
+The default layout is **Armenian Phonetic (Windows)**, taken from Unicode CLDR: [`keyboards/windows/hy-t-k0-windows-phonetic.xml` (release-42)](https://github.com/unicode-org/cldr/blob/release-42/keyboards/windows/hy-t-k0-windows-phonetic.xml). Note: the macOS "Armenian – HM QWERTY" layout is different (e.g. J = ձ, Y = յ, Q = ճ on macOS).
+
+Layouts live in `keyboards.json` (`layouts` array: `id`, `name` RU/EN, `source`, `rows` = key codes as drawn, `keys` = `{code, iso, lo, up}`). To add one:
+
+1. Take an authoritative CLDR keyboard file (older CLDR releases have `keyboards/windows|osx|android/…`).
+2. `python3 tools/cldr2json.py <file.xml> keys.json` — converts it into the `keys` list.
+3. Add a new entry to `layouts` with a unique `id`, `name`, `source` and `rows`, then bump `APP_VERSION`.
+   With more than one layout a "Layout" selector appears in the Keyboard settings.
 
 ## Word statuses and the mistake limit
 
@@ -140,13 +172,13 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.5.11** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.0** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|
 | 0.5.0 | Baseline | everything built before versioning |
-| **0.6.0** | Every day | ✅ Daily lesson · ✅ dictionary moved to `words.json` (2000 words) · ✅ Enter without an answer = "I don't know" · ✅ PWA (install + offline) · emoji for words |
-| **0.7.0** | Memory and sound | smart spaced repetition (FSRS/SM-2) · recorded mp3 audio · listening exercise · stats · ✅ word statuses and "hard words" |
+| **0.6.0** | Every day | ✅ Daily lesson · ✅ dictionary moved to `words.json` (2000 words) · ✅ Enter without an answer = "I don't know" · ✅ PWA (install + offline) · ✅ Keyboard trainer |
+| **0.7.0** | Memory and sound | emoji for words (moved from 0.6.0) · smart spaced repetition (FSRS/SM-2) · recorded mp3 audio · listening exercise · stats · ✅ word statuses and "hard words" |
 | **0.8.0** | Everywhere | ✅ cloud sync (Google sign-in) · reminders (push) · own words: edit + RU/EN · CSV/Anki import · topics for life in Yerevan |
 | **0.9.0** | Living language | phrases and short sentences · "Expressions" exercise · grammar mini-lessons · reading real signs |
 | **1.0.0** | Release | AI conversation practice · citizenship exam track · Android app in Google Play · promotion in Armenian communities |
