@@ -248,6 +248,27 @@ kbd{display:none;font:600 11px system-ui;border:1px solid var(--line);border-bot
 .flt{display:flex;flex-direction:column;gap:4px;margin-top:10px}
 .flt>.muted{font-size:12px}
 .flt .chip{padding:4px 10px;font-size:13px}
+/* keyboard trainer */
+.vkb{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.vrow{display:flex;justify-content:center;gap:3px}
+.vk{position:relative;flex:0 0 calc((100% - 36px)/13);max-width:44px;height:46px;padding:0;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:background .12s,border-color .12s}
+.vk .hy{font-size:clamp(15px,4.8vw,21px);font-weight:600;line-height:1}
+.vk.punct .hy{color:var(--muted)}
+.vk small{position:absolute;top:1px;left:3px;font:500 9px system-ui;color:var(--muted);opacity:.8}
+.vrow.hint .vk{border-color:var(--accent);background:var(--accent-soft)}
+.vk.tgt{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.vk.tgt .hy,.vk.tgt small{color:var(--accent-ink)}
+.vk.sel{background:var(--sel);border-color:var(--sel-b)}
+.vk.fl-ok{background:var(--ok-soft);border-color:var(--ok)}
+.vk.fl-bad{background:var(--bad-soft);border-color:var(--bad);animation:shake .3s}
+.vk.fl-sel{transform:translateY(2px)}
+.vk.down{transform:translateY(2px);border-bottom-width:1px}
+.kb-hint{text-align:center;min-height:20px;margin:0 0 2px;font-size:14px}
+.kb-info{text-align:center;display:flex;flex-direction:column;gap:4px}
+.kb-big{font-size:56px;font-weight:600;line-height:1.15}
+.ok-t{color:var(--ok)}
+.slot.curs{border-color:var(--accent)}
+.vk:active{background:var(--accent-soft)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;font-size:14px;max-width:90%;text-align:center}
 </style>
 </head>
@@ -756,7 +777,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",st_new:'new',st_learning:'learni
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.5.11';
+const APP_VERSION='0.6.0';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -771,7 +792,8 @@ const HARD_SHARE    = 0.3; // max share of Struggling words in a single-exercise
 const HARD_MAX      = 10;  // words in one "Tricky words" training
 const retryXP = x=>Math.floor(x/2);   // XP for a correct answer on a retry
 const MY='Мои слова';
-function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{}};}
+function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
+  kb:{},kbSet:{},kbBest:0};}   // kb* = Keyboard trainer (0.6.0): per-letter stats, settings, best letters per minute
 let S=defaults();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(defaults(),s);}catch(e){}
 if(!S.lang){let l='en';try{l=/^(ru|uk|be|kk|hy)/i.test(navigator.language||'')?'ru':'en';}catch(e){}S.lang=l;}
@@ -1198,7 +1220,7 @@ function addXP(n){const d=today();S.xp[d]=(S.xp[d]||0)+n;ses.xp+=n;}
 function setFlag(w,f,ok){
   const s=st(w.id);
   if(ok)s.f[f]=true;else s.f[f]=false;
-  if(s.lvl===0&&FLAGS.every(x=>s.f[x])){s.lvl=1;s.next=Date.now()+DAY;ses.learned.push(w);}
+  if(s.lvl===0&&FLAGS.every(x=>s.f[x])){s.lvl=1;s.next=Date.now()+DAY;if(ses)ses.learned.push(w);}
 }
 function answer(ok,extra){
   const tk=cur();
@@ -1262,14 +1284,14 @@ function next(){
   fb=null;ses.hint=false;ses.i++;
   if(ses.i>=ses.tasks.length)finish();else{render();const n=cur();if(n.t==='intro'&&hyVoice)say(n.w.hy);}
 }
+// one step of spaced repetition for a learned word: a mistake moves it one level down (not below 1), a clean answer one level up
+function reviewStep(s,bad){s.lvl=bad?Math.max(1,s.lvl-1):Math.min(s.lvl+1,IV.length-1);s.next=Date.now()+IV[s.lvl]*DAY;}
 function finish(){
   if(ses.kind==='review'||ses.kind==='daily'){
     for(const r of ses.res.values()){
       if(ses.kind==='daily'&&!ses.rev.has(r.w))continue;
       if(ses.dropped.includes(r.w))continue;   // already moved to lvl 1, due tomorrow
-      const s=st(r.w.id);
-      s.lvl=r.bad?Math.max(1,s.lvl-1):Math.min(s.lvl+1,IV.length-1);
-      s.next=Date.now()+IV[s.lvl]*DAY;
+      reviewStep(st(r.w.id),r.bad);
     }
   }
   // Struggling words: a mistake-free session counts towards clearing the status
@@ -1291,7 +1313,7 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
 function langBtn(){return `<button class="pill" onclick="A.lang()" title="Language / Язык">${S.lang==='en'?'🇬🇧 EN':'🇷🇺 RU'}</button>`;}
 function navHtml(){
   const b=(k,i,n)=>`<button class="${screen===k?'on':''}" onclick="A.go('${k}')"><i>${i}</i>${n}</button>`;
-  return `<nav>${b('home','🏋️',t('exercises'))}${b('dict','📖',t('dict'))}${b('abc','Աա',t('alphabet'))}</nav>`;
+  return `<nav>${b('home','🏋️',t('exercises'))}${b('dict','📖',t('dict'))}${b('abc','Աա',t('alphabet'))}${b('kb','⌨️',t('kbTab'))}</nav>`;
 }
 function topBar(title,sub,extra){return `<div class="top"><div class="logo">${title}<small>${sub}</small></div><div style="display:flex;gap:8px">${extra||''}${accBtn()}${langBtn()}</div></div>`;}
 function loadScreen(){
@@ -1313,6 +1335,9 @@ function render(){
   else if(screen==='session')rSession();
   else if(screen==='end')rEnd();
   else if(screen==='lsetup')rLetSetup();
+  else if(screen==='kb')rKb();
+  else if(screen==='kbs')rKbS();
+  else if(screen==='kbe')rKbE();
 }
 function letterProgress(sc,dim){
   const K=new Set(knownList(sc)),n=ABC.length,k=K.size;
@@ -1799,6 +1824,350 @@ window.addEventListener('keydown',e=>{
     if(e.key.length===1&&isHy(e.key.toLowerCase())){e.preventDefault();A.key(e.key.toLowerCase());}
   }
 },true);
+/* ================= KEYBOARD TRAINER (0.6.0) =================
+   How it works, in plain words:
+   - keyboards.json says which Armenian letter is on which physical key (one entry per layout).
+     It is generated from Unicode CLDR data by tools/cldr2json.py, not written by hand.
+   - A physical keyboard is read through event.code (the key's position, e.g. "KeyA"), not event.key,
+     so the trainer works even if the Armenian layout is not installed in the operating system.
+   - Tapping a key on the screen counts as pressing it. There are no text fields, so a phone never opens its own keyboard.
+   - Stats per letter: S.kb[letter] = {n: correct presses, e: wrong presses, rt: average time to find it (ms), d: last practised}.
+     They are kept in the session and written into S once, at the end (or when you leave), not on every key press,
+     so cloud sync stays far inside the free Firebase limits.
+   - XP goes into S.xp of today, like every other training, so it counts toward the goal and the day streak. */
+const KB_XP={find:1,blind:1,word:2,trans:3};   // XP per item done without mistakes (half, rounded down, with mistakes)
+const KB_LENS=[10,20,40];
+const KB_MIN_WORDS=5;     // fewer words than this with the chosen letters → the typing drills explain why and do not start
+const KB_MAX_WORD=8;      // longest word (in letters) used in the typing drills
+const KB_WINDOW=40;       // typing drills take their words from this many shortest / most frequent words
+const KB_OK_SLIPS=1;      // "Type the translation": wrong keys still allowed for the word to count as a correct review
+const KB_HINT_ROW=2, KB_HINT_KEY=3;   // mistakes on one letter before its row / its key lights up
+const KB_MODES=[{k:'explore',ico:'🔍'},{k:'find',ico:'🎯'},{k:'blind',ico:'🙈'},{k:'word',ico:'⌨️'},{k:'trans',ico:'💬'}];
+let KBD=null,KBD_ERR=null,KS=null,kbFew=null,kbSel=null;
+// letter names (reformed Eastern Armenian), checked against en.wikipedia.org/wiki/Armenian_alphabet
+const LNAME={'ա':'այբ','բ':'բեն','գ':'գիմ','դ':'դա','ե':'եչ','զ':'զա','է':'է','ը':'ըթ','թ':'թո','ժ':'ժե','ի':'ինի','լ':'լյուն','խ':'խե','ծ':'ծա','կ':'կեն','հ':'հո',
+  'ձ':'ձա','ղ':'ղատ','ճ':'ճե','մ':'մեն','յ':'հի','ն':'նու','շ':'շա','ո':'ո','չ':'չա','պ':'պե','ջ':'ջե','ռ':'ռա','ս':'սե','վ':'վեվ','տ':'տյուն','ր':'րե',
+  'ց':'ցո','ւ':'հյուն (վյուն)','ու':'ու','փ':'փյուր','ք':'քե','և':'և','օ':'օ','ֆ':'ֆե'};
+// what the non-letter characters of the layout are (Armenian marks follow their Unicode names)
+const KB_PUNCT={
+  '՝':['бут — короткая пауза, похож на запятую','“but” — a short pause, comma-like'],
+  '՜':['армянский восклицательный знак (ставится над гласной)','Armenian exclamation mark (written over a vowel)'],
+  '՛':['шешт — знак ударения (ставится над гласной)','emphasis mark (written over a vowel)'],
+  '՞':['армянский вопросительный знак (ставится над ударной гласной)','Armenian question mark (written over the stressed vowel)'],
+  '։':['армянская точка (վերջակետ)','Armenian full stop (վերջակետ)'],
+  '․':['միջակետ — одна точка, используется как двоеточие','միջակետ — one dot, used like a colon'],
+  ',':['запятая — такая же, как в русском','comma — the same as in English'],
+  '«':['кавычки «ёлочки»','quotation marks'],'»':['кавычки «ёлочки»','quotation marks'],
+  '—':['тире','dash'],'-':['дефис','hyphen']};
+const KB_LAT={Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'};
+const kbLat=c=>c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):(KB_LAT[c]||'');
+Object.assign(T.ru,{kbTab:'Клавиатура',kbSub:'клавиатура',
+  kbTr:{explore:['Изучить','Нажимай клавиши и смотри, где какая буква. Без оценок'],find:['Найди клавишу','Буква на экране — нажми её клавишу'],
+    blind:['Вслепую','Найди клавишу, когда на клавишах нет подписей'],word:['Напечатай слово','Армянское слово — набери его по буквам'],
+    trans:['Напечатай перевод','Перевод на экране — набери слово по-армянски. Засчитывается как повторение']},
+  kbLen:'Длина тренировки',kbLetters:'Буквы',kbSetKnown:'Выученные ({0})',kbSetAll:'Все 39',kbLab:'Подписи на клавишах',kbLabAll:'Все',kbLabKnown:'Только выученные',kbLabNone:'Без подписей',
+  kbLat:'Латинская буква в углу клавиши',kbLay:'Раскладка',kbSettings:'Настройки',kbStats:'Статистика',kbAccT:'Точность',kbBestT:'Лучшая скорость',kbLpmU:'букв/мин',kbPressed:'Нажатий',
+  kbHeat:'Зелёный — уверенно, жёлтый — так себе, красный — слабо, серый — мало данных.',kbNoStats:'Пока нет данных — пройди «Найди клавишу».',
+  kbLoading:'Загружаю раскладку…',kbLoadFail:'Не получилось загрузить раскладку (keyboards.json).',
+  kbNoLetters:'Нет выученных букв. Выучи несколько во вкладке «Алфавит» или включи «Все 39».',
+  kbFew:'Из выученных букв получается только {0} подходящих слов, а нужно хотя бы {1}. Выучи ещё буквы ({2}) или включи «Все 39».',kbFewNext:'следующие: {0}',
+  kbFindQ:'Найди клавишу',kbWordQ:'Напечатай слово',kbTransQ:'Напечатай по-армянски',kbTwoKeys:'две клавиши: сначала ո, потом ւ',kbLig:'лигатура «ев» — одна клавиша',
+  kbHintRow:'Подсказка: буква в подсвеченном ряду',kbHintKey:'Подсказка: вот эта клавиша',kbShow:'Показать слово',kbEnter:'Enter или пробел — дальше',
+  kbDoneT:'Тренировка завершена',kbWeak:'Над этими буквами стоит поработать',kbWeakNone:'Без ошибок 🎉',kbMiss:'ошибок: {0}',kbAvg:'≈{0} с',kbBack:'К клавиатуре',
+  kbTap:'Нажми любую клавишу — на экране или на настоящей клавиатуре.',kbKeyT:'Клавиша',kbShiftT:'С Shift',kbNameT:'Название',kbSoundT:'Звук',kbOther:'обычный символ',
+  kbNotesT:'Особые случаи',kbNoteU:'ու — две клавиши: сначала ո (W), потом ւ (U). ւ есть ещё на клавише 6. Сама по себе ւ почти не встречается — только в ու.',
+  kbNoteEv:'և (лигатура «ев») — отдельная клавиша 7. Заглавной формы нет: в начале предложения пишут Եվ.',
+  kbNotePunct:'Знаки: армянская точка ։ — Shift + ; · ՝ (бут) — клавиша ` · ՛ (ударение) — клавиша \' · ՞ (вопрос) — Shift + / · на клавише . стоит ․ (միջակետ). В тренировках букв знаков нет.',
+  kbNoteOS:'Армянскую раскладку в системе ставить не нужно: тренажёр смотрит, какая физическая клавиша нажата.',kbSrc:'Источник раскладки',
+  kbNew:'новое',kbWordsT:'Слова'});
+Object.assign(T.en,{kbTab:'Keyboard',kbSub:'keyboard',
+  kbTr:{explore:['Explore','Press keys and see which letter is where. No scoring'],find:['Find the key','A letter on the screen — press its key'],
+    blind:['Blind find','Find the key when the keys have no labels'],word:['Type the word','An Armenian word — type it letter by letter'],
+    trans:['Type the translation','A translation on the screen — type the Armenian word. Counts as a review']},
+  kbLen:'Session length',kbLetters:'Letters',kbSetKnown:'Learned ({0})',kbSetAll:'All 39',kbLab:'Key labels',kbLabAll:'All',kbLabKnown:'Learned only',kbLabNone:'None',
+  kbLat:'Latin letter in the key corner',kbLay:'Layout',kbSettings:'Settings',kbStats:'Stats',kbAccT:'Accuracy',kbBestT:'Best speed',kbLpmU:'letters/min',kbPressed:'Key presses',
+  kbHeat:'Green — confident, yellow — so-so, red — weak, grey — not enough data.',kbNoStats:'No data yet — try “Find the key”.',
+  kbLoading:'Loading the layout…',kbLoadFail:'Could not load the layout (keyboards.json).',
+  kbNoLetters:'No learned letters yet. Learn a few in the Alphabet tab or switch to “All 39”.',
+  kbFew:'Your learned letters make only {0} suitable words, at least {1} are needed. Learn more letters ({2}) or switch to “All 39”.',kbFewNext:'next: {0}',
+  kbFindQ:'Find the key',kbWordQ:'Type the word',kbTransQ:'Type it in Armenian',kbTwoKeys:'two keys: ո, then ւ',kbLig:'the “ev” ligature — one key',
+  kbHintRow:'Hint: the letter is in the highlighted row',kbHintKey:'Hint: this key',kbShow:'Show the word',kbEnter:'Enter or Space — continue',
+  kbDoneT:'Session complete',kbWeak:'Letters to work on',kbWeakNone:'No mistakes 🎉',kbMiss:'mistakes: {0}',kbAvg:'≈{0} s',kbBack:'Back to Keyboard',
+  kbTap:'Press any key — on the screen or on a real keyboard.',kbKeyT:'Key',kbShiftT:'With Shift',kbNameT:'Name',kbSoundT:'Sound',kbOther:'regular symbol',
+  kbNotesT:'Special cases',kbNoteU:'ու is two keys: first ո (W), then ւ (U). ւ is also on key 6. On its own ւ is almost never used — only inside ու.',
+  kbNoteEv:'և (the “ev” ligature) has its own key, 7. It has no capital form: a sentence starts with Եվ.',
+  kbNotePunct:'Marks: Armenian full stop ։ — Shift + ; · ՝ (but) — key ` · ՛ (emphasis) — key \' · ՞ (question) — Shift + / · key . gives ․ (միջակետ). Letter drills do not use marks.',
+  kbNoteOS:'You do not need the Armenian layout in your system: the trainer looks at which physical key is pressed.',kbSrc:'Layout source',
+  kbNew:'new',kbWordsT:'Words'});
+const kbName=k=>L().kbTr[k][0], kbDesc=k=>L().kbTr[k][1];
+
+/* ---- layout data ---- */
+function kbLoad(){
+  fetch('keyboards.json',{cache:'no-cache'})
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(j=>{if(!j||!Array.isArray(j.layouts)||!j.layouts.length)throw new Error('bad keyboards.json');KBD=j;if(/^kb/.test(screen))render();})
+    .catch(e=>{KBD_ERR=String(e&&e.message||e);if(/^kb/.test(screen))render();});
+}
+function kbCfg(){return Object.assign({lay:'phonetic',n:20,all:false,lab:'all',lat:true},S.kbSet||{});}
+function kbSetCfg(o){S.kbSet=Object.assign(kbCfg(),o);save();render();}
+// the current layout, with lookup tables built once: code → key, character → key codes, code → row
+function kbLay(){
+  if(!KBD)return null;
+  const l=KBD.layouts.find(x=>x.id===kbCfg().lay)||KBD.layouts[0];
+  if(!l._by){
+    l._by=new Map(l.keys.map(k=>[k.code,k]));l._of={};l._row={};
+    l.keys.forEach(k=>(l._of[k.lo]=l._of[k.lo]||[]).push(k.code));
+    for(const c in l._of)l._of[c].sort((a,b)=>(b.startsWith('Key')?1:0)-(a.startsWith('Key')?1:0));   // letter keys first: ւ is shown on U, 6 also works
+    l.rows.forEach((r,i)=>r.forEach(c=>l._row[c]=i));
+  }
+  return l;
+}
+// the key presses one letter needs: a list of steps, each step = the key codes that are accepted (the first one is shown)
+function kbSteps(u){const l=kbLay();return (u==='ու'?['ո','ւ']:[u]).map(c=>l._of[c]||[]);}
+// letters for the drills: learned printed letters, or all 39
+function kbLetters(){const all=ABC.map(a=>a[0]);if(kbCfg().all)return all;const K=knownSet();return all.filter(u=>K.has(u));}
+// stats of a letter: saved ones plus this session's (the session is written into S only at the end)
+function kbStat(u){const a=S.kb[u]||{n:0,e:0,rt:0,d:0},b=KS&&KS.acc[u];if(!b)return a;
+  const n=a.n+b.n;return {n,e:a.e+b.e,rt:n?(a.rt*a.n+b.rts)/n:0,d:Date.now()};}
+// how often a letter comes up: often wrong or slow → more often; never practised → often
+function kbWeight(u){const s=kbStat(u);if(!s.n)return 3;
+  return 1+6*s.e/(s.n+s.e)+Math.min(2,Math.max(0,(s.rt-800)/1000));}
+function kbPick(list,prev){
+  const w=list.map(u=>u===prev&&list.length>1?0:kbWeight(u)),tot=w.reduce((a,b)=>a+b,0);
+  let r=Math.random()*tot;for(let i=0;i<list.length;i++){r-=w[i];if(r<=0&&w[i])return list[i];}
+  return list.find(u=>u!==prev)||list[0];
+}
+// words for the typing drills: one word, up to KB_MAX_WORD letters, only the chosen letters; shortest and most frequent first
+function kbWords(){
+  const L_=kbLetters(),K=new Set(L_),lay=kbLay();
+  return memo('kbw',L_.slice().sort().join('')+'|'+lay.id,()=>allWords().filter(w=>!/[\s-]/.test(w.hy)&&w.hy===w.hy.toLowerCase()
+    &&units(w.hy).length<=KB_MAX_WORD&&wordOK(w,K)&&[...w.hy].every(c=>lay._of[c]))
+    .sort((a,b)=>units(a.hy).length-units(b.hy).length||(a.rank||1e9)-(b.rank||1e9)||a.i-b.i));
+}
+function kbFill(list,n,from){   // top the list up to n words, repeating if there are not enough
+  let c=list.slice(0,n);const rest=shuffle(from.filter(w=>!c.includes(w)));c=c.concat(rest.slice(0,n-c.length));
+  while(c.length<n&&from.length)c=c.concat(shuffle(from).slice(0,n-c.length));
+  return c;
+}
+function kbWordList(n){const ws=kbWords();return shuffle(kbFill([],n,ws.slice(0,Math.max(KB_WINDOW,n))));}
+// "Type the translation": due words first, then words you have already seen, then new ones
+function kbTransList(n){
+  const ws=kbWords(),set=new Set(ws);
+  const d=due().filter(w=>set.has(w)),seen=shuffle(ws.filter(w=>!d.includes(w)&&status(w)!=='new'));
+  const first=d.concat(seen).slice(0,n);
+  return shuffle(kbFill(first,n,ws.slice(0,Math.max(KB_WINDOW,n))));
+}
+
+/* ---- session ---- */
+function kbStart(mode){
+  const l=kbLay();if(!l)return;
+  const c=kbCfg(),letters=kbLetters();kbFew=null;
+  if(mode!=='explore'&&!letters.length)return toast(t('kbNoLetters'));
+  let words=null;
+  if(mode==='word'||mode==='trans'){const ws=kbWords();if(ws.length<KB_MIN_WORDS){kbFew=ws.length;render();return;}
+    words=mode==='word'?kbWordList(c.n):kbTransList(c.n);}
+  KS={mode,n:mode==='explore'?0:c.n,i:0,letters,words,acc:{},item:null,done:[],xp:0,active:0,keys:0,miss:0,saved:false};
+  kbSel=null;screen='kbs';
+  if(mode!=='explore')kbNext(true);
+  render();window.scrollTo(0,0);
+}
+function kbNext(silent){
+  if(!KS)return;
+  if(KS.i>=KS.n)return kbFinish();
+  KS.i++;
+  let it;
+  if(KS.mode==='find'||KS.mode==='blind'){const prev=KS.item&&KS.item.units[0];it={units:[kbPick(KS.letters,prev)]};}
+  else{const w=KS.words[KS.i-1];it={w,units:units(w.hy)};}
+  Object.assign(it,{ui:0,si:0,miss:0,totalMiss:0,t0:Date.now(),tu:Date.now(),done:false,revealed:false});
+  KS.item=it;
+  if(!silent)render();
+}
+function kbAcc(u){return KS.acc[u]||(KS.acc[u]={n:0,e:0,rts:0});}
+function kbPress(code){
+  if(!KS)return;
+  const lay=kbLay();if(!lay._by.has(code))return;
+  if(KS.mode==='explore'){kbSel=code;const k=lay._by.get(code);if(byL[k.lo])say(k.lo);render();kbFlash(code,'fl-sel');return;}
+  const it=KS.item;if(!it||it.done)return;
+  const u=it.units[it.ui],steps=kbSteps(u);
+  if(steps[it.si].includes(code)){
+    it.si++;KS.keys++;
+    if(it.si>=steps.length){   // the letter is done
+      const a=kbAcc(u);a.n++;a.rts+=Math.min(10000,Date.now()-it.tu);
+      it.ui++;it.si=0;it.miss=0;it.tu=Date.now();
+      if(it.ui>=it.units.length){kbItemDone();kbFlash(code,'fl-ok');return;}
+    }
+    render();kbFlash(code,'fl-ok');
+  }else{
+    kbAcc(u).e++;it.miss++;it.totalMiss++;KS.miss++;
+    render();kbFlash(code,'fl-bad');
+  }
+}
+function kbItemDone(){
+  const it=KS.item;it.done=true;
+  KS.active+=Math.min(Date.now()-it.t0,10000*it.units.length);   // a long pause does not ruin the speed
+  const x=KB_XP[KS.mode];KS.xp+=it.revealed?0:(it.totalMiss?retryXP(x):x);
+  KS.done.push(it);render();
+  if(KS.mode==='find'||KS.mode==='blind')setTimeout(()=>{if(KS&&KS.item===it&&screen==='kbs')kbNext();},280);
+  else if(hyVoice)say(it.w.hy);
+}
+function kbFlash(code,cls){const e=document.querySelector(`.vk[data-code="${code}"]`);if(!e)return;e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),cls==='fl-sel'?150:320);}
+// "Type the translation" goes through the normal word progress: a due word gets the same step as in Review,
+// a word that is not learned yet counts as the Writing exercise (setFlag), like in every other training
+function kbReview(w,bad){const s=st(w.id);if(!s.seen)s.seen=Date.now();
+  if(s.lvl>0){if(s.next<=Date.now())reviewStep(s,bad);}
+  else setFlag(w,'write',!bad);}
+function kbLpm(){const n=KS.done.reduce((a,it)=>a+it.units.length,0);return KS.active>0?Math.round(n/(KS.active/60000)):0;}
+// write the session into S — once per session
+function kbCommit(){
+  if(!KS||KS.saved||KS.mode==='explore')return;KS.saved=true;
+  const now=Date.now();let changed=false;
+  for(const u in KS.acc){const a=KS.acc[u];if(!a.n&&!a.e)continue;const s=S.kb[u]||{n:0,e:0,rt:0,d:0},n=s.n+a.n;
+    S.kb[u]={n,e:s.e+a.e,rt:n?Math.round((s.rt*s.n+a.rts)/n):0,d:now};changed=true;}
+  if(KS.xp){const d=today();S.xp[d]=(S.xp[d]||0)+KS.xp;changed=true;}
+  if(KS.mode==='trans')for(const it of KS.done){kbReview(it.w,it.revealed||it.totalMiss>KB_OK_SLIPS);changed=true;}
+  KS.lpm=kbLpm();
+  if(KS.done.length>=5&&KS.lpm>(S.kbBest||0)){S.kbBest=KS.lpm;KS.record=true;changed=true;}
+  if(changed)save();
+}
+function kbFinish(){kbCommit();screen='kbe';render();window.scrollTo(0,0);}
+function kbQuit(){kbCommit();KS=null;kbSel=null;screen='kb';render();}
+
+/* ---- on-screen keyboard (reusable) ----
+   o.lab: 'all' | 'learned' | 'none' (blind) | 'heat' (stats colours); o.tgt: code to highlight; o.row: row to highlight; o.sel: selected code */
+function kbHeatColor(u){const s=S.kb[u];if(!s||s.n+s.e<3)return '';
+  const acc=s.n/(s.n+s.e),q=Math.max(0,Math.min(1,(acc-.6)/.35))*.7+Math.max(0,Math.min(1,(2500-s.rt)/1700))*.3;
+  return `background:hsla(${Math.round(q*120)},70%,48%,.32)`;}
+function kbUnitOf(ch){return ch==='ւ'?'ու':ch;}   // ւ only lives inside ու
+function kbBoard(o){
+  const l=kbLay(),K=knownSet(),c=kbCfg();
+  return `<div class="vkb">${l.rows.map((r,ri)=>`<div class="vrow ${o.row===ri?'hint':''}">${r.map(code=>{
+    const k=l._by.get(code);if(!k)return '';
+    const isL=!!byL[kbUnitOf(k.lo)];
+    const show=o.lab==='all'||o.lab==='heat'||(o.lab==='learned'&&isL&&K.has(kbUnitOf(k.lo)));
+    const style=o.lab==='heat'&&isL?kbHeatColor(kbUnitOf(k.lo)):'';
+    return `<button class="vk ${isL?'':'punct'} ${o.tgt===code?'tgt':''} ${o.sel===code?'sel':''}" data-code="${code}" style="${style}" onpointerdown="A.kbTap(event,'${code}')" tabindex="-1" aria-label="${esc(k.lo)}">${show?`<span class="hy">${esc(k.lo)}</span>`:''}${c.lat&&o.lab!=='none'?`<small>${esc(kbLat(code))}</small>`:''}</button>`;}).join('')}</div>`).join('')}</div>`;
+}
+
+/* ---- screens ---- */
+function kbTotals(){let n=0,e=0;for(const u in S.kb){n+=S.kb[u].n||0;e+=S.kb[u].e||0;}return {n,e,acc:n+e?Math.round(n/(n+e)*100):0};}
+function rKb(){
+  const top=topBar('Ստեղնաշար',t('kbSub'));
+  if(!KBD){$app.innerHTML=`${top}<div class="card"><p class="muted">${KBD_ERR?t('kbLoadFail')+' '+esc(KBD_ERR):t('kbLoading')}</p>${KBD_ERR?`<button class="btn" style="width:100%" onclick="location.reload()">${t('retry')}</button>`:''}</div>${navHtml()}`;return;}
+  const c=kbCfg(),lay=kbLay(),nL=kbLetters().length,known=S.known.length,tot=kbTotals();
+  const seg=(cur,list,fn)=>`<div class="seg">${list.map(([v,l])=>`<button class="${cur===v?'on':''}" onclick="${fn}(${JSON.stringify(v).replace(/"/g,"'")})">${l}</button>`).join('')}</div>`;
+  const nl=nextLetters(4).map(x=>x.l).join(' ');
+  $app.innerHTML=`${top}
+  ${kbFew!==null?`<div class="card cta"><p style="margin:0 0 8px">${t('kbFew',kbFew,KB_MIN_WORDS,nl?t('kbFewNext',`<span class="hy">${esc(nl)}</span>`):'')}</p>
+    <div class="row-btns" style="margin:0"><button class="btn ghost" onclick="A.go('abc')">${t('goAbc')}</button><button class="btn" onclick="A.kbSet({all:true})">${t('kbSetAll')}</button></div></div>`:''}
+  <div class="grid">${KB_MODES.map((x,i)=>{const dim=x.k!=='explore'&&!nL;
+    return `<button class="tr-card ${i===0?'wide':''} ${dim?'dim':''}" onclick="A.kbStart('${x.k}')"><div class="ico">${x.ico}</div><b>${kbName(x.k)}</b><span>${kbDesc(x.k)}</span></button>`;}).join('')}</div>
+  <div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px;font-size:17px">${t('kbStats')}</h3>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:0 0 10px">
+      <div><b>${tot.n+tot.e?tot.acc+'%':'—'}</b><span>${t('kbAccT')}</span></div>
+      <div><b>${S.kbBest||'—'}</b><span>${t('kbBestT')}, ${t('kbLpmU')}</span></div>
+      <div><b>${tot.n+tot.e}</b><span>${t('kbPressed')}</span></div></div>
+    ${kbBoard({lab:'heat'})}
+    <p class="muted" style="margin:6px 0 0;font-size:13px">${tot.n+tot.e?t('kbHeat'):t('kbNoStats')}</p></div>
+  <div class="card"><h3 style="margin:0 0 10px;font-size:17px">${t('kbSettings')}</h3>
+    <div class="form">
+      <div class="muted">${t('kbLen')}<br>${seg(c.n,KB_LENS.map(n=>[n,String(n)]),'A.kbN')}</div>
+      <div class="muted">${t('kbLetters')}<br>${seg(c.all,[[false,t('kbSetKnown',known)],[true,t('kbSetAll')]],'A.kbAll')}</div>
+      <div class="muted">${t('kbLab')}<br>${seg(c.lab,[['all',t('kbLabAll')],['learned',t('kbLabKnown')],['none',t('kbLabNone')]],'A.kbLab')}</div>
+      <label class="switch" style="margin-top:4px"><span>${t('kbLat')}</span><input type="checkbox" ${c.lat?'checked':''} onchange="A.kbSet({lat:this.checked})"></label>
+      ${KBD.layouts.length>1?`<label class="muted">${t('kbLay')} <select onchange="A.kbSet({lay:this.value})">${KBD.layouts.map(x=>`<option value="${esc(x.id)}" ${x===lay?'selected':''}>${esc(x.name[S.lang]||x.name.en)}</option>`).join('')}</select></label>`
+        :`<p class="muted" style="margin:0">${t('kbLay')}: ${esc(lay.name[S.lang]||lay.name.en)}</p>`}
+    </div></div>
+  <div class="card"><h3 style="margin:0 0 8px;font-size:17px">${t('kbNotesT')}</h3>
+    <p class="muted" style="margin:0 0 6px">${t('kbNoteU')}</p><p class="muted" style="margin:0 0 6px">${t('kbNoteEv')}</p>
+    <p class="muted" style="margin:0 0 6px">${t('kbNotePunct')}</p><p class="muted" style="margin:0 0 6px">${t('kbNoteOS')}</p>
+    <p class="muted" style="margin:0;font-size:12px">${t('kbSrc')}: <a href="${esc(lay.source)}" target="_blank" rel="noopener">Unicode CLDR</a></p></div>
+  ${navHtml()}`;
+}
+function kbInfo(code){
+  const k=kbLay()._by.get(code);if(!k)return `<p class="muted" style="text-align:center">${t('kbTap')}</p>`;
+  const u=kbUnitOf(k.lo),a=byL[u],keyName=kbLat(code)||code;
+  if(a){
+    const note=k.lo==='ւ'||k.lo==='ո'?t('kbNoteU'):k.lo==='և'?t('kbNoteEv'):'';
+    return `<div class="kb-info"><div class="hy kb-big">${esc(k.up===k.lo?k.lo:k.up+' '+k.lo)}</div>
+      <div><b class="hy">${esc(LNAME[k.lo]||'')}</b> · ${esc(snd(a))}${k.lo==='ւ'?` · <span class="hy">ու</span>`:''}</div>
+      <div class="muted">${t('kbKeyT')}: <b>${esc(keyName)}</b>${k.up!==k.lo?` · ${t('kbShiftT')}: <span class="hy">${esc(k.up)}</span>`:''}</div>
+      ${note?`<p class="muted" style="margin:6px 0 0;font-size:13px">${note}</p>`:''}
+      ${hyVoice?`<div class="tools">${spk(k.lo)}</div>`:''}</div>`;
+  }
+  const d=ch=>{const p=KB_PUNCT[ch];return p?p[S.lang==='en'?1:0]:t('kbOther');};
+  return `<div class="kb-info"><div class="hy kb-big">${esc(k.lo)}${k.up!==k.lo?` <span class="muted">${esc(k.up)}</span>`:''}</div>
+    <div>${t('kbKeyT')}: <b>${esc(keyName)}</b></div>
+    <div class="muted"><span class="hy">${esc(k.lo)}</span> — ${esc(d(k.lo))}</div>
+    ${k.up!==k.lo?`<div class="muted">${t('kbShiftT')}: <span class="hy">${esc(k.up)}</span> — ${esc(d(k.up))}</div>`:''}</div>`;
+}
+function rKbS(){
+  if(!KS||!kbLay()){screen='kb';return render();}
+  const c=kbCfg(),top=`<div class="s-top"><button class="x" onclick="A.kbQuit()">✕</button><div class="bar"><i style="width:${KS.n?(KS.done.length/KS.n*100):0}%"></i></div><div class="xp">${KS.mode==='explore'?'':'+'+KS.xp}</div></div>`;
+  if(KS.mode==='explore'){
+    $app.innerHTML=`${top}<div class="q-label">${kbName('explore')}</div><div class="card" style="min-height:150px">${kbInfo(kbSel)}</div>${kbBoard({lab:'all',sel:kbSel})}`;
+    return;
+  }
+  const it=KS.item,u=it.units[Math.min(it.ui,it.units.length-1)],lay=kbLay();
+  const step=!it.done?kbSteps(u)[it.si]:null,code=step&&step[0];
+  const row=!it.done&&it.miss>=KB_HINT_ROW?lay._row[code]:undefined,tgt=!it.done&&it.miss>=KB_HINT_KEY?code:null;
+  const hint=it.done?'':it.miss>=KB_HINT_KEY?t('kbHintKey'):it.miss>=KB_HINT_ROW?t('kbHintRow'):'';
+  const lab=KS.mode==='blind'?'none':c.lab;
+  let body='';
+  if(KS.mode==='find'||KS.mode==='blind'){
+    const a=byL[u],note=u==='ու'?t('kbTwoKeys'):u==='և'?t('kbLig'):'';
+    body=`<div class="q-label">${t('kbFindQ')}</div>
+    <div class="prompt letter-q" style="padding:8px 0 4px"><div class="big hy ${it.done?'ok-t':''}">${esc(u)}</div>
+      <div class="sub">${esc(snd(a))}${note?` · ${note}`:''}</div></div>`;
+  }else{
+    const shown=KS.mode==='word'||it.revealed||it.done;
+    body=`<div class="q-label">${KS.mode==='word'?t('kbWordQ'):t('kbTransQ')}</div>
+    <div class="prompt" style="padding:6px 0 8px">
+      ${KS.mode==='trans'?`<div class="big">${esc(MEAN(it.w))}</div>`:''}
+      ${shown?`<div class="big hy" style="${KS.mode==='trans'?'font-size:22px;color:var(--muted)':''}">${esc(it.w.hy)}</div>`:''}
+      <div class="sub">${it.done?`[${esc(TR_(it.w))}]${KS.mode==='word'?' — '+esc(MEAN(it.w)):''}`:''}</div></div>
+    <div class="slots" style="margin:0 0 8px"><div class="slot-word">${it.units.map((x,i)=>`<div class="slot ${i<it.ui?'filled':''} ${i===it.ui&&!it.done?'curs':''}">${i<it.ui?esc(x):(i===it.ui&&it.si?'ո':'')}</div>`).join('')}</div></div>`;
+  }
+  const foot=it.done&&(KS.mode==='word'||KS.mode==='trans')
+    ?`<div class="row-btns">${hyVoice?`<button class="btn ghost" style="flex:0 0 64px" onclick="A.say('${esc(it.w.hy)}')">🔊</button>`:''}<button class="btn" onclick="A.kbNext()">${t('next')}</button></div><p class="muted" style="text-align:center;font-size:13px">${t('kbEnter')}</p>`
+    :(KS.mode==='trans'&&!it.revealed&&!it.done?`<div class="row-btns"><button class="btn ghost" onclick="A.kbShow()">${t('kbShow')}</button></div>`:'');
+  $app.innerHTML=`${top}${body}<p class="muted kb-hint">${hint}</p>${kbBoard({lab,row,tgt})}${foot}`;
+}
+function rKbE(){
+  if(!KS){screen='kb';return render();}
+  const acc=KS.keys+KS.miss?Math.round(KS.keys/(KS.keys+KS.miss)*100):100;
+  const weak=Object.entries(KS.acc).filter(([u,a])=>a.e>0).map(([u,a])=>({u,e:a.e,rt:a.n?a.rts/a.n:0,r:a.e/(a.n+a.e)}))
+    .sort((x,y)=>y.r-x.r||y.rt-x.rt).slice(0,3);
+  const words=KS.mode==='word'||KS.mode==='trans';
+  $app.innerHTML=`<div class="end"><div class="big">${acc>=90?'🎉':'💪'}</div><h1>${t('kbDoneT')}</h1>
+    <p class="muted">+${KS.xp} XP · ${t('today')} ${S.xp[today()]||0} / ${S.goal}</p>
+    <div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><b>${acc}%</b><span>${t('kbAccT')}</span></div><div><b>${KS.lpm||0}${KS.record?' 🏆':''}</b><span>${t('kbLpmU')}</span></div></div>
+    <div class="card" style="margin-top:16px;text-align:left"><b>${t('kbWeak')}</b>
+      ${weak.length?`<div class="next-l" style="margin-top:8px">${weak.map(x=>`<span><b>${esc(x.u)}</b> ${t('kbMiss',x.e)}${x.rt?' · '+t('kbAvg',(x.rt/1000).toFixed(1)):''}</span>`).join('')}</div>`:`<p class="muted" style="margin:6px 0 0">${t('kbWeakNone')}</p>`}</div>
+    ${words?`<ul class="res">${KS.done.map(it=>`<li><span>${it.revealed||it.totalMiss>KB_OK_SLIPS?'❌':'✅'}</span><div class="grow"><div><span class="hy">${esc(it.w.hy)}</span>${KS.mode==='trans'?sBadge(it.w):''}</div><small>[${esc(TR_(it.w))}] — ${esc(MEAN(it.w))}</small></div>${it.totalMiss?`<small>${t('kbMiss',it.totalMiss)}</small>`:''}</li>`).join('')}</ul>`:''}
+    <div class="row-btns"><button class="btn ghost" onclick="A.kbBack()">${t('kbBack')}</button><button class="btn" onclick="A.kbStart('${KS.mode}')">${t('again')}</button></div></div>`;
+}
+Object.assign(A,{
+  kbStart(m){kbStart(m);},
+  kbTap(e,code){e.preventDefault();kbPress(code);},
+  kbNext(){if(KS&&KS.item&&KS.item.done)kbNext();},
+  kbShow(){if(!KS||!KS.item||KS.item.done)return;KS.item.revealed=true;render();},
+  kbQuit,
+  kbBack(){KS=null;screen='kb';render();window.scrollTo(0,0);},
+  kbSet(o){if('all' in o)kbFew=null;kbSetCfg(o);},
+  kbN(n){kbSetCfg({n});},kbAll(v){kbFew=null;kbSetCfg({all:v});},kbLab(v){kbSetCfg({lab:v});},
+});
+// physical keyboard: event.code = the key's position, whatever layout the system uses
+window.addEventListener('keydown',e=>{
+  if(screen!=='kbs'||!KS||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Escape'){e.preventDefault();kbQuit();return;}
+  const it=KS.item;
+  if(it&&it.done&&(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')){e.preventDefault();if(!e.repeat)kbNext();return;}
+  const lay=kbLay();if(!lay||!lay._by.has(e.code))return;
+  e.preventDefault();if(e.repeat)return;
+  const el=document.querySelector(`.vk[data-code="${e.code}"]`);if(el){el.classList.add('down');setTimeout(()=>el.classList.remove('down'),120);}
+  kbPress(e.code);
+});
+
 /* ================= START ================= */
 // load words.json, merge it with RAW, then draw the app
 
@@ -1814,7 +2183,7 @@ window.addEventListener('keydown',e=>{
 const FB_CONFIG={apiKey:"AIzaSyDVfWy7grtiks49b-FzhFNM5ZmOHOaHHck",authDomain:"barev-c3b95.firebaseapp.com",projectId:"barev-c3b95",storageBucket:"barev-c3b95.firebasestorage.app",messagingSenderId:"660522976860",appId:"1:660522976860:web:c766ba59d8d1826c824899"};
 const FB_SDK='https://www.gstatic.com/firebasejs/13.4.0/';
 const SYNC_FLAG='hy-sync-on';
-const MAPS={w:'w',letters:'l',xp:'x'};
+const MAPS={w:'w',letters:'l',xp:'x',kb:'b'};   // b: keyboard stats per letter
 const SETS=['known','hknown'];   // learned letters: every letter is synced on its own
 const SCALARS=Object.keys(defaults()).filter(k=>!(k in MAPS)&&!SETS.includes(k)&&k!=='custom'&&k!=='u'&&k!=='lm');
 const SYNC={user:null,status:'off',err:'',last:0,timer:null,fb:null,busy:false,again:false,cloud:null};
@@ -1837,7 +2206,7 @@ function stamp(){const now=Date.now(),cur=entries(S);if(!S.u||typeof S.u!=='obje
 // merge two states piece by piece (a = this device, b = cloud)
 function mergeState(a,b){
   const ea=entries(a),eb=entries(b),ua=a.u||{},ub=b.u||{};
-  const out=Object.assign(defaults(),a,{w:{},letters:{},xp:{},custom:[],known:[],hknown:[],lm:{print:{},hand:{}},u:{}});
+  const out=Object.assign(defaults(),a,{w:{},letters:{},xp:{},kb:{},custom:[],known:[],hknown:[],lm:{print:{},hand:{}},u:{}});
   const keys=new Set([...Object.keys(ea),...Object.keys(eb),...Object.keys(ua),...Object.keys(ub)]);
   const order=[...Object.keys(ea),...Object.keys(eb)].filter(k=>k.startsWith('c:')||k.startsWith('K:'));
   const picked={};
@@ -1853,7 +2222,7 @@ function mergeState(a,b){
     if(v!==undefined)picked[k]=JSON.parse(v);
   });
   for(const k in picked){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
-    if(p==='w')out.w[id]=picked[k];else if(p==='l')out.letters[id]=picked[k];else if(p==='x')out.xp[id]=picked[k];
+    if(p==='w')out.w[id]=picked[k];else if(p==='l')out.letters[id]=picked[k];else if(p==='x')out.xp[id]=picked[k];else if(p==='b')out.kb[id]=picked[k];
     else if(p==='k')out[id]=picked[k];
     else if(p==='m'){const j=id.indexOf(':'),md=id.slice(0,j);if(out.lm[md])out.lm[md][id.slice(j+1)]=picked[k];}}
   const seen=new Set();order.forEach(k=>{if(!(k in picked)||seen.has(k))return;seen.add(k);
@@ -1928,7 +2297,7 @@ async function syncNow(manual){
   if(!SYNC.user)return;
   if(SYNC.busy){SYNC.again=true;return;}
   if(!navigator.onLine){setSync('offline');return;}
-  if(screen==='session'){clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>syncNow(false),15000);return;}   // never swap progress in the middle of a lesson
+  if(screen==='session'||screen==='kbs'){clearTimeout(SYNC.timer);SYNC.timer=setTimeout(()=>syncNow(false),15000);return;}   // never swap progress in the middle of a lesson
   SYNC.busy=true;clearTimeout(SYNC.timer);setSync('busy');
   try{const f=await fbLoad(),ref=f.fs.doc(f.db,'users',SYNC.user.uid);
     const snap=await f.fs.getDoc(ref);
@@ -1963,6 +2332,7 @@ function boot(){
     .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(j=>{mergeWords(j);READY=true;render();})
     .catch(e=>{LOAD_ERR=String(e&&e.message||e);render();});
+  kbLoad();
 }
 boot();
 // PWA: offline + install. The version in the address makes the cache refresh on every new APP_VERSION.
