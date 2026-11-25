@@ -1,0 +1,70 @@
+{
+ "_comment": "Keyboard layouts for the Keyboard trainer. Generated from Unicode CLDR keyboard data by tools/cldr2json.py, do not edit by hand. Source: https://github.com/unicode-org/cldr/blob/release-42/keyboards/windows/hy-t-k0-windows-phonetic.xml",
+ "format": "Each layout: id, name (ru/en), source URL, rows (KeyboardEvent.code values drawn left to right, top to bottom), keys (code, ISO position, lo = character without Shift, up = with Shift). A key can be in 'keys' but not in 'rows' (it is then hidden on screen but still works from a physical keyboard).",
+ "layouts": [
+  {
+   "id": "phonetic",
+   "name": {
+    "ru": "Армянская фонетическая (Windows)",
+    "en": "Armenian Phonetic (Windows)"
+   },
+   "source": "https://github.com/unicode-org/cldr/blob/release-42/keyboards/windows/hy-t-k0-windows-phonetic.xml",
+   "rows": [
+    ["Backquote","Digit1","Digit2","Digit3","Digit4","Digit5","Digit6","Digit7","Digit8","Digit9","Digit0","Minus","Equal"],
+    ["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP","BracketLeft","BracketRight","Backslash"],
+    ["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon","Quote"],
+    ["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash"]
+   ],
+   "keys": [
+    {"code": "Backquote", "iso": "E00", "lo": "՝", "up": "՜"},
+    {"code": "Digit1", "iso": "E01", "lo": "է", "up": "Է"},
+    {"code": "Digit2", "iso": "E02", "lo": "թ", "up": "Թ"},
+    {"code": "Digit3", "iso": "E03", "lo": "փ", "up": "Փ"},
+    {"code": "Digit4", "iso": "E04", "lo": "ձ", "up": "Ձ"},
+    {"code": "Digit5", "iso": "E05", "lo": "ջ", "up": "Ջ"},
+    {"code": "Digit6", "iso": "E06", "lo": "ւ", "up": "Ւ"},
+    {"code": "Digit7", "iso": "E07", "lo": "և", "up": "և"},
+    {"code": "Digit8", "iso": "E08", "lo": "ր", "up": "Ր"},
+    {"code": "Digit9", "iso": "E09", "lo": "չ", "up": "Չ"},
+    {"code": "Digit0", "iso": "E10", "lo": "ճ", "up": "Ճ"},
+    {"code": "Minus", "iso": "E11", "lo": "-", "up": "—"},
+    {"code": "Equal", "iso": "E12", "lo": "ժ", "up": "Ժ"},
+    {"code": "KeyQ", "iso": "D01", "lo": "ք", "up": "Ք"},
+    {"code": "KeyW", "iso": "D02", "lo": "ո", "up": "Ո"},
+    {"code": "KeyE", "iso": "D03", "lo": "ե", "up": "Ե"},
+    {"code": "KeyR", "iso": "D04", "lo": "ռ", "up": "Ռ"},
+    {"code": "KeyT", "iso": "D05", "lo": "տ", "up": "Տ"},
+    {"code": "KeyY", "iso": "D06", "lo": "ը", "up": "Ը"},
+    {"code": "KeyU", "iso": "D07", "lo": "ւ", "up": "Ւ"},
+    {"code": "KeyI", "iso": "D08", "lo": "ի", "up": "Ի"},
+    {"code": "KeyO", "iso": "D09", "lo": "օ", "up": "Օ"},
+    {"code": "KeyP", "iso": "D10", "lo": "պ", "up": "Պ"},
+    {"code": "BracketLeft", "iso": "D11", "lo": "խ", "up": "Խ"},
+    {"code": "BracketRight", "iso": "D12", "lo": "ծ", "up": "Ծ"},
+    {"code": "KeyA", "iso": "C01", "lo": "ա", "up": "Ա"},
+    {"code": "KeyS", "iso": "C02", "lo": "ս", "up": "Ս"},
+    {"code": "KeyD", "iso": "C03", "lo": "դ", "up": "Դ"},
+    {"code": "KeyF", "iso": "C04", "lo": "ֆ", "up": "Ֆ"},
+    {"code": "KeyG", "iso": "C05", "lo": "գ", "up": "Գ"},
+    {"code": "KeyH", "iso": "C06", "lo": "հ", "up": "Հ"},
+    {"code": "KeyJ", "iso": "C07", "lo": "յ", "up": "Յ"},
+    {"code": "KeyK", "iso": "C08", "lo": "կ", "up": "Կ"},
+    {"code": "KeyL", "iso": "C09", "lo": "լ", "up": "Լ"},
+    {"code": "Semicolon", "iso": "C10", "lo": ";", "up": "։"},
+    {"code": "Quote", "iso": "C11", "lo": "՛", "up": "\""},
+    {"code": "Backslash", "iso": "C12", "lo": "շ", "up": "Շ"},
+    {"code": "IntlBackslash", "iso": "B00", "lo": "»", "up": "«"},
+    {"code": "KeyZ", "iso": "B01", "lo": "զ", "up": "Զ"},
+    {"code": "KeyX", "iso": "B02", "lo": "ղ", "up": "Ղ"},
+    {"code": "KeyC", "iso": "B03", "lo": "ց", "up": "Ց"},
+    {"code": "KeyV", "iso": "B04", "lo": "վ", "up": "Վ"},
+    {"code": "KeyB", "iso": "B05", "lo": "բ", "up": "Բ"},
+    {"code": "KeyN", "iso": "B06", "lo": "ն", "up": "Ն"},
+    {"code": "KeyM", "iso": "B07", "lo": "մ", "up": "Մ"},
+    {"code": "Comma", "iso": "B08", "lo": ",", "up": "<"},
+    {"code": "Period", "iso": "B09", "lo": "․", "up": ">"},
+    {"code": "Slash", "iso": "B10", "lo": "/", "up": "՞"}
+   ]
+  }
+ ]
+}
