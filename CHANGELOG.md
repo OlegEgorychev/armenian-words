@@ -9,6 +9,17 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.4] — 2026-12-05
+
+### Added
+- **Daily goal presets:** Easy 10 XP, Regular 20, Serious 30, Intense 50, each with about how many minutes a day it takes. They replace the number field in Settings.
+- **"How much do you want to practise a day?"** card on top of the home screen for a new user. It disappears after a choice. It is a card, not a pop-up, so on a new device cloud sync can still bring your old goal in.
+- **Tap the goal ring** on the home screen to change the goal.
+
+### Changed
+- People who already practised keep their current goal and are not asked. A goal that is not one of the presets (for example 25 XP) keeps working until you pick a preset.
+- New synced setting `goalSet` (was the goal chosen).
+
 ## [0.6.3] — 2026-12-05
 
 ### Changed

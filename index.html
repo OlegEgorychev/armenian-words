@@ -97,6 +97,13 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .tr-card.wide span{color:#fff;opacity:.9}
 .tr-card.wide .cnt{background:rgba(255,255,255,.25);color:#fff}
 .minis{padding:6px 16px}
+button.ring{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gopt b{font-size:15px}.gopt span{font-weight:700;color:var(--accent)}.gopt small{color:var(--muted);font-size:12px}
+.gopt.on{border-color:var(--accent);background:var(--accent-soft)}
+.goal-ask{border:2px solid var(--accent)}
+.goal-ask>b{font-size:18px}.goal-ask p{margin:4px 0 0}
 .mini{display:block;width:100%;background:none;border:0;padding:10px 0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 .mini+.mini{border-top:1px solid var(--line)}
 .mini-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:15px}
@@ -754,7 +761,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
  f_avail:'🔓 Доступные',shown:'Показано {0} из {1}',showMore:'Показать ещё',
  orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',
- levelsT:'Частотный словарь',progressH:'Прогресс',wordSet:'Набор слов',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
+ levelsT:'Частотный словарь',goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
  setAside:'Отложим это слово, вернёмся к нему позже',noHard:'Трудных слов нет 🎉',hardLine:'Не выучено: {0}',hardGo:'Потренировать →',
@@ -814,7 +821,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
  f_avail:'🔓 Available',shown:'Showing {0} of {1}',showMore:'Show more',
  orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',
- levelsT:'Frequency dictionary',progressH:'Progress',wordSet:'Word set',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
+ levelsT:'Frequency dictionary',goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
  setAside:"Let's set this word aside for now",noHard:'No tricky words 🎉',hardLine:'Struggling: {0}',hardGo:'Practice →',
@@ -822,7 +829,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.3';
+const APP_VERSION='0.6.4';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -837,12 +844,15 @@ const HARD_SHARE    = 0.3; // max share of Struggling words in a single-exercise
 const HARD_MAX      = 10;  // words in one "Tricky words" training
 const retryXP = x=>Math.floor(x/2);   // XP for a correct answer on a retry
 const MY='Мои слова';
-function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
+function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
   kb:{},kbSet:{},kbBest:0};}   // kb* = Keyboard trainer (0.6.0): per-letter stats, settings, best letters per minute
 let S=defaults();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(defaults(),s);}catch(e){}
 if(!S.lang){let l='en';try{l=/^(ru|uk|be|kk|hy)/i.test(navigator.language||'')?'ru':'en';}catch(e){}S.lang=l;}
 if(Array.isArray(S.lettersOn)){S.sel=S.lettersOn;}delete S.lettersOn;
+// people who already practised before 0.6.4 are not asked about the goal: they keep the one they have
+function oldGoal(){if(!S.goalSet&&(Object.keys(S.xp||{}).length||(S.known||[]).length||S.goal!==30))S.goalSet=true;}
+oldGoal();
 function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   if(!(ses&&screen==='session'))syncSoon();}   // during a training the cloud copy is written once, at the end
 const L=()=>T[S.lang]||T.ru;
@@ -1432,6 +1442,7 @@ function rHome(){
   const noLetters=S.onlyKnown&&pool().length===0;   // nothing to train yet: the alphabet card stays on top as the first step
   $app.innerHTML=`
   ${topBar('Բառեր',t('appSub'))}
+  ${S.goalSet?'':goalAsk()}
   <div class="card">
     ${todayHero(xp,g)}
     <div class="stats">
@@ -1466,7 +1477,20 @@ function rHome(){
    One day counts toward the streak when it has any XP (same rule as before).
    The goal ring shows today's XP against S.goal; the week strip shows the last 7 days:
    goal met = filled flame, some XP = soft dot, nothing = empty, today = outlined. */
-const XP_PER_MIN=4;   // rough pace (~1.5 XP per task, ~20 s per task); only used for the "≈N min left" hint
+const XP_PER_MIN=4;
+// Daily goal presets (XP per day). Minutes shown next to each come from XP_PER_MIN.
+const GOALS=[{xp:10,k:'g_easy'},{xp:20,k:'g_normal'},{xp:30,k:'g_serious'},{xp:50,k:'g_intense'}];
+function goalBtns(){
+  return `<div class="gopts">${GOALS.map(g=>`<button class="gopt ${S.goalSet&&S.goal===g.xp?'on':''}" onclick="A.goal(${g.xp})"><b>${t(g.k)}</b><span>${g.xp} XP</span><small>${t('goalMin',minsLeft(g.xp))}</small></button>`).join('')}</div>
+  ${S.goalSet&&!GOALS.some(g=>g.xp===S.goal)?`<p class="muted" style="margin:8px 0 0">${t('goalCustom',S.goal)}</p>`:''}`;
+}
+// first run: a card on top of the home screen (not a pop-up, so cloud sync can still bring the old goal in)
+function goalAsk(){return `<div class="card goal-ask"><b>${t('goalQ')}</b><p class="muted">${t('goalQs')}</p>${goalBtns()}</div>`;}
+function goalPicker(){
+  document.querySelectorAll('.ov').forEach(e=>e.remove());
+  document.body.insertAdjacentHTML('beforeend',`<div class="ov" onclick="if(event.target===this)this.remove()"><div class="card"><b style="font-size:18px">${t('goalQ')}</b><p class="muted">${t('goalQs')}</p>${goalBtns()}
+    <button class="btn ghost" style="width:100%;margin-top:14px" onclick="this.closest('.ov').remove()">${t('close')}</button></div></div>`);
+}   // rough pace (~1.5 XP per task, ~20 s per task); only used for the "≈N min left" hint
 function plural(n,forms){if(S.lang==='en')return n===1?forms[0]:forms[1];const a=n%10,b=n%100;return a===1&&b!==11?forms[0]:a>=2&&a<=4&&(b<12||b>14)?forms[1]:forms[2];}
 function streakText(n){return `${n} ${plural(n,L().dayForms)} ${t('inARow')}`;}
 function minsLeft(rem){return Math.max(1,Math.ceil(rem/XP_PER_MIN));}
@@ -1481,10 +1505,10 @@ function todayHero(xp,g){
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;
     days.push({lab:fmt.format(d).replace('.','').slice(0,2),cls:(v>=g?'met':v?'some':'')+(i===0?' now':''),v});}
   return `<div class="hero">
-    <div class="ring ${p>=1?'full':''}" role="img" aria-label="${t('goal')}: ${xp} / ${g} XP">
+    <button class="ring ${p>=1?'full':''}" onclick="A.goalPick()" aria-label="${t('goal')}: ${xp} / ${g} XP. ${t('goalChange')}" title="${t('goalChange')}">
       <svg viewBox="0 0 92 92" width="92" height="92"><circle cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-from)}" data-c="${C}"/></svg>
       <div class="rv"><b>${xp}</b><small>/ ${g} XP</small></div>
-    </div>
+    </button>
     <div class="hero-t">
       <div class="streak ${st?'':'zero'} ${!xp&&st?'risk':''}"><span class="fl">🔥</span><b>${st}</b><span>${plural(st,L().dayForms)} ${t('inARow')}</span></div>
       <div class="hero-sub ${xp>=g?'ok':''}">${sub}</div>
@@ -1722,7 +1746,7 @@ function rDict(){
   <details class="card"><summary>${t('settings')}</summary>
     <div class="form" style="margin-top:12px">
       <div class="muted">${t('orderT')}<div class="seg" style="margin-left:8px;vertical-align:middle"><button class="${S.order!=='topic'?'on':''}" onclick="A.order('freq')">${t('orderFreq')}</button><button class="${S.order==='topic'?'on':''}" onclick="A.order('topic')">${t('orderTopic')}</button></div></div>
-      <label class="muted">${t('goalXp')} <input type="number" min="5" max="500" value="${S.goal}" onchange="A.goal(this.value)" style="width:90px;margin-left:8px"></label>
+      <div><div class="muted" style="margin-bottom:8px">${t('goalXp')}</div>${goalBtns()}</div>
       <button class="btn ghost" onclick="A.exp()">${t('exportB')}</button>
       <label class="btn ghost" style="text-align:center">${t('importF')}<input type="file" accept=".json" style="display:none" onchange="A.imp(this)"></label>
       <textarea id="io" rows="3" placeholder="${esc(t('ioPh'))}" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:12px monospace"></textarea>
@@ -1808,7 +1832,7 @@ function rAbc(){
 /* ================= ACTIONS ================= */
 let armed=null;
 function twice(k,msg){if(armed&&armed.k===k&&Date.now()-armed.t<4000){armed=null;return true;}armed={k,t:Date.now()};toast(msg);return false;}
-function loadJSON(txt){const d=JSON.parse(txt);if(!d||typeof d.w!=='object')throw 0;S=Object.assign(defaults(),d,{lang:d.lang||S.lang});ensureLM();dirty();save();toast(t('loaded'));render();}
+function loadJSON(txt){const d=JSON.parse(txt);if(!d||typeof d.w!=='object')throw 0;S=Object.assign(defaults(),d,{lang:d.lang||S.lang});oldGoal();ensureLM();dirty();save();toast(t('loaded'));render();}
 const A={
   acct(){screen='dict';accOpen=true;fb=null;render();const e=document.getElementById('acct');if(e)e.scrollIntoView({block:'start'});},
   signIn(){signIn();},
@@ -1868,7 +1892,8 @@ const A={
   del(id){if(!twice('del'+id,t('delAgain')))return;S.custom=S.custom.filter(c=>c.id!==id);dirty();delete S.w[id];if(!S.custom.length)S.themes=S.themes.filter(x=>x!==MY);save();render();},
   reset(id){delete S.w[id];save();rList();toast(t('wordReset'));},
   resetAll(){if(!twice('reset',t('resetAgain')))return;S.w={};S.xp={};S.letters={};S.lm={print:{},hand:{}};save();render();},
-  goal(v){S.goal=Math.max(5,Math.min(500,parseInt(v)||30));save();},
+  goal(v){S.goal=Math.max(5,Math.min(500,parseInt(v)||30));S.goalSet=true;ringShown=null;save();render();},
+  goalPick(){goalPicker();},
   exp(){const txt=JSON.stringify(S);
     try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='armenian-words-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();}catch(e){}
     try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>toast(t('copyField')));}catch(e){toast(t('copyField'));}
@@ -2430,7 +2455,7 @@ async function syncNow(manual){
     SYNC.cloud=snap.exists()?Object.assign(sumUp(remote||{}),{ts:snap.data().ts||0,v:snap.data().v||'?'}):{none:true};
     if(remote&&typeof remote.w==='object'){
       const before=JSON.stringify(S),lang=S.lang;
-      S=mergeState(S,remote);S.lang=lang||S.lang;ensureLM();
+      S=mergeState(S,remote);S.lang=lang||S.lang;oldGoal();ensureLM();
       SNAP=entries(S);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
       if(JSON.stringify(S)!==before){dirty();if(screen!=='session')render();}
     }
