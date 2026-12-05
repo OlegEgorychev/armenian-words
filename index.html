@@ -39,6 +39,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .goal-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+/* today's goal ring + day streak (home) */
+.hero{display:flex;gap:16px;align-items:center}
+.ring{position:relative;width:92px;height:92px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke:var(--line);stroke-width:9}
+.ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.3,1)}
+.ring.full .fg{stroke:var(--ok)}
+.ring .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring .rv b{font-size:24px}
+.ring .rv small{font-size:12px;color:var(--muted)}
+.hero-t{min-width:0}
+.streak{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.streak .fl{font-size:26px;align-self:center}
+.streak b{font-size:34px;line-height:1;color:var(--accent)}
+.streak span{font-weight:600}
+.streak.zero .fl{filter:grayscale(1);opacity:.45}
+.streak.zero b{color:var(--muted)}
+.streak.risk .fl{animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{opacity:.45;transform:scale(.9)}}
+.hero-sub{font-size:14px;color:var(--muted);margin-top:6px}
+.hero-sub.ok{color:var(--ok);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;text-align:center;font-size:11px;color:var(--muted)}
+.week i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 auto 3px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:14px}
+.week .some i{background:var(--accent-soft);border-color:var(--accent-soft)}
+.week .met i{background:var(--accent);border-color:var(--accent)}
+.week .now{color:var(--ink);font-weight:700}
+.week .now i{border-color:var(--accent);border-style:dashed}
+.week .now.met i{border-style:solid}
+/* goal + streak on the result screens */
+.goal-end{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:16px 0;text-align:left}
+.goal-end .bar>i{transition:width 1s cubic-bezier(.3,.7,.3,1)}
+.goal-end.done .bar>i{background:var(--ok)}
+.ge-msg{font-size:14px;color:var(--muted);margin-top:8px}
+.ge-msg .win{color:var(--ok)}
+.ge-streak{margin-top:8px;font-weight:600}
+.ge-streak.up{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ring .fg,.goal-end .bar>i{transition:none}.streak.risk .fl{animation:none}}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:14px}
@@ -654,7 +691,7 @@ const baseSnd = s => s.split(' ')[0];
 
 /* ================= I18N ================= */
 const T={
-ru:{appSub:'армянские слова',goal:'Цель на сегодня',st_new:'новые',st_learning:'изучаю',st_learned:'выучено',st_due:'повторить',
+ru:{appSub:'армянские слова',goal:'Цель на сегодня',dayForms:['день','дня','дней'],inARow:'подряд',weekL:'Последние 7 дней',goalLeft:'Ещё {0} XP до цели — примерно {1} мин',goalMet:'Цель на сегодня выполнена',goalOver:'Цель выполнена, и ещё +{0} XP сверху',goalHit:'🎉 Цель на сегодня выполнена!',streakRisk:'Позанимайся сегодня, чтобы не потерять серию (≈{0} мин)',streakStart:'Начни серию: всего ≈{0} мин сегодня',streakUp:'+1 день сегодня',st_new:'новые',st_learning:'изучаю',st_learned:'выучено',st_due:'повторить',
  themes:'Темы',all:'Все',exercises:'Тренировки',dict:'Словарь',alphabet:'Алфавит',lettersN:'букв',
  foot:'Слово считается выученным, когда пройдено во всех пяти тренировках (Слово→перевод, Перевод→слово, Чтение, Конструктор, Написание). Потом оно уходит в «Повторение».',
  tr:{brain:['Брейншторм','5 новых слов через все упражнения подряд: знакомство, выбор, чтение, сборка, написание'],
@@ -714,7 +751,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',s
  f_hard:'Не выучено',f_mastered:'Закреплено',
  setAside:'Отложим это слово, вернёмся к нему позже',noHard:'Трудных слов нет 🎉',hardLine:'Не выучено: {0}',hardGo:'Потренировать →',
  setAsideN:'Отложено',stubborn:'Сегодня слова упрямые. Они вернутся в следующий раз',close:'Закрыть'},
-en:{appSub:'Armenian words',goal:"Today's goal",st_new:'new',st_learning:'learning',st_learned:'learned',st_due:'to review',
+en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'in a row',weekL:'Last 7 days',goalLeft:'{0} XP to go — about {1} min',goalMet:"Today's goal is done",goalOver:'Goal done, plus {0} XP extra',goalHit:"🎉 Today's goal is done!",streakRisk:'Practise today to keep your streak (≈{0} min)',streakStart:'Start a streak: just ≈{0} min today',streakUp:'+1 day today',st_new:'new',st_learning:'learning',st_learned:'learned',st_due:'to review',
  themes:'Topics',all:'All',exercises:'Exercises',dict:'Dictionary',alphabet:'Alphabet',lettersN:'letters',
  foot:'A word counts as learned once you pass it in all five exercises (Word→translation, Translation→word, Reading, Builder, Writing). After that it moves to Review.',
  tr:{brain:['Brainstorm','5 new words through every exercise in a row: intro, choice, reading, building, writing'],
@@ -777,7 +814,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",st_new:'new',st_learning:'learni
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.0';
+const APP_VERSION='0.6.1';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1368,10 +1405,9 @@ function rHome(){
   const xp=S.xp[today()]||0,g=S.goal;
   const tc=th=>all.filter(w=>w.th===th).length;
   $app.innerHTML=`
-  ${topBar('Բառեր',t('appSub'),`<div class="pill">🔥 ${streak()}</div>`)}
+  ${topBar('Բառեր',t('appSub'))}
   <div class="card">
-    <div class="goal-row"><b>${t('goal')}</b><span class="muted">${xp} / ${g} XP ${xp>=g?'✅':''}</span></div>
-    <div class="bar"><i style="width:${Math.min(100,xp/g*100)}%"></i></div>
+    ${todayHero(xp,g)}
     <div class="stats">
       <div><b>${cnt.new}</b><span>${t('st_new')}</span></div>
       <div><b>${cnt.learning}</b><span>${t('st_learning')}</span></div>
@@ -1397,7 +1433,56 @@ function rHome(){
   <p class="muted" style="margin-top:16px">${t('foot')}</p>
   <a class="ver" href="https://github.com/OlegEgorychev/armenian-words/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v${APP_VERSION}</a>
   ${navHtml()}`;
+  growRing(Math.min(1,xp/g));
 }
+/* ---------- Today's goal + day streak ----------
+   One day counts toward the streak when it has any XP (same rule as before).
+   The goal ring shows today's XP against S.goal; the week strip shows the last 7 days:
+   goal met = filled flame, some XP = soft dot, nothing = empty, today = outlined. */
+const XP_PER_MIN=4;   // rough pace (~1.5 XP per task, ~20 s per task); only used for the "≈N min left" hint
+function plural(n,forms){if(S.lang==='en')return n===1?forms[0]:forms[1];const a=n%10,b=n%100;return a===1&&b!==11?forms[0]:a>=2&&a<=4&&(b<12||b>14)?forms[1]:forms[2];}
+function streakText(n){return `${n} ${plural(n,L().dayForms)} ${t('inARow')}`;}
+function minsLeft(rem){return Math.max(1,Math.ceil(rem/XP_PER_MIN));}
+let ringShown=null;   // last fill shown, so the ring grows from there when you come back from a training
+function todayHero(xp,g){
+  const p=Math.min(1,xp/g),C=2*Math.PI*40,st=streak(),rem=Math.max(0,g-xp);
+  const from=ringShown===null?p:ringShown;
+  const sub=xp>=g?(xp>g?t('goalOver',xp-g):t('goalMet'))
+    :xp?t('goalLeft',rem,minsLeft(rem))
+    :st?t('streakRisk',minsLeft(g)):t('streakStart',minsLeft(g));
+  const fmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{weekday:'short'});
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;
+    days.push({lab:fmt.format(d).replace('.','').slice(0,2),cls:(v>=g?'met':v?'some':'')+(i===0?' now':''),v});}
+  return `<div class="hero">
+    <div class="ring ${p>=1?'full':''}" role="img" aria-label="${t('goal')}: ${xp} / ${g} XP">
+      <svg viewBox="0 0 92 92" width="92" height="92"><circle cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-from)}" data-c="${C}"/></svg>
+      <div class="rv"><b>${xp}</b><small>/ ${g} XP</small></div>
+    </div>
+    <div class="hero-t">
+      <div class="streak ${st?'':'zero'} ${!xp&&st?'risk':''}"><span class="fl">🔥</span><b>${st}</b><span>${plural(st,L().dayForms)} ${t('inARow')}</span></div>
+      <div class="hero-sub ${xp>=g?'ok':''}">${sub}</div>
+    </div>
+  </div>
+  <div class="week" aria-label="${t('weekL')}">${days.map(d=>`<div class="${d.cls}" title="${d.v} XP"><i>${d.cls.includes('met')?'🔥':''}</i>${esc(d.lab)}</div>`).join('')}</div>`;
+}
+function growRing(p){
+  ringShown=p;const c=$app.querySelector('.ring .fg');if(!c)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=c.dataset.c*(1-p);}));
+}
+// goal + streak block for the result screens; gained = XP earned in the session that just ended
+function goalEnd(gained){
+  const g=S.goal,xp=S.xp[today()]||0,before=xp-gained,st=streak();
+  const msg=before<g&&xp>=g?`<b class="win">${t('goalHit')}</b>`
+    :xp<g?t('goalLeft',g-xp,minsLeft(g-xp)):t('goalOver',xp-g);
+  const ext=before<=0&&gained>0;   // first XP today: the streak grew
+  return `<div class="goal-end ${xp>=g?'done':''}">
+    <div class="goal-row"><b>${t('goal')}</b><span class="muted">${xp} / ${g} XP</span></div>
+    <div class="bar"><i style="width:${Math.min(100,before/g*100)}%" data-to="${Math.min(100,xp/g*100)}"></i></div>
+    <div class="ge-msg">${msg}</div>
+    <div class="ge-streak ${ext?'up':''}">🔥 ${streakText(st)}${ext?` · ${t('streakUp')}`:''}</div>
+  </div>`;
+}
+function growGoalEnd(){const i=$app.querySelector('.goal-end .bar>i');if(i)requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.width=i.dataset.to+'%';}));}
 // chips for level + part of speech; used on the home screen (practice) and in the dictionary
 function filterChips(lv,pf,onLvl,onPos){
   const c=(on,js,label)=>`<button class="chip ${on?'on':''}" onclick="${js}">${label}</button>`;
@@ -1534,7 +1619,8 @@ function rEnd(){
   $app.innerHTML=`<div class="end">
     <div class="big">${lettersMode||good>=r.length*.7?'🎉':'💪'}</div>
     <h1>${t('doneT')}</h1>
-    <p class="muted">+${ses.xp} XP · ${t('today')} ${S.xp[today()]||0} / ${S.goal}${ses.learned.length?` · ${t('learnedCount')}: ${ses.learned.length}`:''}${ses.dropped.length?` · ${t('setAsideN')}: ${ses.dropped.length}`:''}</p>
+    <p class="muted">+${ses.xp} XP${ses.learned.length?` · ${t('learnedCount')}: ${ses.learned.length}`:''}${ses.dropped.length?` · ${t('setAsideN')}: ${ses.dropped.length}`:''}</p>
+    ${goalEnd(ses.xp)}
     ${ses.dropped.length?`${allDropped?`<p>${t('stubborn')}</p>`:''}<div class="aside">${ses.dropped.map(w=>`<button class="hy" onclick="A.card('${esc(w.id)}')">${esc(w.hy)}</button>`).join('')}</div>`:''}
     ${lettersMode?lettersEnd():''}
     ${daily&&r.length>wr.length?lettersEnd():''}
@@ -1543,6 +1629,7 @@ function rEnd(){
       ${s.lvl>0?`<span class="badge">${t('lvl')} ${s.lvl}</span>`:dots(s)}</li>`;}).join('')}</ul>`}
     <div class="row-btns"><button class="btn ghost" onclick="A.go('home')">${t('home')}</button><button class="btn" onclick="A.start('${ses.kind}')">${t('again')}</button></div>
   </div>`;
+  growGoalEnd();
 }
 function lettersEnd(){
   const r=[...ses.res.values()].filter(x=>Array.isArray(x.w)),ok=r.filter(x=>!x.bad).length,gain=pool().length-ses.before;
@@ -2139,12 +2226,13 @@ function rKbE(){
     .sort((x,y)=>y.r-x.r||y.rt-x.rt).slice(0,3);
   const words=KS.mode==='word'||KS.mode==='trans';
   $app.innerHTML=`<div class="end"><div class="big">${acc>=90?'🎉':'💪'}</div><h1>${t('kbDoneT')}</h1>
-    <p class="muted">+${KS.xp} XP · ${t('today')} ${S.xp[today()]||0} / ${S.goal}</p>
+    <p class="muted">+${KS.xp} XP</p>${goalEnd(KS.xp)}
     <div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><b>${acc}%</b><span>${t('kbAccT')}</span></div><div><b>${KS.lpm||0}${KS.record?' 🏆':''}</b><span>${t('kbLpmU')}</span></div></div>
     <div class="card" style="margin-top:16px;text-align:left"><b>${t('kbWeak')}</b>
       ${weak.length?`<div class="next-l" style="margin-top:8px">${weak.map(x=>`<span><b>${esc(x.u)}</b> ${t('kbMiss',x.e)}${x.rt?' · '+t('kbAvg',(x.rt/1000).toFixed(1)):''}</span>`).join('')}</div>`:`<p class="muted" style="margin:6px 0 0">${t('kbWeakNone')}</p>`}</div>
     ${words?`<ul class="res">${KS.done.map(it=>`<li><span>${it.revealed||it.totalMiss>KB_OK_SLIPS?'❌':'✅'}</span><div class="grow"><div><span class="hy">${esc(it.w.hy)}</span>${KS.mode==='trans'?sBadge(it.w):''}</div><small>[${esc(TR_(it.w))}] — ${esc(MEAN(it.w))}</small></div>${it.totalMiss?`<small>${t('kbMiss',it.totalMiss)}</small>`:''}</li>`).join('')}</ul>`:''}
     <div class="row-btns"><button class="btn ghost" onclick="A.kbBack()">${t('kbBack')}</button><button class="btn" onclick="A.kbStart('${KS.mode}')">${t('again')}</button></div></div>`;
+  growGoalEnd();
 }
 Object.assign(A,{
   kbStart(m){kbStart(m);},

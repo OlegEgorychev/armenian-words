@@ -9,6 +9,16 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.1] — 2026-12-05
+
+### Added
+- **Today's goal ring and day streak on the home screen.** The top card now shows a ring that fills as you earn XP toward the daily goal, a big 🔥 streak counter ("4 days in a row") and a strip of the last 7 days (goal met = 🔥, some XP = soft dot, nothing = empty, today = dashed). Under the streak: how much is left ("18 XP to go — about 5 min"), "Practise today to keep your streak" when today has no XP yet, or "Goal done" when it's reached. The ring grows smoothly when you come back from a training.
+- **Goal and streak on the result screens** (all trainings and the Keyboard trainer): the goal bar grows from where it was to the new value, "🎉 Today's goal is done!" when this session crossed it, and "+1 day today" when the session started today's streak day.
+
+### Changed
+- The small 🔥 pill in the home top bar is replaced by the new card.
+- The streak rule is unchanged: a day counts when it has any XP.
+
 ## [0.6.0] — 2026-12-02
 
 ### Added

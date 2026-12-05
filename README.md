@@ -134,7 +134,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 
 - Transcription in Latin (English mode) or Cyrillic (Russian mode)
 - Add your own words (topic “My words”); their transcription is generated automatically
-- XP, daily goal and day streak 🔥
+- XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak when it has any XP. Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`.
 - On-screen Armenian keyboard with sound hints; a physical Armenian keyboard layout also works
 - Hotkeys: `1–5` pick an option · `Enter` continue / check · `Enter` with no answer = “I don't know” (also `Shift+Enter`) · `Tab` show transcription (translation in Dictation) · `→` next letter hint · `Backspace` delete
 - Audio playback if the system has an Armenian voice (many devices don't; the button is hidden then)
