@@ -116,7 +116,7 @@ The Alphabet tab works like [chev.me/armenian](https://chev.me/armenian/) by Ole
 
 **Print / Handwritten.** The Alphabet tab has two modes. *Handwritten* shows the school cursive forms (the way Armenian is written by hand), with its own quiz and its own progress. Both modes have a **✍️ Handwriting** button that opens the drawing exercise for the selected letters (or the next 5 unlearned ones).
 
-With **“Only words made of learned letters”** turned on (default), every word exercise except Review uses only words whose letters are all learned. The home screen shows which letters to learn next to unlock the most words, and the dictionary shows 🔒 with the missing letters.
+With **“Only words made of learned letters”** turned on (default), every word exercise except Review uses only words whose letters are all learned. The Alphabet tab shows which letters to learn next to unlock the most words (until you know any letters, this card sits on top of the home screen), and the dictionary shows 🔒 with the missing letters.
 
 ## Dictionary: 2000 most frequent words
 
@@ -124,7 +124,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 - every word has a **frequency rank** (1 = most frequent), a **part of speech** and a **level**: Top 500 / 1000 / 1500 / 2000
 - **new words come in frequency order** — the most useful words first. In Settings you can switch to "By topic"
 - **filters**: level and part of speech (nouns, verbs, adjectives, adverbs, pronouns, function words). On the home screen they apply to all exercises; the dictionary has its own filters and sorting (by frequency, A–Z, by topic). They combine with "Only words made of learned letters"
-- the home screen shows progress per level: "Top 500: 37 / 500 learned"
+- the Dictionary tab shows progress per level: "Top 500: 37 / 500 learned"; the home screen shows one line for the first level not finished yet
 - 15 topics from the original list are kept (basics, common words, family, food, home, city, nature, animals, body, numbers, colours & qualities, time, verbs, study & work, misc); new words are in the topic "Other words"
 - words appear early: with the 8 most frequent letters learned (ա ն ր ո ե ի մ ու) about 28 words are available, with 10 letters about 90, with 15 letters about 390, with 20 letters about 720
 
@@ -134,6 +134,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 
 - Transcription in Latin (English mode) or Cyrillic (Russian mode)
 - Add your own words (topic “My words”); their transcription is generated automatically
+- **Home screen order:** today's goal and streak → 🎯 Daily lesson (the one main button) → exercise tiles → a compact *Progress* block (alphabet and frequency dictionary, one line each; tap to open the full card) → *Word set* (topics, level, part of speech).
 - XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak when it has any XP. Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`.
 - On-screen Armenian keyboard with sound hints; a physical Armenian keyboard layout also works
 - Hotkeys: `1–5` pick an option · `Enter` continue / check · `Enter` with no answer = “I don't know” (also `Shift+Enter`) · `Tab` show transcription (translation in Dictation) · `→` next letter hint · `Backspace` delete

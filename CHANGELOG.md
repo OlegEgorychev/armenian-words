@@ -9,6 +9,15 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.3] — 2026-12-05
+
+### Changed
+- **New home screen order:** today's goal and streak → 🎯 Daily lesson → exercise tiles. The tiles are now right under the lesson instead of at the very bottom.
+- **One main button.** The Daily lesson is the only big coloured call to action; ⚡ Brainstorm is now a regular tile like the others.
+- **Compact progress block.** "Alphabet learned" and "Frequency dictionary" are one line with a bar each (letters learned and words available; the first frequency level not finished yet). Tap a line to open the full card.
+- The full "Alphabet learned" card (next letters to learn, "Only words made of learned letters" switch) moved to the top of the **Alphabet** tab; the full frequency card moved to the top of the **Dictionary** tab. While no letters are learned yet, the alphabet card still sits on top of the home screen as the first step.
+- Topics, level and part-of-speech filters are grouped under a new **Word set** heading below the tiles.
+
 ## [0.6.2] — 2026-12-05
 
 ### Fixed

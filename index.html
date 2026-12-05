@@ -96,6 +96,14 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .tr-card.wide{grid-column:span 2;background:linear-gradient(135deg,var(--accent),#D9622B);color:#fff;border:0}
 .tr-card.wide span{color:#fff;opacity:.9}
 .tr-card.wide .cnt{background:rgba(255,255,255,.25);color:#fff}
+.minis{padding:6px 16px}
+.mini{display:block;width:100%;background:none;border:0;padding:10px 0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.mini+.mini{border-top:1px solid var(--line)}
+.mini-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:15px}
+.mini-h span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini-h em{font-style:normal;margin-left:6px}
+.mini .lp-bar{height:8px}
+.mini-s{font-size:13px;color:var(--muted);margin-top:5px}
 .tr-card.dim{opacity:.5}
 .daily{width:100%;margin:0 0 14px;border:0;border-radius:var(--radius);padding:16px;text-align:left;color:#fff;background:linear-gradient(135deg,#2F7A5B,#3FA27A);display:flex;flex-direction:column;gap:6px;cursor:pointer}
 .daily:active{transform:scale(.99)}
@@ -746,7 +754,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
  f_avail:'🔓 Доступные',shown:'Показано {0} из {1}',showMore:'Показать ещё',
  orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',
- levelsT:'Частотный словарь',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
+ levelsT:'Частотный словарь',progressH:'Прогресс',wordSet:'Набор слов',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
  setAside:'Отложим это слово, вернёмся к нему позже',noHard:'Трудных слов нет 🎉',hardLine:'Не выучено: {0}',hardGo:'Потренировать →',
@@ -806,7 +814,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
  f_avail:'🔓 Available',shown:'Showing {0} of {1}',showMore:'Show more',
  orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',
- levelsT:'Frequency dictionary',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
+ levelsT:'Frequency dictionary',progressH:'Progress',wordSet:'Word set',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
  setAside:"Let's set this word aside for now",noHard:'No tricky words 🎉',hardLine:'Struggling: {0}',hardGo:'Practice →',
@@ -814,7 +822,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.2';
+const APP_VERSION='0.6.3';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1386,24 +1394,42 @@ function letterProgress(sc,dim){
     ${started?`<div class="lp-sub">${t('inProgress',started)}</div>`:''}
   </div>`;
 }
-function lettersCard(){
+function lettersCard(onAbc){   // onAbc: drawn on the Alphabet tab itself, so no "go to Alphabet" button
   const K=knownSet(),ok=pool().length,tot=themed().length,nl=nextLetters(4);
   const empty=S.onlyKnown&&ok===0;
   return `<div class="card ${empty?'cta':''}">
     <h3 style="margin:0 0 4px;font-size:17px">${t('abcProg')}</h3>
     ${letterProgress('print')}${letterProgress('hand',!S.hknown.length)}
     <div style="margin-top:12px;font-weight:600">${t('wordsAvail',S.onlyKnown?ok:tot,tot)}</div>
-    ${empty?`<p class="muted" style="margin:8px 0">${t('startAbc')}</p><button class="btn" style="width:100%" onclick="A.go('abc')">${t('goAbc')}</button>`:''}
+    ${empty?`<p class="muted" style="margin:8px 0">${t('startAbc')}</p>${onAbc?'':`<button class="btn" style="width:100%" onclick="A.go('abc')">${t('goAbc')}</button>`}`:''}
     ${S.onlyKnown&&nl.length?`<div class="muted" style="margin-top:10px">${t('nextLetters')} <small>${t('nextTap')}</small></div><div class="next-l">${nl.map(x=>`<button class="${S.sel.includes(x.l)?'on':''}" onclick="A.abcT('${x.l}')"><b>${esc(x.l)}</b> ${esc(snd(byL[x.l]))}${x.n?` · ${t('plusWords',x.n)}`:''}</button>`).join('')}</div>
     ${S.sel.length?`<button class="btn" style="width:100%;margin-top:10px" onclick="A.go('lsetup')">${t('trainPicked',S.sel.length)}</button>`:''}`:''}
     <label class="switch"><span>${t('onlyKnown')}</span><input type="checkbox" ${S.onlyKnown?'checked':''} onchange="A.only(this.checked)"></label>
   </div>`;
+}
+/* Compact progress rows on the home screen: one line + bar each, tap opens the full card
+   (alphabet card on the Alphabet tab, frequency levels on the Dictionary tab). */
+function miniRow(js,title,right,frac,sub){
+  return `<button class="mini" onclick="${js}"><div class="mini-h"><b>${title}</b><span>${right}<em>›</em></span></div>
+    <div class="lp-bar"><i class="kn" style="width:${Math.round(frac*1000)/10}%"></i></div>${sub?`<div class="mini-s">${sub}</div>`:''}</button>`;
+}
+function miniLetters(){
+  const n=ABC.length,k=knownList('print').length,h=S.hknown.length,ok=pool().length,tot=themed().length;
+  const sub=[t('wordsAvail',S.onlyKnown?ok:tot,tot),h?`${t('scHand')}: ${h}/${n}`:''].filter(Boolean).join(' · ');
+  return miniRow("A.go('abc')",t('abcProg'),`${k}/${n}`,k/n,sub);
+}
+function miniLevels(){
+  const learned=LEVELS.map(()=>0),total=LEVELS.map(()=>0);
+  BASE.forEach(w=>{if(!w.rank)return;const on=peek(w.id).lvl>0;LEVELS.forEach((n,i)=>{if(w.rank<=n){total[i]++;if(on)learned[i]++;}});});
+  let i=LEVELS.findIndex((n,j)=>total[j]&&learned[j]<total[j]);if(i<0)i=LEVELS.length-1;   // first level not finished yet
+  return miniRow("A.go('dict')",`${t('levelsT')} · ${t('levelRow',LEVELS[i])}`,`${learned[i]}/${total[i]}`,total[i]?learned[i]/total[i]:0,'');
 }
 function rHome(){
   const all=allWords(),cnt={new:0,learning:0,hard:0,learned:0,due:0,mastered:0};
   all.forEach(w=>cnt[status(w)]++);
   const xp=S.xp[today()]||0,g=S.goal;
   const tc=th=>all.filter(w=>w.th===th).length;
+  const noLetters=S.onlyKnown&&pool().length===0;   // nothing to train yet: the alphabet card stays on top as the first step
   $app.innerHTML=`
   ${topBar('Բառեր',t('appSub'))}
   <div class="card">
@@ -1416,20 +1442,21 @@ function rHome(){
     </div>
     ${cnt.hard?`<button class="hard-line" onclick="A.start('hard')">${t('hardLine',cnt.hard)}<span>${t('hardGo')}</span></button>`:''}
   </div>
+  ${noLetters?lettersCard():''}
   ${dailyCard()}
-  ${lettersCard()}
-  ${levelsCard()}
-  <h2>${t('themes')}</h2>
-  <div class="chips">
-    <button class="chip ${S.themes.length?'':'on'}" onclick="A.theme('')">${t('all')}<em>${all.length}</em></button>
-    ${themesAll().map(th=>`<button class="chip ${S.themes.includes(th)?'on':''}" onclick="A.theme('${esc(th)}')">${esc(themeName(th))}<em>${tc(th)}</em></button>`).join('')}
-  </div>
-  ${filterChips(S.lvlF,S.posF,'A.lvl','A.pos')}
   <h2>${t('exercises')}</h2>
   <div class="grid">
-    ${TR.map((x,i)=>{const n=available(x.k);return `<button class="tr-card ${i===0?'wide':''} ${n?'':'dim'}" onclick="${x.k==='letters'?"A.go('lsetup')":`A.start('${x.k}')`}">
+    ${TR.map(x=>{const n=available(x.k);return `<button class="tr-card ${n?'':'dim'}" onclick="${x.k==='letters'?"A.go('lsetup')":`A.start('${x.k}')`}">
       <span class="cnt">${x.k==='letters'?n+' '+t('lettersN'):n}</span><div class="ico">${x.ico}</div><b>${trName(x.k)}</b><span>${x.k==='hard'&&!n?t('noHard'):trDesc(x.k)}</span></button>`;}).join('')}
   </div>
+  <h2>${t('progressH')}</h2>
+  <div class="card minis">${noLetters?'':miniLetters()}${miniLevels()}</div>
+  <h2>${t('wordSet')}</h2>
+  <div class="flt"><span class="muted">${t('themes')}</span><div class="chips">
+    <button class="chip ${S.themes.length?'':'on'}" onclick="A.theme('')">${t('all')}<em>${all.length}</em></button>
+    ${themesAll().map(th=>`<button class="chip ${S.themes.includes(th)?'on':''}" onclick="A.theme('${esc(th)}')">${esc(themeName(th))}<em>${tc(th)}</em></button>`).join('')}
+  </div></div>
+  ${filterChips(S.lvlF,S.posF,'A.lvl','A.pos')}
   <p class="muted" style="margin-top:16px">${t('foot')}</p>
   <a class="ver" href="https://github.com/OlegEgorychev/armenian-words/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v${APP_VERSION}</a>
   ${navHtml()}`;
@@ -1678,6 +1705,7 @@ function setupPad(tk){
 function rDict(){
   $app.innerHTML=`
   ${topBar('Բառարան',t('dictSub'))}
+  ${levelsCard()}
   <details class="card"><summary>${t('addWord')}</summary>
     <div class="form" style="margin-top:12px">
       <input id="f-hy" class="hy" placeholder="${esc(t('phHy'))}" lang="hy">
@@ -1751,6 +1779,7 @@ function rAbc(){
   const glyph=a=>(S.abcUp?esc(a[1]):'')+(S.abcLo?`<span class="lo">${esc(a[0])}</span>`:'');
   $app.innerHTML=`${topBar('Այբուբեն',t('abcSub'))}
   <div class="seg" style="display:flex;margin-bottom:12px"><button style="flex:1;padding:10px" class="${hand?'':'on'}" onclick="A.script('print')">${t('scPrint')} <span class="hy">Աա</span></button><button style="flex:1;padding:10px" class="${hand?'on':''}" onclick="A.script('hand')">${t('scHand')} <span class="cur">Աա</span></button></div>
+  ${lettersCard(true)}
   <p class="muted" style="margin-top:0">${hand?t('noteHand'):t('abcNote')}</p>
   <div class="abc-ctl">
     <div class="seg"><button class="${S.abcSort==='freq'?'on':''}" onclick="A.abcSet('abcSort','freq')">${t('sortFreq')}</button><button class="${S.abcSort!=='freq'?'on':''}" onclick="A.abcSet('abcSort','alpha')">${t('sortAlpha')}</button></div>
