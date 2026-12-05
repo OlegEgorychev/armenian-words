@@ -9,6 +9,11 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.2] — 2026-12-05
+
+### Fixed
+- **Number keys 1–9 now pick an answer in every multiple-choice exercise even when the Armenian keyboard layout is on** (Reading, Word → translation, Translation → word, letter quiz). In the Armenian layout the top row types letters (1 = է, 2 = թ …), so the key was read as a letter and ignored. The app now looks at which key was pressed, not which character it typed. The number pad works too.
+
 ## [0.6.1] — 2026-12-05
 
 ### Added
