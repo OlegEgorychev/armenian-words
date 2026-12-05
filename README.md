@@ -82,6 +82,8 @@ Every word has a status, shown as a coloured badge in the dictionary (with a sta
 
 **How Struggling words come back:** up to 2 of them join each Brainstorm / daily lesson, they make up at most 30% of a single-exercise training, and the 💪 *Tricky words* training (also the "Struggling: N → Practice" line on the home screen) practises only them. **Two mistake-free sessions in a row** (or passing all five exercises) clear the status. The summary screen lists the words set aside; tap one to look at it calmly, without a test.
 
+**Letters follow the same mistake limit** (letter quiz, handwriting, letters in the daily lesson): a missed letter question comes back 3 tasks later, 2 mistakes on the same question remove it, 3 mistakes on one letter set it aside until the next session. Nothing is saved for a set-aside letter (no Struggling status); its mistakes already lowered its mastery.
+
 All balance numbers (`MISS_PER_TASK`, `MISS_PER_WORD`, `RETRY_GAP`, `BUILD_SLIPS`, `HARD_EXIT`, `HARD_IN_NEW`, `HARD_SHARE`, `HARD_MAX`, `retryXP`) are in one block at the top of the script in `index.html`. New fields per word (`seen`, `hard`, `hardAt`, `okSes`) are added on first use, so old progress and old exports keep working. Letter exercises are not affected.
 
 ## Letter mastery (fill on the alphabet cards)

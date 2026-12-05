@@ -764,7 +764,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  levelsT:'Частотный словарь',goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
- setAside:'Отложим это слово, вернёмся к нему позже',noHard:'Трудных слов нет 🎉',hardLine:'Не выучено: {0}',hardGo:'Потренировать →',
+ setAside:'Отложим это слово, вернёмся к нему позже',setAsideL:'Отложим эту букву до следующего раза',lettersAside:'Отложено букв: {0}. Вернёмся к ним в следующий раз',noHard:'Трудных слов нет 🎉',hardLine:'Не выучено: {0}',hardGo:'Потренировать →',
  setAsideN:'Отложено',stubborn:'Сегодня слова упрямые. Они вернутся в следующий раз',close:'Закрыть'},
 en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'in a row',weekL:'Last 7 days',goalLeft:'{0} XP to go — about {1} min',goalMet:"Today's goal is done",goalOver:'Goal done, plus {0} XP extra',goalHit:"🎉 Today's goal is done!",streakRisk:'Practise today to keep your streak (≈{0} min)',streakStart:'Start a streak: just ≈{0} min today',streakUp:'+1 day today',st_new:'new',st_learning:'learning',st_learned:'learned',st_due:'to review',
  themes:'Topics',all:'All',exercises:'Exercises',dict:'Dictionary',alphabet:'Alphabet',lettersN:'letters',
@@ -824,12 +824,12 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  levelsT:'Frequency dictionary',goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
- setAside:"Let's set this word aside for now",noHard:'No tricky words 🎉',hardLine:'Struggling: {0}',hardGo:'Practice →',
+ setAside:"Let's set this word aside for now",setAsideL:"Let's set this letter aside until next time",lettersAside:"Letters set aside: {0}. We'll come back to them next time",noHard:'No tricky words 🎉',hardLine:'Struggling: {0}',hardGo:'Practice →',
  setAsideN:'Set aside',stubborn:"These words are stubborn today. They'll be back next time",close:'Close'}
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.4';
+const APP_VERSION='0.6.5';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1244,7 +1244,7 @@ function start(kind){
     tasks=picks.map(a=>({t:'W',w:a,mode:'trace',cs:cs(),sc:S.script})).concat(shuffle(picks).map(a=>({t:'W',w:a,mode:'mem',cs:cs(),sc:S.script})));
   }
   ses={kind,tasks,i:0,done:0,total:tasks.length,res:new Map(),xp:0,hint:false,learned:[],newKnown:[],before:pool().length,sc:S.script,rev,
-    missT:{},missW:{},dropped:[],wc:{}};   // mistake counters for this session only (not saved)
+    missT:{},missW:{},dropped:[],droppedL:[],wc:{}};   // mistake counters for this session only (not saved)
   fb=null;screen='session';render();
 }
 function cur(){return ses.tasks[ses.i];}
@@ -1293,32 +1293,35 @@ function answer(ok,extra){
   if(isWord){const s=st(tk.w.id);if(!s.seen)s.seen=Date.now();}
   lmAnswer(tk,ok,extra);   // letter mastery (fill of the alphabet cards)
   if(ok){ses.done++;const x=XP[tk.t]||1;addXP(tk.retry&&isWord?retryXP(x):x);}
-  else if(isWord)wordMiss(tk);
-  else ses.tasks.push({t:tk.t,w:tk.w,retry:true,mode:tk.mode,cs:tk.cs,sc:tk.sc,rev:tk.rev});   // letters: as before
+  else wordMiss(tk,isWord);
   fb={ok,extra:extra||{}};
   save();render();
   if(isWord&&hyVoice)say(tk.w.hy);
   if(tk.t==='L1'&&ok){const at=ses.i;setTimeout(()=>{if(ses&&fb&&fb.ok&&ses.i===at&&screen==='session')next();},650);}
 }
-/* A mistake on a word task. In plain words:
-   - 3 mistakes on one word in this session → the word is set aside (all its remaining tasks go away);
+/* A mistake on a word or letter task. In plain words:
+   - 3 mistakes on one word (or letter) in this session → it is set aside (all its remaining tasks go away);
    - 2 mistakes on the same task → this task goes away (if it was the word's last task, the word is set aside);
    - otherwise the task comes back RETRY_GAP tasks later, not right away.
-   ses.total counts the tasks still to be done, so it shrinks with every task that goes away. */
-function wordMiss(tk){
-  const w=tk.w,kT=w.id+'|'+tk.t;
-  ses.missT[kT]=(ses.missT[kT]||0)+1;ses.missW[w.id]=(ses.missW[w.id]||0)+1;
-  st(w.id).err++;
+   ses.total counts the tasks still to be done, so it shrinks with every task that goes away.
+   Letters (letter quiz, handwriting) follow the same rule since 0.6.5; a set-aside letter only leaves this
+   session (nothing is saved), its mistakes already lowered its mastery. */
+function wordMiss(tk,isWord){
+  const w=tk.w,id=isWord?w.id:'L:'+lkey(w[0],tk.sc),same=x=>x.w===w&&(isWord||x.sc===tk.sc);
+  const kT=id+'|'+tk.t+(isWord?'':'|'+(tk.mode||'')+'|'+(tk.cs||''));
+  ses.missT[kT]=(ses.missT[kT]||0)+1;ses.missW[id]=(ses.missW[id]||0)+1;
+  if(isWord)st(w.id).err++;
+  const drop=()=>isWord?dropWord(w):dropLetter(w);
   const ahead=ses.tasks.slice(ses.i+1);
-  if(ses.missW[w.id]>=MISS_PER_WORD){
-    const left=ahead.filter(x=>x.w===w).length;
-    ses.tasks=ses.tasks.filter((x,j)=>j<=ses.i||x.w!==w);
-    ses.total-=1+left;dropWord(w);
+  if(ses.missW[id]>=MISS_PER_WORD){
+    const left=ahead.filter(same).length;
+    ses.tasks=ses.tasks.filter((x,j)=>j<=ses.i||!same(x));
+    ses.total-=1+left;drop();
   }else if(ses.missT[kT]>=MISS_PER_TASK){
     ses.total--;
-    if(!ahead.some(x=>x.w===w&&x.t!=='intro'))dropWord(w);
+    if(!ahead.some(x=>same(x)&&x.t!=='intro'))drop();
   }else{
-    const r={t:tk.t,w,retry:true,rev:tk.rev};
+    const r=isWord?{t:tk.t,w,retry:true,rev:tk.rev}:{t:tk.t,w,retry:true,mode:tk.mode,cs:tk.cs,sc:tk.sc,rev:tk.rev};
     const pos=ses.i+1+RETRY_GAP;
     if(pos>=ses.tasks.length||ahead.every(x=>x.w===w))ses.tasks.push(r);else ses.tasks.splice(pos,0,r);
   }
@@ -1332,6 +1335,7 @@ function dropWord(w){
   if(!ses.dropped.includes(w))ses.dropped.push(w);
   toast(t('setAside'));
 }
+function dropLetter(a){if(!ses.droppedL.includes(a))ses.droppedL.push(a);toast(t('setAsideL'));}
 function next(){
   if(!ses)return;
   const tk=cur();
@@ -1686,6 +1690,7 @@ function lettersEnd(){
   const r=[...ses.res.values()].filter(x=>Array.isArray(x.w)),ok=r.filter(x=>!x.bad).length,gain=pool().length-ses.before;
   return `<p style="font-size:20px;font-weight:700">${ok} / ${r.length}</p>
   ${ses.newKnown.length?`<div class="card"><b>${t('newKnown')}</b><div class="next-l" style="justify-content:center">${ses.newKnown.map(l=>`<span><b class="${gcls(ses.sc)}">${esc(l)}</b> ${esc(snd(byL[l]))}</span>`).join('')}</div>${gain>0?`<p class="muted" style="margin:8px 0 0">${t('unlocked',gain)}</p>`:''}</div>`:''}
+  ${ses.droppedL.length?`<p class="muted">${t('lettersAside',ses.droppedL.length)}</p>`:''}
   <div class="next-l" style="justify-content:center;margin:14px 0">${r.map(x=>`<span style="border-color:${x.bad?'var(--bad)':'var(--ok)'}"><b class="${gcls(ses.sc)}">${esc(x.w[0])}</b> ${esc(snd(x.w))}</span>`).join('')}</div>`;
 }
 function setupPad(tk){

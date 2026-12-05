@@ -9,6 +9,11 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.5] — 2026-12-05
+
+### Fixed
+- **Letter questions no longer repeat forever.** In the letter quiz, handwriting and the letter part of the daily lesson a missed question used to go to the end of the queue again and again. Now letters follow the same rule as words: a missed question comes back 3 tasks later; 2 mistakes on the same question remove it; 3 mistakes on one letter set the letter aside until the next session ("Let's set this letter aside until next time"). The result screen shows how many letters were set aside. Nothing is saved for a set-aside letter: its mistakes already lowered its mastery.
+
 ## [0.6.4] — 2026-12-05
 
 ### Added
