@@ -69,6 +69,14 @@ Layouts live in `keyboards.json` (`layouts` array: `id`, `name` RU/EN, `source`,
 3. Add a new entry to `layouts` with a unique `id`, `name`, `source` and `rows`, then bump `APP_VERSION`.
    With more than one layout a "Layout" selector appears in the Keyboard settings.
 
+## Word pictures (since 0.6.10)
+
+About 340 concrete words (food, animals, body, people, weather, transport, things at home, colours) have a small picture: an emoji in the `emo` field of `words.json`, or in the 5th column of the built-in `RAW` list in `index.html` for words that are not in `words.json`. Abstract words (*reason*, *decision*) have no picture on purpose: a vague picture confuses more than it helps.
+
+- The picture is shown on the new-word card, next to the translation in exercises where the translation is the question (Translation → word, Builder, Writing, Keyboard "Type the translation") and in the dictionary list.
+- Where the Armenian word is the question (Word → translation, Reading, Dictation) the picture appears only after the answer, so it never gives the answer away.
+- It can be turned off in *Dictionary → Settings → Word pictures*.
+
 ## Word statuses and the mistake limit
 
 Every word has a status, shown as a coloured badge in the dictionary (with a status filter) and on the session summary:

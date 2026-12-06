@@ -173,6 +173,9 @@ nav button.on{color:var(--accent);font-weight:700}
 .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px}
 .btn:disabled{opacity:.45}
 .intro{text-align:center}
+.emo{font-size:clamp(40px,12vw,56px);line-height:1.15;margin:0 0 4px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.intro .emo{margin:14px 0 -10px}
+.emo-in{font-style:normal}
 .intro .big{font:600 clamp(24px,7.5vw,52px) var(--hy);margin:20px 0 4px;overflow-wrap:anywhere}
 .intro .tr{font-size:20px;color:var(--muted)}
 .intro .ru{font-size:26px;font-weight:700;margin:18px 0 6px}
@@ -360,7 +363,7 @@ kbd{display:none;font:600 11px system-ui;border:1px solid var(--line);border-bot
 // format: armenian | russian | english | russian transcription ; "# Тема | Topic" starts a topic
 const RAW = `
 # Основы | Basics
-բարև | привет | hello | барев
+բարև | привет | hello | барев | 👋
 շնորհակալություն | спасибо | thank you | шнорhакалутюн
 այո | да | yes | айо
 ոչ | нет | no | воч
@@ -368,8 +371,8 @@ const RAW = `
 ներողություն | извините | sorry | нерогхутюн
 ցտեսություն | до свидания | goodbye | цтесутюн
 լավ | хорошо | good, well | лав
-բարի լույս | доброе утро | good morning | бари луйс
-բարի գիշեր | спокойной ночи | good night | бари гишер
+բարի լույս | доброе утро | good morning | бари луйс | 🌅
+բարի գիշեր | спокойной ночи | good night | бари гишер | 🌙
 # Семья и люди | Family & people
 մայր | мать | mother | майр
 հայր | отец | father | hайр
@@ -379,8 +382,8 @@ const RAW = `
 աղջիկ | девочка, дочь | girl, daughter | агхджик
 տղա | мальчик, парень | boy, guy | тыгха
 ընտանիք | семья | family | ынтаник
-տատիկ | бабушка | grandmother | татик
-պապիկ | дедушка | grandfather | папик
+տատիկ | бабушка | grandmother | татик | 👵
+պապիկ | дедушка | grandfather | папик | 👴
 մարդ | человек | person | мард
 կին | женщина, жена | woman, wife | кин
 ընկեր | друг | friend | ынкер
@@ -389,22 +392,22 @@ const RAW = `
 հաց | хлеб | bread | hац
 ջուր | вода | water | джур
 միս | мясо | meat | мис
-պանիր | сыр | cheese | панир
+պանիր | сыр | cheese | панир | 🧀
 կաթ | молоко | milk | кат
 ձու | яйцо | egg | дзу
 ձուկ | рыба | fish | дзук
 խնձոր | яблоко | apple | хындзор
 ծիրան | абрикос | apricot | циран
 նուռ | гранат | pomegranate | нур
-խաղող | виноград | grapes | хагхогх
+խաղող | виноград | grapes | хагхогх | 🍇
 միրգ | фрукт | fruit | мирг
-լոլիկ | помидор | tomato | лолик
-վարունգ | огурец | cucumber | варунг
-կարտոֆիլ | картофель | potato | картофил
-սուրճ | кофе | coffee | сурч
-թեյ | чай | tea | тей
+լոլիկ | помидор | tomato | лолик | 🍅
+վարունգ | огурец | cucumber | варунг | 🥒
+կարտոֆիլ | картофель | potato | картофил | 🥔
+սուրճ | кофе | coffee | сурч | ☕
+թեյ | чай | tea | тей | 🍵
 գինի | вино | wine | гини
-աղ | соль | salt | агх
+աղ | соль | salt | агх | 🧂
 շաքար | сахар | sugar | шакар
 # Дом | Home
 տուն | дом | house, home | тун
@@ -413,11 +416,11 @@ const RAW = `
 սեղան | стол | table | сегхан
 աթոռ | стул | chair | атор
 մահճակալ | кровать | bed | маhчакал
-խոհանոց | кухня | kitchen | хоhаноц
+խոհանոց | кухня | kitchen | хоhаноц | 🍳
 սենյակ | комната | room | сеньяк
 բանալի | ключ | key | банали
 գիրք | книга | book | гирк
-գրիչ | ручка | pen | грич
+գրիչ | ручка | pen | грич | 🖊️
 # Город | City
 քաղաք | город | city | кагхак
 փողոց | улица | street | погхоц
@@ -429,7 +432,7 @@ const RAW = `
 կամուրջ | мост | bridge | камурдж
 մեքենա | машина | car | мекена
 ավտոբուս | автобус | bus | автобус
-կանգառ | остановка | (bus) stop | кангар
+կանգառ | остановка | (bus) stop | кангар | 🚏
 փող | деньги | money | погх
 # Природа | Nature
 արև | солнце | sun | арев
@@ -448,15 +451,15 @@ const RAW = `
 կրակ | огонь | fire | крак
 # Животные | Animals
 շուն | собака | dog | шун
-կատու | кошка | cat | кату
+կատու | кошка | cat | кату | 🐈
 ձի | лошадь | horse | дзи
 կով | корова | cow | ков
-թռչուն | птица | bird | тырчун
-արջ | медведь | bear | ардж
-գայլ | волк | wolf | гайл
+թռչուն | птица | bird | тырчун | 🐦
+արջ | медведь | bear | ардж | 🐻
+գայլ | волк | wolf | гайл | 🐺
 ոչխար | овца | sheep | вочхар
 հավ | курица | chicken, hen | hав
-մուկ | мышь | mouse | мук
+մուկ | мышь | mouse | мук | 🐭
 # Тело | Body
 գլուխ | голова | head | глух
 աչք | глаз | eye | ачк
@@ -531,7 +534,7 @@ const RAW = `
 կարմիր | красный | red | кармир
 կանաչ | зелёный | green | канач
 կապույտ | синий | blue | капуйт
-դեղին | жёлтый | yellow | дегхин
+դեղին | жёлтый | yellow | дегхин | 🟡
 մեծ | большой | big | мец
 փոքր | маленький | small | покр
 գեղեցիկ | красивый | beautiful | гегхецик
@@ -637,26 +640,26 @@ const RAW = `
 ընկերուհի | подруга | female friend | ынкеруhи
 ծեր | пожилой | elderly | цер
 # Еда | Food
-լավաշ | лаваш | lavash | лаваш
+լավաշ | лаваш | lavash | лаваш | 🫓
 մածուն | мацун | matsun (yogurt) | мацун
-խորոված | шашлык | barbecue | хоровац
-կերակուր | еда, блюдо | food, meal | керакур
+խորոված | шашлык | barbecue | хоровац | 🍢
+կերակուր | еда, блюдо | food, meal | керакур | 🍽️
 ապուր | суп | soup | апур
-աղցան | салат | salad | агхцан
-կարագ | сливочное масло | butter | караг
-բրինձ | рис | rice | бриндз
-մեղր | мёд | honey | мегхр
+աղցան | салат | salad | агхцан | 🥗
+կարագ | сливочное масло | butter | караг | 🧈
+բրինձ | рис | rice | бриндз | 🍚
+մեղր | мёд | honey | мегхр | 🍯
 ընկույզ | орех | walnut | ынкуйз
-սեխ | дыня | melon | сех
-ձմերուկ | арбуз | watermelon | дзмерук
-տանձ | груша | pear | тандз
+սեխ | дыня | melon | сех | 🍈
+ձմերուկ | арбуз | watermelon | дзмерук | 🍉
+տանձ | груша | pear | тандз | 🍐
 կաղամբ | капуста | cabbage | кагхамб
-սոխ | лук | onion | сох
-սխտոր | чеснок | garlic | схтор
+սոխ | лук | onion | сох | 🧅
+սխտոր | чеснок | garlic | схтор | 🧄
 օղի | водка | vodka | огхи
 # Дом | Home
 մոմ | свеча | candle | мом
-աման | миска, посуда | bowl, dish | аман
+աման | миска, посуда | bowl, dish | аман | 🥣
 կտոր | кусок | piece | ктор
 լույս | свет | light | луйс
 հեռախոս | телефон | phone | hерахос
@@ -666,8 +669,8 @@ const RAW = `
 վայր | место | place | вайр
 կայարան | вокзал | station | кайаран
 ճանապարհ | дорога | road | чанапарh
-օդանավ | самолёт | plane | оданав
-տաքսի | такси | taxi | такси
+օդանավ | самолёт | plane | оданав | ✈️
+տաքսի | такси | taxi | такси | 🚕
 գին | цена | price | гин
 գումար | сумма денег | sum of money | гумар
 # Природа | Nature
@@ -713,15 +716,15 @@ const RAW = `
 # Учёба и работа | Study & work
 դաս | урок | lesson | дас
 բառ | слово | word | бар
-տառ | буква | letter (of alphabet) | тар
+տառ | буква | letter (of alphabet) | тар | 🔤
 լեզու | язык | language | лезу
 հարց | вопрос | question | hарц
 պատասխան | ответ | answer | патасхан
 ուսուցիչ | учитель | teacher | усуцич
-աշակերտ | ученик | pupil | ашакерт
+աշակերտ | ученик | pupil | ашакерт | 🎒
 նամակ | письмо | letter (mail) | намак
 աշխատանք | работа | work, job | ашхатанк
-համակարգիչ | компьютер | computer | hамакаргич
+համակարգիչ | компьютер | computer | hамакаргич | 💻
 միտք | мысль | thought | митк
 անուն | имя | name | анун
 # Разное | Misc
@@ -831,7 +834,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  posN:{noun:'сущ.',verb:'глагол',adj:'прил.',adv:'наречие',pron:'местоим.',num:'числит.',adp:'предлог',conj:'союз',part:'частица',intj:'междом.'},
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
  f_avail:'🔓 Доступные',shown:'Показано {0} из {1}',showMore:'Показать ещё',
- orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',
+ orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',emoT:'Картинки к словам',on:'Вкл',off:'Выкл',
  levelsT:'Частотный словарь',goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
@@ -891,7 +894,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  posN:{noun:'noun',verb:'verb',adj:'adj.',adv:'adverb',pron:'pronoun',num:'numeral',adp:'adposition',conj:'conj.',part:'particle',intj:'interj.'},
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
  f_avail:'🔓 Available',shown:'Showing {0} of {1}',showMore:'Show more',
- orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',
+ orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',emoT:'Word pictures',on:'On',off:'Off',
  levelsT:'Frequency dictionary',goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
@@ -900,7 +903,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.9';
+const APP_VERSION='0.6.10';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -926,7 +929,7 @@ const FAST_TYPED_MS  = 12000; // "easy" needs a Writing / Builder / Dictation an
 const FAST_CHOICE_MS = 6000;  // …and every multiple-choice answer of the word faster than this
 const TYPED=new Set(['write','build','dict']);
 const MY='Мои слова';
-function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
+function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,emo:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
   kb:{},kbSet:{},kbBest:0};}   // kb* = Keyboard trainer (0.6.0): per-letter stats, settings, best letters per minute
 let S=defaults();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(defaults(),s);}catch(e){}
@@ -975,8 +978,8 @@ const RAW_POS=(()=>{const m={},add=(p,s)=>s.split(' ').forEach(w=>m[w]=p);
   RAW.trim().split('\n').forEach(line=>{
     line=line.trim();if(!line)return;
     if(line.startsWith('#')){const [ru,en]=line.slice(1).split('|').map(x=>x.trim());th=THEMES.find(x=>x.id===ru)||{id:ru,ru,en};if(!THEMES.includes(th))THEMES.push(th);return;}
-    const [hy,ru,en,trRu]=line.split('|').map(x=>x.trim());
-    RAWLIST.push({id:hy,hy,ru,en,trRu,trEn:cyr2lat(trRu),th:th.id,pos:RAW_POS[hy]});
+    const [hy,ru,en,trRu,emo]=line.split('|').map(x=>x.trim());
+    RAWLIST.push({id:hy,hy,ru,en,trRu,trEn:cyr2lat(trRu),th:th.id,pos:RAW_POS[hy],emo:emo||''});
   });
 })();
 THEMES.push({id:OTHER,ru:'Другие слова',en:'Other words'});
@@ -984,7 +987,7 @@ let READY=false,LOAD_ERR=null;
 // word in both lists: translation + transcription from words.json, topic from RAW
 function mergeWords(json){
   const J=new Map(json.words.map(w=>[w.id,w]));
-  const fromJ=(j,th)=>({id:j.id,hy:j.hy,ru:j.ru,en:j.en,trRu:j.translit.ru,trEn:j.translit.en,th,pos:j.pos,rank:j.rank,level:j.level});
+  const fromJ=(j,th)=>({id:j.id,hy:j.hy,ru:j.ru,en:j.en,trRu:j.translit.ru,trEn:j.translit.en,th,pos:j.pos,rank:j.rank,level:j.level,emo:j.emo||''});
   BASE.length=0;
   RAWLIST.forEach(r=>{const j=J.get(r.id);if(j){BASE.push(fromJ(j,r.th));J.delete(r.id);}else BASE.push(r);});
   json.words.forEach(j=>{if(J.has(j.id))BASE.push(fromJ(j,OTHER));});
@@ -1030,6 +1033,10 @@ const passLvl=(w,lv)=>!lv||(w.rank>0&&w.rank<=lv);
 const passPos=(w,pf)=>!pf||pf==='all'||posGroup(w.pos)===pf;
 const TR_=w=>S.lang==='en'?w.trEn:w.trRu;
 const MEAN=w=>S.lang==='en'?w.en:w.ru;
+// picture (emoji) for a word: words.json "emo" or the 5th column of RAW; hidden when the setting is off
+const EMO=w=>S.emo!==false&&w&&w.emo?w.emo:'';
+const emoBig=w=>EMO(w)?`<div class="emo" aria-hidden="true">${EMO(w)}</div>`:'';
+const emoIn=w=>EMO(w)?`<span class="emo-in" aria-hidden="true">${EMO(w)}</span> `:'';
 function themesAll(){const ids=THEMES.map(x=>x.id);return S.custom.length?ids.concat(MY):ids;}
 // st(id) = the word's record for writing; old records get the new fields here (no migration needed)
 function st(id){const s=S.w[id]||(S.w[id]={f:{},lvl:0,next:0,err:0});
@@ -1750,7 +1757,7 @@ function rSession(){
   if(tk.t==='intro'){
     body=`<div class="q-label">${t('newWord')}</div>
     <div class="card intro">
-      <div class="big">${esc(w.hy)}</div>
+      ${emoBig(w)}<div class="big">${esc(w.hy)}</div>
       <div class="tr">[${esc(TR_(w))}]</div>
       <div class="ru">${esc(MEAN(w))}</div>
       <div class="tools">${spk(w.hy)}</div>
@@ -1760,17 +1767,17 @@ function rSession(){
   }
   else if(tk.t==='wt'){
     body=`<div class="q-label">${t('pickMeaning')}</div>
-    <div class="prompt"><div class="big hy">${esc(w.hy)}</div><div class="sub">${showTr?'['+esc(TR_(w))+']':''}</div><div class="tools">${hintBtn()}${spk(w.hy)}</div></div>
+    <div class="prompt">${fb?emoBig(w):''}<div class="big hy">${esc(w.hy)}</div><div class="sub">${showTr?'['+esc(TR_(w))+']':''}</div><div class="tools">${hintBtn()}${spk(w.hy)}</div></div>
     ${choices(p.opts,o=>esc(MEAN(o)),w)}${dkBtn()}`;
   }
   else if(tk.t==='tw'){
     body=`<div class="q-label">${t('findHy')}</div>
-    <div class="prompt"><div class="big">${esc(MEAN(w))}</div><div class="tools">${hintBtn(t('hintTrs'))}</div></div>
+    <div class="prompt">${emoBig(w)}<div class="big">${esc(MEAN(w))}</div><div class="tools">${hintBtn(t('hintTrs'))}</div></div>
     ${choices(p.opts,o=>`<span><span class="hy">${esc(o.hy)}</span>${showTr?`<small>[${esc(TR_(o))}]</small>`:''}</span>`,w)}${dkBtn()}`;
   }
   else if(tk.t==='read'){
     body=`<div class="q-label">${t('howRead')}</div>
-    <div class="prompt"><div class="big hy">${esc(w.hy)}</div><div class="sub">${fb?esc(MEAN(w)):''}</div></div>
+    <div class="prompt">${fb?emoBig(w):''}<div class="big hy">${esc(w.hy)}</div><div class="sub">${fb?esc(MEAN(w)):''}</div></div>
     ${choices(p.opts,o=>esc(TR_(o)),w)}${dkBtn()}`;
   }
   else if(tk.t==='L1'){
@@ -1794,7 +1801,7 @@ function rSession(){
   else if(tk.t==='build'){
     const parts=w.hy.split(' ').map(units);let k=0;
     body=`<div class="q-label">${t('buildQ')}</div>
-    <div class="prompt" style="padding-bottom:6px"><div class="big">${esc(MEAN(w))}</div><div class="sub">${showTr?'['+esc(TR_(w))+']':''}</div><div class="tools">${hintBtn()}</div></div>
+    <div class="prompt" style="padding-bottom:6px">${emoBig(w)}<div class="big">${esc(MEAN(w))}</div><div class="sub">${showTr?'['+esc(TR_(w))+']':''}</div><div class="tools">${hintBtn()}</div></div>
     <div class="slots">${parts.map(part=>`<div class="slot-word">${part.map(()=>{const u=p.placed[k++];return `<div class="slot ${u?'filled':''}">${u?esc(u):''}</div>`;}).join('')}</div>`).join('')}</div>
     <div class="tiles">${p.tiles.map((x,i)=>`<button class="tile ${x.used?'used':''} ${x.bad?'shake':''}" onclick="A.tile(${i})">${esc(x.u)}</button>`).join('')}</div>
     ${dkBtn()}
@@ -1804,8 +1811,8 @@ function rSession(){
   else if(tk.t==='write'||tk.t==='dict'){
     const isD=tk.t==='dict';
     const promptHtml=isD
-      ?`<div class="big">[${esc(TR_(w))}]</div><div class="sub">${showTr?esc(MEAN(w)):''}</div><div class="tools">${hintBtn(t('hintMean'))}${spk(w.hy)}</div>`
-      :`<div class="big">${esc(MEAN(w))}</div><div class="sub">${showTr?'['+esc(TR_(w))+']':''}</div><div class="tools">${hintBtn()}${spk(w.hy)}</div>`;
+      ?`${showTr?emoBig(w):''}<div class="big">[${esc(TR_(w))}]</div><div class="sub">${showTr?esc(MEAN(w)):''}</div><div class="tools">${hintBtn(t('hintMean'))}${spk(w.hy)}</div>`
+      :`${emoBig(w)}<div class="big">${esc(MEAN(w))}</div><div class="sub">${showTr?'['+esc(TR_(w))+']':''}</div><div class="tools">${hintBtn()}${spk(w.hy)}</div>`;
     const cls=fb?(fb.ok?'ok':'bad'):'';
     body=`<div class="q-label">${isD?t('writeTr'):t('writeHy')}</div>
     <div class="prompt" style="padding:10px 0 14px">${promptHtml}</div>
@@ -1927,6 +1934,7 @@ function rDict(){
   <details class="card"><summary>${t('settings')}</summary>
     <div class="form" style="margin-top:12px">
       <div class="muted">${t('orderT')}<div class="seg" style="margin-left:8px;vertical-align:middle"><button class="${S.order!=='topic'?'on':''}" onclick="A.order('freq')">${t('orderFreq')}</button><button class="${S.order==='topic'?'on':''}" onclick="A.order('topic')">${t('orderTopic')}</button></div></div>
+      <div class="muted">${t('emoT')}<div class="seg" style="margin-left:8px;vertical-align:middle"><button class="${S.emo!==false?'on':''}" onclick="A.emo(true)">${t('on')}</button><button class="${S.emo===false?'on':''}" onclick="A.emo(false)">${t('off')}</button></div></div>
       <div><div class="muted" style="margin-bottom:8px">${t('goalXp')}</div>${goalBtns()}</div>
       <button class="btn ghost" onclick="A.exp()">${t('exportB')}</button>
       <label class="btn ghost" style="text-align:center">${t('importF')}<input type="file" accept=".json" style="display:none" onchange="A.imp(this)"></label>
@@ -1960,7 +1968,7 @@ function rList(){
     const right=s.lvl>0?`<span class="badge ${stt==='due'?'due':''}">${t('lvl')+' '+s.lvl}</span>`:dots(s);
     const ms=S.onlyKnown?missing(w,K):[];
     const meta=[w.th===OTHER?'':themeName(w.th),posRank(w)].filter(Boolean).join(' · ');
-    return `<div class="wrow"><div class="grow"><div><span class="hy">${esc(w.hy)}</span>${sBadge(w)}</div><small>[${esc(TR_(w))}] — ${esc(MEAN(w))}${meta?' · '+esc(meta):''}</small>${ms.length?`<div class="lock">${t('needs')} <span class="hy">${ms.map(esc).join(' ')}</span></div>`:''}</div>${right}
+    return `<div class="wrow"><div class="grow"><div><span class="hy">${esc(w.hy)}</span>${sBadge(w)}</div><small>[${esc(TR_(w))}] — ${emoIn(w)}${esc(MEAN(w))}${meta?' · '+esc(meta):''}</small>${ms.length?`<div class="lock">${t('needs')} <span class="hy">${ms.map(esc).join(' ')}</span></div>`:''}</div>${right}
     ${hyVoice?`<button class="icon" onclick="A.say('${esc(w.hy)}')">🔊</button>`:''}
     <button class="icon" title="${esc(t('resetT'))}" onclick="A.reset('${esc(w.id)}')">↺</button>
     ${w.custom?`<button class="icon" title="${esc(t('delT'))}" onclick="A.del('${esc(w.id)}')">🗑</button>`:''}</div>`;}).join('')
@@ -2066,6 +2074,7 @@ const A={
   setReset(){S.themes=[];S.lvlF=0;S.posF='all';save();render();},
   pos(v){S.posF=v;save();render();},
   order(v){S.order=v;save();render();},
+  emo(v){S.emo=v;save();render();},
   add(){
     const hy=document.getElementById('f-hy').value.trim().toLowerCase(),m=document.getElementById('f-ru').value.trim(),tr=document.getElementById('f-tr').value.trim();
     if(!hy||!m)return toast(t('fillBoth'));
@@ -2110,7 +2119,7 @@ const A={
   // calm word card (no test): opened from the "Set aside" words on the summary screen
   card(id){const w=WMAP.get(id);if(!w)return;document.querySelectorAll('.ov').forEach(e=>e.remove());
     document.body.insertAdjacentHTML('beforeend',`<div class="ov" onclick="if(event.target===this)this.remove()"><div class="card intro">
-      <div class="big">${esc(w.hy)}</div><div class="tr">[${esc(TR_(w))}]</div><div class="ru">${esc(MEAN(w))}</div>
+      ${emoBig(w)}<div class="big">${esc(w.hy)}</div><div class="tr">[${esc(TR_(w))}]</div><div class="ru">${esc(MEAN(w))}</div>
       <div class="tools">${spk(w.hy)}</div>
       <div class="letters">${units(w.hy).map(u=>`<span><b>${u}</b><small>${esc(soundOf(u))}</small></span>`).join('')}</div>
       <button class="btn" style="width:100%;margin-top:14px" onclick="this.closest('.ov').remove()">${t('close')}</button></div></div>`);},
@@ -2455,7 +2464,7 @@ function rKbS(){
     const shown=KS.mode==='word'||it.revealed||it.done;
     body=`<div class="q-label">${KS.mode==='word'?t('kbWordQ'):t('kbTransQ')}</div>
     <div class="prompt" style="padding:6px 0 8px">
-      ${KS.mode==='trans'?`<div class="big">${esc(MEAN(it.w))}</div>`:''}
+      ${KS.mode==='trans'?`${emoBig(it.w)}<div class="big">${esc(MEAN(it.w))}</div>`:''}
       ${shown?`<div class="big hy" style="${KS.mode==='trans'?'font-size:22px;color:var(--muted)':''}">${esc(it.w.hy)}</div>`:''}
       <div class="sub">${it.done?`[${esc(TR_(it.w))}]${KS.mode==='word'?' — '+esc(MEAN(it.w)):''}`:''}</div></div>
     <div class="slots" style="margin:0 0 8px"><div class="slot-word">${it.units.map((x,i)=>`<div class="slot ${i<it.ui?'filled':''} ${i===it.ui&&!it.done?'curs':''}">${i<it.ui?esc(x):(i===it.ui&&it.si?'ո':'')}</div>`).join('')}</div></div>`;

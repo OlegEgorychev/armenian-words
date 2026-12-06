@@ -28,7 +28,8 @@
   },
   "translitNote": "Транскрипция побуквенная: h=հ, гх=ղ, х=խ, ы=ը; ударение обычно на последнем слоге",
   "idNote": "id = армянское слово (как в текущем index.html: прогресс в localStorage привязан к hy)",
-  "extraNote": "Слова с \"extra\": true — короткие частые слова, добавленные вручную (v0.5.10), чтобы тренировки работали уже на первых буквах. У них нет rank/level, поэтому фильтр «Топ N» их не показывает."
+  "extraNote": "Слова с \"extra\": true — короткие частые слова, добавленные вручную (v0.5.10), чтобы тренировки работали уже на первых буквах. У них нет rank/level, поэтому фильтр «Топ N» их не показывает.",
+  "emoNote": "\"emo\" — эмодзи-картинка к слову (v0.6.10). Только для конкретных слов (предметы, еда, животные, тело, люди, погода, транспорт, цвета), где картинка однозначна; у абстрактных слов поля нет."
  },
  "words": [
   {
@@ -527,6 +528,7 @@
    "ru": "человек",
    "en": "person, man",
    "pos": "noun",
+   "emo": "🧑",
    "translit": {
     "ru": "мард",
     "en": "mard"
@@ -877,6 +879,7 @@
    "ru": "дом",
    "en": "house, home",
    "pos": "noun",
+   "emo": "🏠",
    "translit": {
     "ru": "тун",
     "en": "tun"
@@ -1003,6 +1006,7 @@
    "ru": "время",
    "en": "time",
    "pos": "noun",
+   "emo": "⏳",
    "translit": {
     "ru": "жаманак",
     "en": "zhamanak"
@@ -1157,6 +1161,7 @@
    "ru": "рука (кисть)",
    "en": "hand",
    "pos": "noun",
+   "emo": "✋",
    "translit": {
     "ru": "дзерк",
     "en": "dzerk"
@@ -1213,6 +1218,7 @@
    "ru": "ночь",
    "en": "night",
    "pos": "noun",
+   "emo": "🌃",
    "translit": {
     "ru": "гишер",
     "en": "gisher"
@@ -1227,6 +1233,7 @@
    "ru": "мать",
    "en": "mother",
    "pos": "noun",
+   "emo": "👩‍👧",
    "translit": {
     "ru": "майр",
     "en": "mayr"
@@ -1325,6 +1332,7 @@
    "ru": "женщина; жена",
    "en": "woman; wife",
    "pos": "noun",
+   "emo": "👩",
    "translit": {
     "ru": "кин",
     "en": "kin"
@@ -1381,6 +1389,7 @@
    "ru": "мир, свет",
    "en": "world",
    "pos": "noun",
+   "emo": "🌍",
    "translit": {
     "ru": "ашхарh",
     "en": "ashkharh"
@@ -1451,6 +1460,7 @@
    "ru": "отец",
    "en": "father",
    "pos": "noun",
+   "emo": "👨‍👧",
    "translit": {
     "ru": "hайр",
     "en": "hayr"
@@ -1521,6 +1531,7 @@
    "ru": "девочка, девушка; дочь",
    "en": "girl; daughter",
    "pos": "noun",
+   "emo": "👧",
    "translit": {
     "ru": "агхджик",
     "en": "aghjik"
@@ -1577,6 +1588,7 @@
    "ru": "час",
    "en": "hour",
    "pos": "noun",
+   "emo": "🕐",
    "translit": {
     "ru": "жам",
     "en": "zham"
@@ -1661,6 +1673,7 @@
    "ru": "любовь",
    "en": "love",
    "pos": "noun",
+   "emo": "💕",
    "translit": {
     "ru": "сер",
     "en": "ser"
@@ -1689,6 +1702,7 @@
    "ru": "глаз",
    "en": "eye",
    "pos": "noun",
+   "emo": "👁️",
    "translit": {
     "ru": "ачк",
     "en": "achk"
@@ -1857,6 +1871,7 @@
    "ru": "слово, речь",
    "en": "word, speech",
    "pos": "noun",
+   "emo": "💬",
    "translit": {
     "ru": "хоск",
     "en": "khosk"
@@ -1913,6 +1928,7 @@
    "ru": "город",
    "en": "city",
    "pos": "noun",
+   "emo": "🏙️",
    "translit": {
     "ru": "кагхак",
     "en": "kaghak"
@@ -1969,6 +1985,7 @@
    "ru": "мальчик, парень; сын",
    "en": "boy; son",
    "pos": "noun",
+   "emo": "👦",
    "translit": {
     "ru": "тгха",
     "en": "tgha"
@@ -2067,6 +2084,7 @@
    "ru": "вода",
    "en": "water",
    "pos": "noun",
+   "emo": "💧",
    "translit": {
     "ru": "джур",
     "en": "jur"
@@ -2179,6 +2197,7 @@
    "ru": "вопрос",
    "en": "question",
    "pos": "noun",
+   "emo": "❓",
    "translit": {
     "ru": "hарц",
     "en": "harts"
@@ -2235,6 +2254,7 @@
    "ru": "свет",
    "en": "light",
    "pos": "noun",
+   "emo": "🔆",
    "translit": {
     "ru": "луйс",
     "en": "luys"
@@ -2417,6 +2437,7 @@
    "ru": "друг; товарищ",
    "en": "friend",
    "pos": "noun",
+   "emo": "🤝",
    "translit": {
     "ru": "ынкер",
     "en": "ənker"
@@ -2739,6 +2760,7 @@
    "ru": "сердце",
    "en": "heart",
    "pos": "noun",
+   "emo": "❤️",
    "translit": {
     "ru": "сирт",
     "en": "sirt"
@@ -2767,6 +2789,7 @@
    "ru": "число, номер",
    "en": "number",
    "pos": "noun",
+   "emo": "🔢",
    "translit": {
     "ru": "тив",
     "en": "tiv"
@@ -3145,6 +3168,7 @@
    "ru": "деревня, село",
    "en": "village",
    "pos": "noun",
+   "emo": "🏡",
    "translit": {
     "ru": "гюгх",
     "en": "gyugh"
@@ -3173,6 +3197,7 @@
    "ru": "фильм",
    "en": "film",
    "pos": "noun",
+   "emo": "🎬",
    "translit": {
     "ru": "филм",
     "en": "film"
@@ -3229,6 +3254,7 @@
    "ru": "кровь",
    "en": "blood",
    "pos": "noun",
+   "emo": "🩸",
    "translit": {
     "ru": "арюн",
     "en": "aryun"
@@ -3271,6 +3297,7 @@
    "ru": "вечер",
    "en": "evening",
    "pos": "noun",
+   "emo": "🌆",
    "translit": {
     "ru": "ереко",
     "en": "yereko"
@@ -3341,6 +3368,7 @@
    "ru": "игра",
    "en": "game",
    "pos": "noun",
+   "emo": "🎲",
    "translit": {
     "ru": "хагх",
     "en": "khagh"
@@ -3383,6 +3411,7 @@
    "ru": "ребёнок",
    "en": "child",
    "pos": "noun",
+   "emo": "🧒",
    "translit": {
     "ru": "ереха",
     "en": "yerekha"
@@ -3425,6 +3454,7 @@
    "ru": "закон",
    "en": "law",
    "pos": "noun",
+   "emo": "⚖️",
    "translit": {
     "ru": "оренк",
     "en": "orenk"
@@ -3439,6 +3469,7 @@
    "ru": "нога",
    "en": "leg, foot",
    "pos": "noun",
+   "emo": "🦵",
    "translit": {
     "ru": "вотк",
     "en": "votk"
@@ -3467,6 +3498,7 @@
    "ru": "книга",
    "en": "book",
    "pos": "noun",
+   "emo": "📖",
    "translit": {
     "ru": "гирк",
     "en": "girk"
@@ -3537,6 +3569,7 @@
    "ru": "цель",
    "en": "goal",
    "pos": "noun",
+   "emo": "🎯",
    "translit": {
     "ru": "нпатак",
     "en": "npatak"
@@ -3607,6 +3640,7 @@
    "ru": "сила",
    "en": "strength, force",
    "pos": "noun",
+   "emo": "💪",
    "translit": {
     "ru": "уж",
     "en": "uzh"
@@ -3677,6 +3711,7 @@
    "ru": "дорога, путь",
    "en": "road, way",
    "pos": "noun",
+   "emo": "🛣️",
    "translit": {
     "ru": "чанапарh",
     "en": "chanaparh"
@@ -3859,6 +3894,7 @@
    "ru": "группа",
    "en": "group",
    "pos": "noun",
+   "emo": "👥",
    "translit": {
     "ru": "хумб",
     "en": "khumb"
@@ -3887,6 +3923,7 @@
    "ru": "завод",
    "en": "factory",
    "pos": "noun",
+   "emo": "🏭",
    "translit": {
     "ru": "горцаран",
     "en": "gortsaran"
@@ -4111,6 +4148,7 @@
    "ru": "голос, звук",
    "en": "voice, sound",
    "pos": "noun",
+   "emo": "🗣️",
    "translit": {
     "ru": "дзайн",
     "en": "dzayn"
@@ -4139,6 +4177,7 @@
    "ru": "поле",
    "en": "field",
    "pos": "noun",
+   "emo": "🌾",
    "translit": {
     "ru": "дашт",
     "en": "dasht"
@@ -4153,6 +4192,7 @@
    "ru": "машина",
    "en": "car, machine",
    "pos": "noun",
+   "emo": "🚗",
    "translit": {
     "ru": "мекена",
     "en": "mekena"
@@ -4223,6 +4263,7 @@
    "ru": "команда",
    "en": "team",
    "pos": "noun",
+   "emo": "👥",
    "translit": {
     "ru": "тим",
     "en": "tim"
@@ -4265,6 +4306,7 @@
    "ru": "сын",
    "en": "son",
    "pos": "noun",
+   "emo": "👦",
    "translit": {
     "ru": "ворди",
     "en": "vordi"
@@ -4615,6 +4657,7 @@
    "ru": "война",
    "en": "war",
    "pos": "noun",
+   "emo": "⚔️",
    "translit": {
     "ru": "патеразм",
     "en": "paterazm"
@@ -4699,6 +4742,7 @@
    "ru": "дверь",
    "en": "door",
    "pos": "noun",
+   "emo": "🚪",
    "translit": {
     "ru": "дур",
     "en": "dur"
@@ -4727,6 +4771,7 @@
    "ru": "статья",
    "en": "article",
    "pos": "noun",
+   "emo": "📰",
    "translit": {
     "ru": "hодвац",
     "en": "hodvats"
@@ -4825,6 +4870,7 @@
    "ru": "чёрный",
    "en": "black",
    "pos": "adj",
+   "emo": "⚫",
    "translit": {
     "ru": "сев",
     "en": "sev"
@@ -4853,6 +4899,7 @@
    "ru": "здание",
    "en": "building",
    "pos": "noun",
+   "emo": "🏢",
    "translit": {
     "ru": "шенк",
     "en": "shenk"
@@ -4881,6 +4928,7 @@
    "ru": "победа",
    "en": "victory",
    "pos": "noun",
+   "emo": "🏆",
    "translit": {
     "ru": "hагхтанак",
     "en": "haghtanak"
@@ -4951,6 +4999,7 @@
    "ru": "помощь",
    "en": "help",
    "pos": "noun",
+   "emo": "🆘",
    "translit": {
     "ru": "огнутюн",
     "en": "ognutyun"
@@ -4965,6 +5014,7 @@
    "ru": "привет",
    "en": "greeting, hello",
    "pos": "noun",
+   "emo": "👋",
    "translit": {
     "ru": "вогхджуйн",
     "en": "voghjuyn"
@@ -4979,6 +5029,7 @@
    "ru": "дорога (разг.)",
    "en": "road (colloquial)",
    "pos": "noun",
+   "emo": "🛣️",
    "translit": {
     "ru": "чампа",
     "en": "champa"
@@ -5007,6 +5058,7 @@
    "ru": "семья",
    "en": "family",
    "pos": "noun",
+   "emo": "👪",
    "translit": {
     "ru": "ынтаник",
     "en": "əntanik"
@@ -5091,6 +5143,7 @@
    "ru": "шаг",
    "en": "step",
    "pos": "noun",
+   "emo": "👣",
    "translit": {
     "ru": "кайл",
     "en": "kayl"
@@ -5161,6 +5214,7 @@
    "ru": "камень",
    "en": "stone",
    "pos": "noun",
+   "emo": "🪨",
    "translit": {
     "ru": "кар",
     "en": "kar"
@@ -5217,6 +5271,7 @@
    "ru": "мужчина",
    "en": "man",
    "pos": "noun",
+   "emo": "👨",
    "translit": {
     "ru": "тгхамард",
     "en": "tghamard"
@@ -5357,6 +5412,7 @@
    "ru": "дерево",
    "en": "tree",
    "pos": "noun",
+   "emo": "🌳",
    "translit": {
     "ru": "цар",
     "en": "tsar"
@@ -5455,6 +5511,7 @@
    "ru": "школа",
    "en": "school",
    "pos": "noun",
+   "emo": "🏫",
    "translit": {
     "ru": "дпроц",
     "en": "dprots"
@@ -5511,6 +5568,7 @@
    "ru": "король, царь",
    "en": "king",
    "pos": "noun",
+   "emo": "👑",
    "translit": {
     "ru": "арка",
     "en": "arka"
@@ -5539,6 +5597,7 @@
    "ru": "церковь",
    "en": "church",
    "pos": "noun",
+   "emo": "⛪",
    "translit": {
     "ru": "екегхеци",
     "en": "yekeghetsi"
@@ -5581,6 +5640,7 @@
    "ru": "новость, весть",
    "en": "news",
    "pos": "noun",
+   "emo": "📰",
    "translit": {
     "ru": "лур",
     "en": "lur"
@@ -5665,6 +5725,7 @@
    "ru": "новость",
    "en": "news",
    "pos": "noun",
+   "emo": "📰",
    "translit": {
     "ru": "норутюн",
     "en": "norutyun"
@@ -5679,6 +5740,7 @@
    "ru": "минута",
    "en": "minute",
    "pos": "noun",
+   "emo": "⏱️",
    "translit": {
     "ru": "ропе",
     "en": "rope"
@@ -5749,6 +5811,7 @@
    "ru": "лошадь",
    "en": "horse",
    "pos": "noun",
+   "emo": "🐎",
    "translit": {
     "ru": "дзи",
     "en": "dzi"
@@ -5819,6 +5882,7 @@
    "ru": "соревнование",
    "en": "competition",
    "pos": "noun",
+   "emo": "🏅",
    "translit": {
     "ru": "мрцум",
     "en": "mrtsum"
@@ -5875,6 +5939,7 @@
    "ru": "солдат",
    "en": "soldier",
    "pos": "noun",
+   "emo": "🪖",
    "translit": {
     "ru": "зинвор",
     "en": "zinvor"
@@ -5959,6 +6024,7 @@
    "ru": "наука",
    "en": "science",
    "pos": "noun",
+   "emo": "🔬",
    "translit": {
     "ru": "гитутюн",
     "en": "gitutyun"
@@ -5987,6 +6053,7 @@
    "ru": "чемпионат; первенство",
    "en": "championship",
    "pos": "noun",
+   "emo": "🏆",
    "translit": {
     "ru": "араджнутюн",
     "en": "arajnutyun"
@@ -6015,6 +6082,7 @@
    "ru": "лес",
    "en": "forest",
    "pos": "noun",
+   "emo": "🌲",
    "translit": {
     "ru": "антар",
     "en": "antar"
@@ -6029,6 +6097,7 @@
    "ru": "папа",
    "en": "dad",
    "pos": "noun",
+   "emo": "👨‍👧",
    "translit": {
     "ru": "hайрик",
     "en": "hayrik"
@@ -6267,6 +6336,7 @@
    "ru": "радостный, весёлый",
    "en": "happy, glad",
    "pos": "adj",
+   "emo": "😄",
    "translit": {
     "ru": "урах",
     "en": "urakh"
@@ -6435,6 +6505,7 @@
    "ru": "сад, парк",
    "en": "garden, park",
    "pos": "noun",
+   "emo": "🌻",
    "translit": {
     "ru": "айги",
     "en": "aygi"
@@ -6463,6 +6534,7 @@
    "ru": "лицо",
    "en": "face",
    "pos": "noun",
+   "emo": "🙂",
    "translit": {
     "ru": "демк",
     "en": "demk"
@@ -6771,6 +6843,7 @@
    "ru": "рост",
    "en": "growth",
    "pos": "noun",
+   "emo": "📈",
    "translit": {
     "ru": "ач",
     "en": "ach"
@@ -6785,6 +6858,7 @@
    "ru": "рабочий",
    "en": "worker",
    "pos": "noun",
+   "emo": "👷",
    "translit": {
     "ru": "банвор",
     "en": "banvor"
@@ -6799,6 +6873,7 @@
    "ru": "страх",
    "en": "fear",
    "pos": "noun",
+   "emo": "😨",
    "translit": {
     "ru": "вах",
     "en": "vakh"
@@ -6813,6 +6888,7 @@
    "ru": "собака",
    "en": "dog",
    "pos": "noun",
+   "emo": "🐕",
    "translit": {
     "ru": "шун",
     "en": "shun"
@@ -6855,6 +6931,7 @@
    "ru": "банк",
    "en": "bank",
    "pos": "noun",
+   "emo": "🏦",
    "translit": {
     "ru": "банк",
     "en": "bank"
@@ -6953,6 +7030,7 @@
    "ru": "университет",
    "en": "university",
    "pos": "noun",
+   "emo": "🎓",
    "translit": {
     "ru": "hамалсаран",
     "en": "hamalsaran"
@@ -7009,6 +7087,7 @@
    "ru": "спасибо, благодарность",
    "en": "thank you",
    "pos": "noun",
+   "emo": "🙏",
    "translit": {
     "ru": "шнорhакалутюн",
     "en": "shnorhakalutyun"
@@ -7037,6 +7116,7 @@
    "ru": "доллар",
    "en": "dollar",
    "pos": "noun",
+   "emo": "💵",
    "translit": {
     "ru": "долар",
     "en": "dolar"
@@ -7051,6 +7131,7 @@
    "ru": "магазин",
    "en": "shop",
    "pos": "noun",
+   "emo": "🏪",
    "translit": {
     "ru": "ханут",
     "en": "khanut"
@@ -7079,6 +7160,7 @@
    "ru": "стена",
    "en": "wall",
    "pos": "noun",
+   "emo": "🧱",
    "translit": {
     "ru": "пат",
     "en": "pat"
@@ -7219,6 +7301,7 @@
    "ru": "искусство",
    "en": "art",
    "pos": "noun",
+   "emo": "🎨",
    "translit": {
     "ru": "арвест",
     "en": "arvest"
@@ -7247,6 +7330,7 @@
    "ru": "север",
    "en": "north",
    "pos": "noun",
+   "emo": "⬆️",
    "translit": {
     "ru": "hюсис",
     "en": "hyusis"
@@ -7275,6 +7359,7 @@
    "ru": "письмо",
    "en": "letter",
    "pos": "noun",
+   "emo": "✉️",
    "translit": {
     "ru": "намак",
     "en": "namak"
@@ -7317,6 +7402,7 @@
    "ru": "беседа",
    "en": "conversation",
    "pos": "noun",
+   "emo": "💬",
    "translit": {
     "ru": "зруйц",
     "en": "zruyts"
@@ -7401,6 +7487,7 @@
    "ru": "врач",
    "en": "doctor",
    "pos": "noun",
+   "emo": "👨‍⚕️",
    "translit": {
     "ru": "бжишк",
     "en": "bzhishk"
@@ -7513,6 +7600,7 @@
    "ru": "ветка; отрасль",
    "en": "branch",
    "pos": "noun",
+   "emo": "🌿",
    "translit": {
     "ru": "чюгх",
     "en": "chyugh"
@@ -7541,6 +7629,7 @@
    "ru": "рана",
    "en": "wound",
    "pos": "noun",
+   "emo": "🩹",
    "translit": {
     "ru": "верк",
     "en": "verk"
@@ -7597,6 +7686,7 @@
    "ru": "спорт",
    "en": "sport",
    "pos": "noun",
+   "emo": "🏀",
    "translit": {
     "ru": "спорт",
     "en": "sport"
@@ -7653,6 +7743,7 @@
    "ru": "солнце",
    "en": "sun",
    "pos": "noun",
+   "emo": "☀️",
    "translit": {
     "ru": "арев",
     "en": "arev"
@@ -7751,6 +7842,7 @@
    "ru": "рынок",
    "en": "market",
    "pos": "noun",
+   "emo": "🛒",
    "translit": {
     "ru": "шука",
     "en": "shuka"
@@ -7919,6 +8011,7 @@
    "ru": "экзамен; расследование",
    "en": "exam; investigation",
    "pos": "noun",
+   "emo": "📝",
    "translit": {
     "ru": "кннутюн",
     "en": "knnutyun"
@@ -7975,6 +8068,7 @@
    "ru": "газета; лист",
    "en": "newspaper; sheet",
    "pos": "noun",
+   "emo": "🗞️",
    "translit": {
     "ru": "терт",
     "en": "tert"
@@ -8059,6 +8153,7 @@
    "ru": "тишина",
    "en": "silence",
    "pos": "noun",
+   "emo": "🤫",
    "translit": {
     "ru": "лрутюн",
     "en": "lrutyun"
@@ -8115,6 +8210,7 @@
    "ru": "небо",
    "en": "sky",
    "pos": "noun",
+   "emo": "🌤️",
    "translit": {
     "ru": "еркинк",
     "en": "yerkink"
@@ -8395,6 +8491,7 @@
    "ru": "сон, мечта",
    "en": "dream",
    "pos": "noun",
+   "emo": "💭",
    "translit": {
     "ru": "ераз",
     "en": "yeraz"
@@ -8507,6 +8604,7 @@
    "ru": "море",
    "en": "sea",
    "pos": "noun",
+   "emo": "🌊",
    "translit": {
     "ru": "цов",
     "en": "tsov"
@@ -8619,6 +8717,7 @@
    "ru": "знак",
    "en": "sign",
    "pos": "noun",
+   "emo": "🪧",
    "translit": {
     "ru": "ншан",
     "en": "nshan"
@@ -8647,6 +8746,7 @@
    "ru": "цена",
    "en": "price",
    "pos": "noun",
+   "emo": "🏷️",
    "translit": {
     "ru": "гин",
     "en": "gin"
@@ -8703,6 +8803,7 @@
    "ru": "направление",
    "en": "direction",
    "pos": "noun",
+   "emo": "🧭",
    "translit": {
     "ru": "угхгхутюн",
     "en": "ughghutyun"
@@ -8745,6 +8846,7 @@
    "ru": "зелёный",
    "en": "green",
    "pos": "adj",
+   "emo": "🟢",
    "translit": {
     "ru": "канач",
     "en": "kanach"
@@ -8871,6 +8973,7 @@
    "ru": "язык",
    "en": "language, tongue",
    "pos": "noun",
+   "emo": "👅",
    "translit": {
     "ru": "лезу",
     "en": "lezu"
@@ -8913,6 +9016,7 @@
    "ru": "картина, рисунок",
    "en": "picture",
    "pos": "noun",
+   "emo": "🖼️",
    "translit": {
     "ru": "нкар",
     "en": "nkar"
@@ -9067,6 +9171,7 @@
    "ru": "лето",
    "en": "summer",
    "pos": "noun",
+   "emo": "🌞",
    "translit": {
     "ru": "амар",
     "en": "amar"
@@ -9137,6 +9242,7 @@
    "ru": "рот",
    "en": "mouth",
    "pos": "noun",
+   "emo": "👄",
    "translit": {
     "ru": "беран",
     "en": "beran"
@@ -9235,6 +9341,7 @@
    "ru": "герой",
    "en": "hero",
    "pos": "noun",
+   "emo": "🦸",
    "translit": {
     "ru": "hерос",
     "en": "heros"
@@ -9319,6 +9426,7 @@
    "ru": "драка, бой",
    "en": "fight",
    "pos": "noun",
+   "emo": "🥊",
    "translit": {
     "ru": "крив",
     "en": "kriv"
@@ -9347,6 +9455,7 @@
    "ru": "будущее",
    "en": "future",
    "pos": "noun",
+   "emo": "🔮",
    "translit": {
     "ru": "апага",
     "en": "apaga"
@@ -9361,6 +9470,7 @@
    "ru": "ухо",
    "en": "ear",
    "pos": "noun",
+   "emo": "👂",
    "translit": {
     "ru": "акандж",
     "en": "akanj"
@@ -9389,6 +9499,7 @@
    "ru": "рождение; день рождения",
    "en": "birth; birthday",
    "pos": "noun",
+   "emo": "🎂",
    "translit": {
     "ru": "цнунд",
     "en": "tsnund"
@@ -9431,6 +9542,7 @@
    "ru": "цвет",
    "en": "color",
    "pos": "noun",
+   "emo": "🌈",
    "translit": {
     "ru": "гуйн",
     "en": "guyn"
@@ -9445,6 +9557,7 @@
    "ru": "доктор",
    "en": "doctor",
    "pos": "noun",
+   "emo": "👨‍⚕️",
    "translit": {
     "ru": "доктор",
     "en": "doktor"
@@ -9459,6 +9572,7 @@
    "ru": "деньги",
    "en": "money",
    "pos": "noun",
+   "emo": "💰",
    "translit": {
     "ru": "погх",
     "en": "pogh"
@@ -9529,6 +9643,7 @@
    "ru": "муж; супруг",
    "en": "husband; spouse",
    "pos": "noun",
+   "emo": "💍",
    "translit": {
     "ru": "амусин",
     "en": "amusin"
@@ -9669,6 +9784,7 @@
    "ru": "зуб",
    "en": "tooth",
    "pos": "noun",
+   "emo": "🦷",
    "translit": {
     "ru": "атам",
     "en": "atam"
@@ -9739,6 +9855,7 @@
    "ru": "хлеб; еда",
    "en": "bread; meal",
    "pos": "noun",
+   "emo": "🍞",
    "translit": {
     "ru": "hац",
     "en": "hats"
@@ -9977,6 +10094,7 @@
    "ru": "река",
    "en": "river",
    "pos": "noun",
+   "emo": "🏞️",
    "translit": {
     "ru": "гет",
     "en": "get"
@@ -9991,6 +10109,7 @@
    "ru": "метр",
    "en": "meter",
    "pos": "noun",
+   "emo": "📏",
    "translit": {
     "ru": "метр",
     "en": "metr"
@@ -10033,6 +10152,7 @@
    "ru": "чемпион",
    "en": "champion",
    "pos": "noun",
+   "emo": "🥇",
    "translit": {
     "ru": "чемпион",
     "en": "chempion"
@@ -10103,6 +10223,7 @@
    "ru": "стыд",
    "en": "shame",
    "pos": "noun",
+   "emo": "😳",
    "translit": {
     "ru": "амот",
     "en": "amot"
@@ -10117,6 +10238,7 @@
    "ru": "мясо",
    "en": "meat",
    "pos": "noun",
+   "emo": "🥩",
    "translit": {
     "ru": "мис",
     "en": "mis"
@@ -10131,6 +10253,7 @@
    "ru": "ветер",
    "en": "wind",
    "pos": "noun",
+   "emo": "🌬️",
    "translit": {
     "ru": "ками",
     "en": "kami"
@@ -10159,6 +10282,7 @@
    "ru": "боль",
    "en": "pain",
    "pos": "noun",
+   "emo": "🤕",
    "translit": {
     "ru": "цав",
     "en": "tsav"
@@ -10229,6 +10353,7 @@
    "ru": "товар",
    "en": "goods",
    "pos": "noun",
+   "emo": "📦",
    "translit": {
     "ru": "апранк",
     "en": "aprank"
@@ -10341,6 +10466,7 @@
    "ru": "фотография",
    "en": "photo",
    "pos": "noun",
+   "emo": "📷",
    "translit": {
     "ru": "лусанкар",
     "en": "lusankar"
@@ -10383,6 +10509,7 @@
    "ru": "спортсмен",
    "en": "athlete",
    "pos": "noun",
+   "emo": "🏃",
    "translit": {
     "ru": "марзик",
     "en": "marzik"
@@ -10509,6 +10636,7 @@
    "ru": "природа",
    "en": "nature",
    "pos": "noun",
+   "emo": "🍃",
    "translit": {
     "ru": "бнутюн",
     "en": "bnutyun"
@@ -10607,6 +10735,7 @@
    "ru": "молоко",
    "en": "milk",
    "pos": "noun",
+   "emo": "🥛",
    "translit": {
     "ru": "кат",
     "en": "kat"
@@ -10747,6 +10876,7 @@
    "ru": "сон",
    "en": "sleep",
    "pos": "noun",
+   "emo": "😴",
    "translit": {
     "ru": "кун",
     "en": "kun"
@@ -10789,6 +10919,7 @@
    "ru": "актёр",
    "en": "actor",
    "pos": "noun",
+   "emo": "🎭",
    "translit": {
     "ru": "дерасан",
     "en": "derasan"
@@ -10803,6 +10934,7 @@
    "ru": "губа",
    "en": "lip",
    "pos": "noun",
+   "emo": "💋",
    "translit": {
     "ru": "шурт",
     "en": "shurt"
@@ -10901,6 +11033,7 @@
    "ru": "удар",
    "en": "blow, strike",
    "pos": "noun",
+   "emo": "👊",
    "translit": {
     "ru": "hарвац",
     "en": "harvats"
@@ -10971,6 +11104,7 @@
    "ru": "палец",
    "en": "finger",
    "pos": "noun",
+   "emo": "☝️",
    "translit": {
     "ru": "мат",
     "en": "mat"
@@ -11083,6 +11217,7 @@
    "ru": "юг",
    "en": "south",
    "pos": "noun",
+   "emo": "⬇️",
    "translit": {
     "ru": "hарав",
     "en": "harav"
@@ -11111,6 +11246,7 @@
    "ru": "кинофильм",
    "en": "movie",
    "pos": "noun",
+   "emo": "🎬",
    "translit": {
     "ru": "кинонкар",
     "en": "kinonkar"
@@ -11167,6 +11303,7 @@
    "ru": "рыба",
    "en": "fish",
    "pos": "noun",
+   "emo": "🐟",
    "translit": {
     "ru": "дзук",
     "en": "dzuk"
@@ -11237,6 +11374,7 @@
    "ru": "свобода",
    "en": "freedom",
    "pos": "noun",
+   "emo": "🕊️",
    "translit": {
     "ru": "азатутюн",
     "en": "azatutyun"
@@ -11293,6 +11431,7 @@
    "ru": "приз, премия",
    "en": "prize",
    "pos": "noun",
+   "emo": "🏆",
    "translit": {
     "ru": "мрцанак",
     "en": "mrtsanak"
@@ -11321,6 +11460,7 @@
    "ru": "постель",
    "en": "bed",
    "pos": "noun",
+   "emo": "🛏️",
    "translit": {
     "ru": "анкогхин",
     "en": "ankoghin"
@@ -11335,6 +11475,7 @@
    "ru": "цветок",
    "en": "flower",
    "pos": "noun",
+   "emo": "🌸",
    "translit": {
     "ru": "цагхик",
     "en": "tsaghik"
@@ -11363,6 +11504,7 @@
    "ru": "вокзал",
    "en": "station",
    "pos": "noun",
+   "emo": "🚉",
    "translit": {
     "ru": "каяран",
     "en": "kayaran"
@@ -11377,6 +11519,7 @@
    "ru": "утро",
    "en": "morning",
    "pos": "noun",
+   "emo": "🌅",
    "translit": {
     "ru": "аравот",
     "en": "aravot"
@@ -11433,6 +11576,7 @@
    "ru": "страница",
    "en": "page",
    "pos": "noun",
+   "emo": "📄",
    "translit": {
     "ru": "эдж",
     "en": "ej"
@@ -11475,6 +11619,7 @@
    "ru": "актриса",
    "en": "actress",
    "pos": "noun",
+   "emo": "🎭",
    "translit": {
     "ru": "дерасануhи",
     "en": "derasanuhi"
@@ -11671,6 +11816,7 @@
    "ru": "стул",
    "en": "chair",
    "pos": "noun",
+   "emo": "🪑",
    "translit": {
     "ru": "атор",
     "en": "ator"
@@ -11699,6 +11845,7 @@
    "ru": "поезд",
    "en": "train",
    "pos": "noun",
+   "emo": "🚆",
    "translit": {
     "ru": "гнацк",
     "en": "gnatsk"
@@ -11713,6 +11860,7 @@
    "ru": "театр",
    "en": "theater",
    "pos": "noun",
+   "emo": "🎭",
    "translit": {
     "ru": "татрон",
     "en": "tatron"
@@ -11741,6 +11889,7 @@
    "ru": "болезнь",
    "en": "illness",
    "pos": "noun",
+   "emo": "🤒",
    "translit": {
     "ru": "hивандутюн",
     "en": "hivandutyun"
@@ -11769,6 +11918,7 @@
    "ru": "станция",
    "en": "station",
    "pos": "noun",
+   "emo": "🚉",
    "translit": {
     "ru": "каян",
     "en": "kayan"
@@ -12105,6 +12255,7 @@
    "ru": "медаль",
    "en": "medal",
    "pos": "noun",
+   "emo": "🏅",
    "translit": {
     "ru": "медал",
     "en": "medal"
@@ -12189,6 +12340,7 @@
    "ru": "крест",
    "en": "cross",
    "pos": "noun",
+   "emo": "✝️",
    "translit": {
     "ru": "хач",
     "en": "khach"
@@ -12301,6 +12453,7 @@
    "ru": "радость",
    "en": "joy",
    "pos": "noun",
+   "emo": "😄",
    "translit": {
     "ru": "урахутюн",
     "en": "urakhutyun"
@@ -12399,6 +12552,7 @@
    "ru": "флаг",
    "en": "flag",
    "pos": "noun",
+   "emo": "🚩",
    "translit": {
     "ru": "дрош",
     "en": "drosh"
@@ -12469,6 +12623,7 @@
    "ru": "студент",
    "en": "student",
    "pos": "noun",
+   "emo": "👨‍🎓",
    "translit": {
     "ru": "усаногх",
     "en": "usanogh"
@@ -12539,6 +12694,7 @@
    "ru": "телефон",
    "en": "phone",
    "pos": "noun",
+   "emo": "📱",
    "translit": {
     "ru": "hерахос",
     "en": "herakhos"
@@ -12679,6 +12835,7 @@
    "ru": "крепость",
    "en": "fortress",
    "pos": "noun",
+   "emo": "🏰",
    "translit": {
     "ru": "амроц",
     "en": "amrots"
@@ -12693,6 +12850,7 @@
    "ru": "мама",
    "en": "mom",
    "pos": "noun",
+   "emo": "👩‍👧",
    "translit": {
     "ru": "майрик",
     "en": "mayrik"
@@ -12735,6 +12893,7 @@
    "ru": "звонок",
    "en": "call, bell",
    "pos": "noun",
+   "emo": "📞",
    "translit": {
     "ru": "занг",
     "en": "zang"
@@ -13043,6 +13202,7 @@
    "ru": "музей",
    "en": "museum",
    "pos": "noun",
+   "emo": "🏛️",
    "translit": {
     "ru": "тангаран",
     "en": "tangaran"
@@ -13057,6 +13217,7 @@
    "ru": "адрес",
    "en": "address",
    "pos": "noun",
+   "emo": "📍",
    "translit": {
     "ru": "hасце",
     "en": "hastse"
@@ -13099,6 +13260,7 @@
    "ru": "крестьянин",
    "en": "peasant, villager",
    "pos": "noun",
+   "emo": "👨‍🌾",
    "translit": {
     "ru": "гюгхаци",
     "en": "gyughatsi"
@@ -13113,6 +13275,7 @@
    "ru": "память",
    "en": "memory",
    "pos": "noun",
+   "emo": "🧠",
    "translit": {
     "ru": "hишогхутюн",
     "en": "hishoghutyun"
@@ -13225,6 +13388,7 @@
    "ru": "офис",
    "en": "office",
    "pos": "noun",
+   "emo": "🏢",
    "translit": {
     "ru": "грасеняк",
     "en": "grasenyak"
@@ -13323,6 +13487,7 @@
    "ru": "дождь",
    "en": "rain",
    "pos": "noun",
+   "emo": "🌧️",
    "translit": {
     "ru": "андзрев",
     "en": "andzrev"
@@ -13337,6 +13502,7 @@
    "ru": "танец",
    "en": "dance",
    "pos": "noun",
+   "emo": "💃",
    "translit": {
     "ru": "пар",
     "en": "par"
@@ -13351,6 +13517,7 @@
    "ru": "библиотека",
    "en": "library",
    "pos": "noun",
+   "emo": "📚",
    "translit": {
     "ru": "градаран",
     "en": "gradaran"
@@ -13407,6 +13574,7 @@
    "ru": "восток",
    "en": "east",
    "pos": "noun",
+   "emo": "➡️",
    "translit": {
     "ru": "аревелк",
     "en": "arevelk"
@@ -13491,6 +13659,7 @@
    "ru": "еда, пища",
    "en": "food",
    "pos": "noun",
+   "emo": "🍽️",
    "translit": {
     "ru": "снунд",
     "en": "snund"
@@ -13701,6 +13870,7 @@
    "ru": "идея",
    "en": "idea",
    "pos": "noun",
+   "emo": "💡",
    "translit": {
     "ru": "гагхапар",
     "en": "gaghapar"
@@ -13729,6 +13899,7 @@
    "ru": "полёт",
    "en": "flight",
    "pos": "noun",
+   "emo": "🛫",
    "translit": {
     "ru": "тричк",
     "en": "trichk"
@@ -13743,6 +13914,7 @@
    "ru": "упражнение",
    "en": "exercise",
    "pos": "noun",
+   "emo": "🏋️",
    "translit": {
     "ru": "варжутюн",
     "en": "varzhutyun"
@@ -13799,6 +13971,7 @@
    "ru": "дедушка",
    "en": "grandfather",
    "pos": "noun",
+   "emo": "👴",
    "translit": {
     "ru": "пап",
     "en": "pap"
@@ -13841,6 +14014,7 @@
    "ru": "песня",
    "en": "song",
    "pos": "noun",
+   "emo": "🎵",
    "translit": {
     "ru": "ерг",
     "en": "yerg"
@@ -13939,6 +14113,7 @@
    "ru": "шутка",
    "en": "joke",
    "pos": "noun",
+   "emo": "😂",
    "translit": {
     "ru": "катак",
     "en": "katak"
@@ -14037,6 +14212,7 @@
    "ru": "зима",
    "en": "winter",
    "pos": "noun",
+   "emo": "⛄",
    "translit": {
     "ru": "дзмер",
     "en": "dzmer"
@@ -14051,6 +14227,7 @@
    "ru": "окно",
    "en": "window",
    "pos": "noun",
+   "emo": "🪟",
    "translit": {
     "ru": "патуhан",
     "en": "patuhan"
@@ -14065,6 +14242,7 @@
    "ru": "весна",
    "en": "spring",
    "pos": "noun",
+   "emo": "🌷",
    "translit": {
     "ru": "гарун",
     "en": "garun"
@@ -14093,6 +14271,7 @@
    "ru": "судьба, удача",
    "en": "luck, fate",
    "pos": "noun",
+   "emo": "🍀",
    "translit": {
     "ru": "бахт",
     "en": "bakht"
@@ -14135,6 +14314,7 @@
    "ru": "одежда",
    "en": "clothes",
    "pos": "noun",
+   "emo": "👕",
    "translit": {
     "ru": "hагуст",
     "en": "hagust"
@@ -14289,6 +14469,7 @@
    "ru": "праздник",
    "en": "holiday",
    "pos": "noun",
+   "emo": "🎉",
    "translit": {
     "ru": "тон",
     "en": "ton"
@@ -14303,6 +14484,7 @@
    "ru": "транспорт",
    "en": "transport",
    "pos": "noun",
+   "emo": "🚦",
    "translit": {
     "ru": "транспорт",
     "en": "transport"
@@ -14345,6 +14527,7 @@
    "ru": "документ",
    "en": "document",
    "pos": "noun",
+   "emo": "📃",
    "translit": {
     "ru": "пастатугхт",
     "en": "pastatught"
@@ -14681,6 +14864,7 @@
    "ru": "гора",
    "en": "mountain",
    "pos": "noun",
+   "emo": "⛰️",
    "translit": {
     "ru": "лер",
     "en": "ler"
@@ -14695,6 +14879,7 @@
    "ru": "дворец",
    "en": "palace",
    "pos": "noun",
+   "emo": "🏰",
    "translit": {
     "ru": "палат",
     "en": "palat"
@@ -15087,6 +15272,7 @@
    "ru": "звезда",
    "en": "star",
    "pos": "noun",
+   "emo": "⭐",
    "translit": {
     "ru": "астгх",
     "en": "astgh"
@@ -15157,6 +15343,7 @@
    "ru": "вино",
    "en": "wine",
    "pos": "noun",
+   "emo": "🍷",
    "translit": {
     "ru": "гини",
     "en": "gini"
@@ -15297,6 +15484,7 @@
    "ru": "сигарета, табак",
    "en": "cigarette, tobacco",
    "pos": "noun",
+   "emo": "🚬",
    "translit": {
     "ru": "цхахот",
     "en": "tskhakhot"
@@ -15535,6 +15723,7 @@
    "ru": "радио",
    "en": "radio",
    "pos": "noun",
+   "emo": "📻",
    "translit": {
     "ru": "радио",
     "en": "radio"
@@ -15745,6 +15934,7 @@
    "ru": "фестиваль",
    "en": "festival",
    "pos": "noun",
+   "emo": "🎪",
    "translit": {
     "ru": "паратон",
     "en": "paraton"
@@ -16123,6 +16313,7 @@
    "ru": "могила",
    "en": "grave",
    "pos": "noun",
+   "emo": "🪦",
    "translit": {
     "ru": "герезман",
     "en": "gerezman"
@@ -16165,6 +16356,7 @@
    "ru": "нос",
    "en": "nose",
    "pos": "noun",
+   "emo": "👃",
    "translit": {
     "ru": "кит",
     "en": "kit"
@@ -16179,6 +16371,7 @@
    "ru": "кино",
    "en": "cinema",
    "pos": "noun",
+   "emo": "🎦",
    "translit": {
     "ru": "кино",
     "en": "kino"
@@ -16249,6 +16442,7 @@
    "ru": "пара",
    "en": "pair, couple",
    "pos": "noun",
+   "emo": "👫",
    "translit": {
     "ru": "зуйг",
     "en": "zuyg"
@@ -16305,6 +16499,7 @@
    "ru": "золото",
    "en": "gold",
    "pos": "noun",
+   "emo": "🪙",
    "translit": {
     "ru": "воски",
     "en": "voski"
@@ -16319,6 +16514,7 @@
    "ru": "белый",
    "en": "white",
    "pos": "adj",
+   "emo": "⚪",
    "translit": {
     "ru": "спитак",
     "en": "spitak"
@@ -16333,6 +16529,7 @@
    "ru": "свеча",
    "en": "candle",
    "pos": "noun",
+   "emo": "🕯️",
    "translit": {
     "ru": "мом",
     "en": "mom"
@@ -16459,6 +16656,7 @@
    "ru": "остров",
    "en": "island",
    "pos": "noun",
+   "emo": "🏝️",
    "translit": {
     "ru": "кгхзи",
     "en": "kghzi"
@@ -16683,6 +16881,7 @@
    "ru": "старуха",
    "en": "old woman",
    "pos": "noun",
+   "emo": "👵",
    "translit": {
     "ru": "парав",
     "en": "parav"
@@ -16879,6 +17078,7 @@
    "ru": "инженер",
    "en": "engineer",
    "pos": "noun",
+   "emo": "👨‍🔧",
    "translit": {
     "ru": "инженер",
     "en": "inzhener"
@@ -17215,6 +17415,7 @@
    "ru": "холодный",
    "en": "cold",
    "pos": "adj",
+   "emo": "🥶",
    "translit": {
     "ru": "сары",
     "en": "sarə"
@@ -17257,6 +17458,7 @@
    "ru": "снег",
    "en": "snow",
    "pos": "noun",
+   "emo": "❄️",
    "translit": {
     "ru": "дзюн",
     "en": "dzyun"
@@ -17355,6 +17557,7 @@
    "ru": "океан",
    "en": "ocean",
    "pos": "noun",
+   "emo": "🌊",
    "translit": {
     "ru": "овкианос",
     "en": "ovkianos"
@@ -17383,6 +17586,7 @@
    "ru": "запад",
    "en": "west",
    "pos": "noun",
+   "emo": "⬅️",
    "translit": {
     "ru": "аревмутк",
     "en": "arevmutk"
@@ -17439,6 +17643,7 @@
    "ru": "огонь",
    "en": "fire",
    "pos": "noun",
+   "emo": "🔥",
    "translit": {
     "ru": "крак",
     "en": "krak"
@@ -17453,6 +17658,7 @@
    "ru": "экран",
    "en": "screen",
    "pos": "noun",
+   "emo": "🖥️",
    "translit": {
     "ru": "экран",
     "en": "ekran"
@@ -17635,6 +17841,7 @@
    "ru": "профессор",
    "en": "professor",
    "pos": "noun",
+   "emo": "👨‍🏫",
    "translit": {
     "ru": "професор",
     "en": "profesor"
@@ -17733,6 +17940,7 @@
    "ru": "больница",
    "en": "hospital",
    "pos": "noun",
+   "emo": "🏥",
    "translit": {
     "ru": "hиванданоц",
     "en": "hivandanots"
@@ -17901,6 +18109,7 @@
    "ru": "шоссе",
    "en": "highway",
    "pos": "noun",
+   "emo": "🛣️",
    "translit": {
     "ru": "майругхи",
     "en": "mayrughi"
@@ -17915,6 +18124,7 @@
    "ru": "бутылка",
    "en": "bottle",
    "pos": "noun",
+   "emo": "🍾",
    "translit": {
     "ru": "шиш",
     "en": "shish"
@@ -17957,6 +18167,7 @@
    "ru": "парк",
    "en": "park",
    "pos": "noun",
+   "emo": "🏞️",
    "translit": {
     "ru": "збосайги",
     "en": "zbosaygi"
@@ -17985,6 +18196,7 @@
    "ru": "красный",
    "en": "red",
    "pos": "adj",
+   "emo": "🔴",
    "translit": {
     "ru": "кармир",
     "en": "karmir"
@@ -18139,6 +18351,7 @@
    "ru": "погода",
    "en": "weather",
    "pos": "noun",
+   "emo": "🌦️",
    "translit": {
     "ru": "егханак",
     "en": "yeghanak"
@@ -18181,6 +18394,7 @@
    "ru": "оркестр",
    "en": "orchestra",
    "pos": "noun",
+   "emo": "🎻",
    "translit": {
     "ru": "нвагахумб",
     "en": "nvagakhumb"
@@ -18237,6 +18451,7 @@
    "ru": "шум",
    "en": "noise",
    "pos": "noun",
+   "emo": "🔊",
    "translit": {
     "ru": "агхмук",
     "en": "aghmuk"
@@ -18251,6 +18466,7 @@
    "ru": "тьма",
    "en": "darkness",
    "pos": "noun",
+   "emo": "🌑",
    "translit": {
     "ru": "хавар",
     "en": "khavar"
@@ -18279,6 +18495,7 @@
    "ru": "корабль",
    "en": "ship",
    "pos": "noun",
+   "emo": "🚢",
    "translit": {
     "ru": "нав",
     "en": "nav"
@@ -18671,6 +18888,7 @@
    "ru": "волос",
    "en": "hair",
    "pos": "noun",
+   "emo": "💇",
    "translit": {
     "ru": "маз",
     "en": "maz"
@@ -18937,6 +19155,7 @@
    "ru": "улыбка",
    "en": "smile",
    "pos": "noun",
+   "emo": "😁",
    "translit": {
     "ru": "жпит",
     "en": "zhpit"
@@ -18979,6 +19198,7 @@
    "ru": "корова",
    "en": "cow",
    "pos": "noun",
+   "emo": "🐄",
    "translit": {
     "ru": "ков",
     "en": "kov"
@@ -19007,6 +19227,7 @@
    "ru": "скотина, животное",
    "en": "cattle, beast",
    "pos": "noun",
+   "emo": "🐂",
    "translit": {
     "ru": "анасун",
     "en": "anasun"
@@ -19175,6 +19396,7 @@
    "ru": "трава",
    "en": "grass",
    "pos": "noun",
+   "emo": "🌱",
    "translit": {
     "ru": "хот",
     "en": "khot"
@@ -19273,6 +19495,7 @@
    "ru": "вагон",
    "en": "carriage, wagon",
    "pos": "noun",
+   "emo": "🚃",
    "translit": {
     "ru": "вагон",
     "en": "vagon"
@@ -19287,6 +19510,7 @@
    "ru": "муравей",
    "en": "ant",
    "pos": "noun",
+   "emo": "🐜",
    "translit": {
     "ru": "мрджюн",
     "en": "mrjyun"
@@ -19315,6 +19539,7 @@
    "ru": "обувь, ботинок",
    "en": "shoe",
    "pos": "noun",
+   "emo": "👞",
    "translit": {
     "ru": "кошик",
     "en": "koshik"
@@ -19371,6 +19596,7 @@
    "ru": "концерт",
    "en": "concert",
    "pos": "noun",
+   "emo": "🎤",
    "translit": {
     "ru": "hамерг",
     "en": "hamerg"
@@ -19385,6 +19611,7 @@
    "ru": "пассажир",
    "en": "passenger",
    "pos": "noun",
+   "emo": "🧳",
    "translit": {
     "ru": "угхевор",
     "en": "ughevor"
@@ -19791,6 +20018,7 @@
    "ru": "король, царь",
    "en": "king",
    "pos": "noun",
+   "emo": "👑",
    "translit": {
     "ru": "тагавор",
     "en": "tagavor"
@@ -19847,6 +20075,7 @@
    "ru": "свинья",
    "en": "pig",
    "pos": "noun",
+   "emo": "🐖",
    "translit": {
     "ru": "хоз",
     "en": "khoz"
@@ -19987,6 +20216,7 @@
    "ru": "зеркало",
    "en": "mirror",
    "pos": "noun",
+   "emo": "🪞",
    "translit": {
     "ru": "hайели",
     "en": "hayeli"
@@ -20001,6 +20231,7 @@
    "ru": "дым",
    "en": "smoke",
    "pos": "noun",
+   "emo": "💨",
    "translit": {
     "ru": "цух",
     "en": "tsukh"
@@ -20127,6 +20358,7 @@
    "ru": "шерсть",
    "en": "wool",
    "pos": "noun",
+   "emo": "🧶",
    "translit": {
     "ru": "бурд",
     "en": "burd"
@@ -20225,6 +20457,7 @@
    "ru": "сказка",
    "en": "fairy tale",
    "pos": "noun",
+   "emo": "🧚",
    "translit": {
     "ru": "hекиат",
     "en": "hekiat"
@@ -20253,6 +20486,7 @@
    "ru": "кость",
    "en": "bone",
    "pos": "noun",
+   "emo": "🦴",
    "translit": {
     "ru": "воскор",
     "en": "voskor"
@@ -21023,6 +21257,7 @@
    "ru": "железная дорога",
    "en": "railway",
    "pos": "noun",
+   "emo": "🛤️",
    "translit": {
     "ru": "еркатугхи",
     "en": "yerkatughi"
@@ -21051,6 +21286,7 @@
    "ru": "футбол",
    "en": "football",
    "pos": "noun",
+   "emo": "⚽",
    "translit": {
     "ru": "футбол",
     "en": "futbol"
@@ -21149,6 +21385,7 @@
    "ru": "яйцо",
    "en": "egg",
    "pos": "noun",
+   "emo": "🥚",
    "translit": {
     "ru": "дзу",
     "en": "dzu"
@@ -21317,6 +21554,7 @@
    "ru": "королева",
    "en": "queen",
    "pos": "noun",
+   "emo": "👸",
    "translit": {
     "ru": "тагуhи",
     "en": "taguhi"
@@ -21387,6 +21625,7 @@
    "ru": "луна",
    "en": "moon",
    "pos": "noun",
+   "emo": "🌙",
    "translit": {
     "ru": "лусин",
     "en": "lusin"
@@ -21457,6 +21696,7 @@
    "ru": "полдень",
    "en": "noon",
    "pos": "noun",
+   "emo": "🕛",
    "translit": {
     "ru": "кесор",
     "en": "kesor"
@@ -21513,6 +21753,7 @@
    "ru": "игрушка",
    "en": "toy",
    "pos": "noun",
+   "emo": "🧸",
    "translit": {
     "ru": "хагхалик",
     "en": "khaghalik"
@@ -21541,6 +21782,7 @@
    "ru": "вкус",
    "en": "taste",
    "pos": "noun",
+   "emo": "😋",
    "translit": {
     "ru": "hам",
     "en": "ham"
@@ -21765,6 +22007,7 @@
    "ru": "музыка",
    "en": "music",
    "pos": "noun",
+   "emo": "🎶",
    "translit": {
     "ru": "еражштутюн",
     "en": "yerazhshtutyun"
@@ -21835,6 +22078,7 @@
    "ru": "осень",
    "en": "autumn",
    "pos": "noun",
+   "emo": "🍂",
    "translit": {
     "ru": "ашун",
     "en": "ashun"
@@ -22031,6 +22275,7 @@
    "ru": "мозг",
    "en": "brain",
    "pos": "noun",
+   "emo": "🧠",
    "translit": {
     "ru": "угхегх",
     "en": "ughegh"
@@ -22045,6 +22290,7 @@
    "ru": "плач",
    "en": "crying",
    "pos": "noun",
+   "emo": "😢",
    "translit": {
     "ru": "лац",
     "en": "lats"
@@ -22129,6 +22375,7 @@
    "ru": "ключ",
    "en": "key",
    "pos": "noun",
+   "emo": "🔑",
    "translit": {
     "ru": "банали",
     "en": "banali"
@@ -22185,6 +22432,7 @@
    "ru": "берег моря",
    "en": "seashore",
    "pos": "noun",
+   "emo": "🏖️",
    "translit": {
     "ru": "цовап",
     "en": "tsovap"
@@ -22213,6 +22461,7 @@
    "ru": "шапка, шляпа",
    "en": "hat",
    "pos": "noun",
+   "emo": "🎩",
    "translit": {
     "ru": "глхарк",
     "en": "glkhark"
@@ -22283,6 +22532,7 @@
    "ru": "шахматы",
    "en": "chess",
    "pos": "noun",
+   "emo": "♟️",
    "translit": {
     "ru": "шахмат",
     "en": "shakhmat"
@@ -22325,6 +22575,7 @@
    "ru": "поэт",
    "en": "poet",
    "pos": "noun",
+   "emo": "✍️",
    "translit": {
     "ru": "банастегхц",
     "en": "banasteghts"
@@ -22465,6 +22716,7 @@
    "ru": "полиция",
    "en": "police",
    "pos": "noun",
+   "emo": "🚓",
    "translit": {
     "ru": "востиканутюн",
     "en": "vostikanutyun"
@@ -22591,6 +22843,7 @@
    "ru": "овца",
    "en": "sheep",
    "pos": "noun",
+   "emo": "🐑",
    "translit": {
     "ru": "вочхар",
     "en": "vochkhar"
@@ -22731,6 +22984,7 @@
    "ru": "гора",
    "en": "mountain",
    "pos": "noun",
+   "emo": "🏔️",
    "translit": {
     "ru": "сар",
     "en": "sar"
@@ -22983,6 +23237,7 @@
    "ru": "автобус",
    "en": "bus",
    "pos": "noun",
+   "emo": "🚌",
    "translit": {
     "ru": "автобус",
     "en": "avtobus"
@@ -23249,6 +23504,7 @@
    "ru": "кровать",
    "en": "bed",
    "pos": "noun",
+   "emo": "🛏️",
    "translit": {
     "ru": "маhчакал",
     "en": "mahchakal"
@@ -23263,6 +23519,7 @@
    "ru": "учитель",
    "en": "teacher",
    "pos": "noun",
+   "emo": "👨‍🏫",
    "translit": {
     "ru": "усуцич",
     "en": "usutsich"
@@ -23403,6 +23660,7 @@
    "ru": "ложь",
    "en": "lie",
    "pos": "noun",
+   "emo": "🤥",
    "translit": {
     "ru": "сут",
     "en": "sut"
@@ -23459,6 +23717,7 @@
    "ru": "роза",
    "en": "rose",
    "pos": "noun",
+   "emo": "🌹",
    "translit": {
     "ru": "вард",
     "en": "vard"
@@ -23627,6 +23886,7 @@
    "ru": "череп",
    "en": "skull",
    "pos": "noun",
+   "emo": "💀",
    "translit": {
     "ru": "ганг",
     "en": "gang"
@@ -23809,6 +24069,7 @@
    "ru": "сторож, охранник",
    "en": "guard",
    "pos": "noun",
+   "emo": "💂",
    "translit": {
     "ru": "паhак",
     "en": "pahak"
@@ -23963,6 +24224,7 @@
    "ru": "серебро",
    "en": "silver",
    "pos": "noun",
+   "emo": "🥈",
    "translit": {
     "ru": "арцат",
     "en": "artsat"
@@ -24061,6 +24323,7 @@
    "ru": "суп",
    "en": "soup",
    "pos": "noun",
+   "emo": "🍲",
    "translit": {
     "ru": "апур",
     "en": "apur"
@@ -24453,6 +24716,7 @@
    "ru": "теннис",
    "en": "tennis",
    "pos": "noun",
+   "emo": "🎾",
    "translit": {
     "ru": "тенис",
     "en": "tenis"
@@ -24523,6 +24787,7 @@
    "ru": "яблоко",
    "en": "apple",
    "pos": "noun",
+   "emo": "🍎",
    "translit": {
     "ru": "хндзор",
     "en": "khndzor"
@@ -24691,6 +24956,7 @@
    "ru": "курица",
    "en": "hen",
    "pos": "noun",
+   "emo": "🐔",
    "translit": {
     "ru": "hав",
     "en": "hav"
@@ -25027,6 +25293,7 @@
    "ru": "список",
    "en": "list",
    "pos": "noun",
+   "emo": "📋",
    "translit": {
     "ru": "цуцак",
     "en": "tsutsak"
@@ -25097,6 +25364,7 @@
    "ru": "счастье",
    "en": "happiness",
    "pos": "noun",
+   "emo": "😊",
    "translit": {
     "ru": "ерджанкутюн",
     "en": "yerjankutyun"
@@ -25167,6 +25435,7 @@
    "ru": "лаборатория",
    "en": "laboratory",
    "pos": "noun",
+   "emo": "🧪",
    "translit": {
     "ru": "лабораториа",
     "en": "laboratoria"
@@ -25377,6 +25646,7 @@
    "ru": "автомобиль",
    "en": "car",
    "pos": "noun",
+   "emo": "🚗",
    "translit": {
     "ru": "автомекена",
     "en": "avtomekena"
@@ -25461,6 +25731,7 @@
    "ru": "лекарство",
    "en": "medicine",
    "pos": "noun",
+   "emo": "💊",
    "translit": {
     "ru": "дегх",
     "en": "degh"
@@ -25503,6 +25774,7 @@
    "ru": "гриб",
    "en": "mushroom",
    "pos": "noun",
+   "emo": "🍄",
    "translit": {
     "ru": "сунк",
     "en": "sunk"
@@ -25517,6 +25789,7 @@
    "ru": "мост",
    "en": "bridge",
    "pos": "noun",
+   "emo": "🌉",
    "translit": {
     "ru": "камурдж",
     "en": "kamurj"
@@ -25643,6 +25916,7 @@
    "ru": "школьник",
    "en": "schoolchild",
    "pos": "noun",
+   "emo": "🎒",
    "translit": {
     "ru": "дпроцакан",
     "en": "dprotsakan"
@@ -25685,6 +25959,7 @@
    "ru": "космический корабль",
    "en": "spaceship",
    "pos": "noun",
+   "emo": "🚀",
    "translit": {
     "ru": "тиезеранав",
     "en": "tiezeranav"
@@ -25965,6 +26240,7 @@
    "ru": "кубок, чаша",
    "en": "cup",
    "pos": "noun",
+   "emo": "🏆",
    "translit": {
     "ru": "гават",
     "en": "gavat"
@@ -26105,6 +26381,7 @@
    "ru": "диплом",
    "en": "diploma",
    "pos": "noun",
+   "emo": "📜",
    "translit": {
     "ru": "диплом",
     "en": "diplom"
@@ -26455,6 +26732,7 @@
    "ru": "нож",
    "en": "knife",
    "pos": "noun",
+   "emo": "🔪",
    "translit": {
     "ru": "данак",
     "en": "danak"
@@ -26483,6 +26761,7 @@
    "ru": "еда",
    "en": "food",
    "pos": "noun",
+   "emo": "🍽️",
    "translit": {
     "ru": "утелик",
     "en": "utelik"
@@ -26497,6 +26776,7 @@
    "ru": "подарок",
    "en": "gift",
    "pos": "noun",
+   "emo": "🎁",
    "translit": {
     "ru": "нвер",
     "en": "nver"
@@ -26637,6 +26917,7 @@
    "ru": "рассвет",
    "en": "dawn",
    "pos": "noun",
+   "emo": "🌄",
    "translit": {
     "ru": "лусабац",
     "en": "lusabats"
@@ -26651,6 +26932,7 @@
    "ru": "грустный",
    "en": "sad",
    "pos": "adj",
+   "emo": "😞",
    "translit": {
     "ru": "тхур",
     "en": "tkhur"
@@ -26791,6 +27073,7 @@
    "ru": "кукуруза",
    "en": "corn",
    "pos": "noun",
+   "emo": "🌽",
    "translit": {
     "ru": "египтацорен",
     "en": "yegiptatsoren"
@@ -27141,6 +27424,7 @@
    "ru": "ребёнок, младенец",
    "en": "child, infant",
    "pos": "noun",
+   "emo": "👶",
    "translit": {
     "ru": "манук",
     "en": "manuk"
@@ -27225,6 +27509,7 @@
    "ru": "энергия",
    "en": "energy",
    "pos": "noun",
+   "emo": "⚡",
    "translit": {
     "ru": "энергиа",
     "en": "energia"
@@ -27267,6 +27552,7 @@
    "ru": "ремонт",
    "en": "repair",
    "pos": "noun",
+   "emo": "🔧",
    "translit": {
     "ru": "норогум",
     "en": "norogum"
@@ -27337,6 +27623,7 @@
    "ru": "синий",
    "en": "blue",
    "pos": "adj",
+   "emo": "🔵",
    "translit": {
     "ru": "капуйт",
     "en": "kapuyt"
@@ -27519,6 +27806,7 @@
    "ru": "часы",
    "en": "watch, clock",
    "pos": "noun",
+   "emo": "⌚",
    "translit": {
     "ru": "жамацуйц",
     "en": "zhamatsuyts"
@@ -27589,6 +27877,7 @@
    "ru": "бабушка",
    "en": "grandmother",
    "pos": "noun",
+   "emo": "👵",
    "translit": {
     "ru": "тат",
     "en": "tat"
@@ -27799,6 +28088,7 @@
    "ru": "полицейский",
    "en": "police officer",
    "pos": "noun",
+   "emo": "👮",
    "translit": {
     "ru": "востикан",
     "en": "vostikan"
@@ -27939,6 +28229,7 @@
    "ru": "планета",
    "en": "planet",
    "pos": "noun",
+   "emo": "🪐",
    "translit": {
     "ru": "молорак",
     "en": "molorak"
@@ -28037,6 +28328,7 @@
    "ru": "окно",
    "en": "window",
    "pos": "noun",
+   "emo": "🪟",
    "translit": {
     "ru": "лусамут",
     "en": "lusamut"
@@ -28049,6 +28341,7 @@
    "ru": "пальто",
    "en": "coat",
    "pos": "noun",
+   "emo": "🧥",
    "translit": {
     "ru": "верарку",
     "en": "verarku"
@@ -28061,6 +28354,7 @@
    "ru": "метро",
    "en": "metro",
    "pos": "noun",
+   "emo": "🚇",
    "translit": {
     "ru": "метро",
     "en": "metro"
@@ -28097,6 +28391,7 @@
    "ru": "клубника",
    "en": "strawberry",
    "pos": "noun",
+   "emo": "🍓",
    "translit": {
     "ru": "елак",
     "en": "yelak"
@@ -28133,6 +28428,7 @@
    "ru": "лимон",
    "en": "lemon",
    "pos": "noun",
+   "emo": "🍋",
    "translit": {
     "ru": "китрон",
     "en": "kitron"
@@ -28157,6 +28453,7 @@
    "ru": "лодка",
    "en": "boat",
    "pos": "noun",
+   "emo": "⛵",
    "translit": {
     "ru": "навак",
     "en": "navak"
@@ -28169,6 +28466,7 @@
    "ru": "билет",
    "en": "ticket",
    "pos": "noun",
+   "emo": "🎫",
    "translit": {
     "ru": "томс",
     "en": "toms"
@@ -28193,6 +28491,7 @@
    "ru": "тетрадь",
    "en": "notebook",
    "pos": "noun",
+   "emo": "📓",
    "translit": {
     "ru": "тетр",
     "en": "tetr"
@@ -28265,6 +28564,7 @@
    "ru": "нитка",
    "en": "thread",
    "pos": "noun",
+   "emo": "🧵",
    "translit": {
     "ru": "тел",
     "en": "tel"
@@ -28301,6 +28601,7 @@
    "ru": "лягушка",
    "en": "frog",
    "pos": "noun",
+   "emo": "🐸",
    "translit": {
     "ru": "горт",
     "en": "gort"
@@ -28349,6 +28650,7 @@
    "ru": "невеста; невестка",
    "en": "bride; daughter-in-law",
    "pos": "noun",
+   "emo": "👰",
    "translit": {
     "ru": "hарс",
     "en": "hars"

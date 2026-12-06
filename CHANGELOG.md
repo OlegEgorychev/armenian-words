@@ -9,6 +9,16 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.10] — 2026-12-06
+
+### Added
+- **Pictures for words.** About 340 concrete words now have an emoji picture: 🐈 կատու, 🍎 խնձոր, 🚌 ավտոբուս, 👂 ականջ, 🌧️ անձրև, colours 🔴 🟢 🔵 and so on. A picture next to the word helps to remember it. Abstract words have no picture on purpose.
+- The picture is on the new-word card, next to the translation when the translation is the question (Translation → word, Builder, Writing, Keyboard "Type the translation") and in the dictionary list. When the Armenian word is the question (Word → translation, Reading, Dictation), it appears only after you answer.
+- **Setting "Word pictures: On / Off"** in Dictionary → Settings.
+
+### Notes
+- New optional field `emo` in `words.json`; the built-in word list got an optional 5th column with the picture.
+
 ## [0.6.9] — 2026-12-06
 
 ### Changed
