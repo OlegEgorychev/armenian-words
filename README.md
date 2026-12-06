@@ -80,7 +80,7 @@ Every word has a status, shown as a coloured badge in the dictionary (with a sta
 - a correct answer on a retry gives half XP (rounded down);
 - the progress bar shrinks when tasks are removed.
 
-**How Struggling words come back:** up to 2 of them join each Brainstorm / daily lesson, they make up at most 30% of a single-exercise training, and the 💪 *Tricky words* training (also the "Struggling: N → Practice" line on the home screen) practises only them. **Two mistake-free sessions in a row** (or passing all five exercises) clear the status. The summary screen lists the words set aside; tap one to look at it calmly, without a test.
+**How Struggling words come back:** up to 2 of them join each Brainstorm / daily lesson, they make up at most 30% of a single-exercise training, and the 💪 *Tricky words* training (also the red-counter **My mistakes** card on the home screen) practises only them. **Two mistake-free sessions in a row** (or passing all five exercises) clear the status. The summary screen lists the words set aside; tap one to look at it calmly, without a test.
 
 **Letters follow the same mistake limit** (letter quiz, handwriting, letters in the daily lesson): a missed letter question comes back 3 tasks later, 2 mistakes on the same question remove it, 3 mistakes on one letter set it aside until the next session. Nothing is saved for a set-aside letter (no Struggling status); its mistakes already lowered its mastery.
 
@@ -175,13 +175,13 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.0** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.6** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|
 | 0.5.0 | Baseline | everything built before versioning |
 | **0.6.0** | Every day | ✅ Daily lesson · ✅ dictionary moved to `words.json` (2000 words) · ✅ Enter without an answer = "I don't know" · ✅ PWA (install + offline) · ✅ Keyboard trainer |
-| **0.7.0** | Memory and sound | emoji for words (moved from 0.6.0) · smart spaced repetition (FSRS/SM-2) · recorded mp3 audio · listening exercise · stats · ✅ word statuses and "hard words" |
+| **0.7.0** | Memory and sound | emoji for words (moved from 0.6.0) · smart spaced repetition (FSRS/SM-2) · recorded mp3 audio · listening exercise · stats · ✅ word statuses and "hard words" · ✅ "My mistakes" card |
 | **0.8.0** | Everywhere | ✅ cloud sync (Google sign-in) · reminders (push) · own words: edit + RU/EN · CSV/Anki import · topics for life in Yerevan |
 | **0.9.0** | Living language | phrases and short sentences · "Expressions" exercise · grammar mini-lessons · reading real signs |
 | **1.0.0** | Release | AI conversation practice · citizenship exam track · Android app in Google Play · promotion in Armenian communities |

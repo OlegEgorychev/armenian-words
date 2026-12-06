@@ -9,6 +9,14 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.6] — 2026-12-06
+
+### Added
+- **"My mistakes" card on the home screen**, right under the Daily lesson (like the mistakes collection in Duolingo). A red counter shows how many *Struggling* words there are, the first few words are listed, and a tap starts the 💪 Tricky words training. The card appears only when there are such words. Words hidden by the current word set filters are mentioned in a small line ("3 more outside the chosen word set").
+
+### Changed
+- The small "Struggling: N → Practice" line under the home stats is replaced by the new card.
+
 ## [0.6.5] — 2026-12-05
 
 ### Fixed
