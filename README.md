@@ -127,7 +127,8 @@ With **“Only words made of learned letters”** turned on (default), every wor
 - **new words come in frequency order** — the most useful words first. In Settings you can switch to "By topic"
 - **filters**: level and part of speech (nouns, verbs, adjectives, adverbs, pronouns, function words). On the home screen they sit behind one *Word set ▾* button (a bottom sheet) and apply to all exercises; the dictionary has its own filters and sorting (by frequency, A–Z, by topic). They combine with "Only words made of learned letters"
 - the Dictionary tab shows progress per level: "Top 500: 37 / 500 learned"; the home screen shows one line for the first level not finished yet
-- 15 topics from the original list are kept (basics, common words, family, food, home, city, nature, animals, body, numbers, colours & qualities, time, verbs, study & work, misc); new words are in the topic "Other words"
+- 14 topics from the original list are kept (basics, common words, family, food, home, city, nature, animals, body, colours & qualities, time, verbs, study & work, misc); new words are in the topic "Other words"
+- **numbers** are split into 6 sets from easy to hard: *Numbers 1: 0–10*, *Numbers 2: 11–20*, *Numbers 3: tens* (30–100), *Numbers 4: big & parts* (1000, million, billion, ½, 1½, ¼), *Numbers 5: compound* (21, 25, 35, 99, 200, 500, 2000), *Numbers 6: ordinals* (1st–10th). Translations show the digit, e.g. "four (4)"
 - words appear early: with the 8 most frequent letters learned (ա ն ր ո ե ի մ ու) about 28 words are available, with 10 letters about 90, with 15 letters about 390, with 20 letters about 720
 
 **Where the frequency comes from.** Rank = 0.5 × lemma frequency in the [UD Armenian-ArmTDP](https://universaldependencies.org/treebanks/hy_armtdp/) corpus + 0.5 × frequency in OpenSubtitles ([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords)), both per million words, followed by manual cleanup (proper nouns, junk). The corpus is mostly news and literature, so the list includes some bookish words. Transcription is letter-by-letter.
@@ -175,7 +176,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.7** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.8** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|

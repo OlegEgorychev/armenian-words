@@ -9,6 +9,16 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.8] — 2026-12-06
+
+### Added
+- **Numbers in 6 word sets, from easy to hard.** The old single *Numbers* topic is split into *Numbers 1: 0–10* → *Numbers 2: 11–20* → *Numbers 3: tens* (30–90 and 100) → *Numbers 4: big & parts* (thousand, million, billion, half, one and a half, quarter) → *Numbers 5: compound* (21, 25, 35, 99, 200, 500, 2000) → *Numbers 6: ordinals* (first … tenth). Pick any of them in *Word set ▾*.
+- 25 new words: zero, 13, 16–19, the tens 30–90, billion, the compound numbers and the ordinals 7th–10th. Number words that were already in the frequency dictionary (11, 12, 14, 15, 20, million, ¼, 1½, first … sixth) moved from *Other words* into the number sets.
+
+### Changed
+- Number translations now show the digit: "four (4)", "fifth (5th)", "half (½)".
+- A saved word set that had the old *Numbers* topic now selects all six number sets.
+
 ## [0.6.7] — 2026-12-06
 
 ### Changed

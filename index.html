@@ -467,17 +467,64 @@ const RAW = `
 ձեռք | рука | hand, arm | дзерк
 ոտք | нога | foot, leg | вотк
 սիրտ | сердце | heart | сирт
-# Числа | Numbers
-մեկ | один | one | мек
-երկու | два | two | ерку
-երեք | три | three | ерек
-չորս | четыре | four | чорс
-հինգ | пять | five | hинг
-վեց | шесть | six | вец
-յոթ | семь | seven | йот
-ութ | восемь | eight | ут
-ինը | девять | nine | ины
-տաս | десять | ten | тас
+# Числа 1: 0–10 | Numbers 1: 0–10
+զրո | ноль (0) | zero (0) | зро
+մեկ | один (1) | one (1) | мек
+երկու | два (2) | two (2) | ерку
+երեք | три (3) | three (3) | ерек
+չորս | четыре (4) | four (4) | чорс
+հինգ | пять (5) | five (5) | hинг
+վեց | шесть (6) | six (6) | вец
+յոթ | семь (7) | seven (7) | йот
+ութ | восемь (8) | eight (8) | ут
+ինը | девять (9) | nine (9) | ины
+տաս | десять (10) | ten (10) | тас
+# Числа 2: 11–20 | Numbers 2: 11–20
+տասնմեկ | одиннадцать (11) | eleven (11) | таснмек
+տասներկու | двенадцать (12) | twelve (12) | таснерку
+տասներեք | тринадцать (13) | thirteen (13) | таснерек
+տասնչորս | четырнадцать (14) | fourteen (14) | таснчорс
+տասնհինգ | пятнадцать (15) | fifteen (15) | таснhинг
+տասնվեց | шестнадцать (16) | sixteen (16) | таснвец
+տասնյոթ | семнадцать (17) | seventeen (17) | таснйот
+տասնութ | восемнадцать (18) | eighteen (18) | таснут
+տասնինը | девятнадцать (19) | nineteen (19) | таснины
+քսան | двадцать (20) | twenty (20) | ксан
+# Числа 3: десятки | Numbers 3: tens
+երեսուն | тридцать (30) | thirty (30) | ересун
+քառասուն | сорок (40) | forty (40) | карасун
+հիսուն | пятьдесят (50) | fifty (50) | hисун
+վաթսուն | шестьдесят (60) | sixty (60) | ватсун
+յոթանասուն | семьдесят (70) | seventy (70) | йотанасун
+ութսուն | восемьдесят (80) | eighty (80) | утсун
+իննսուն | девяносто (90) | ninety (90) | иннсун
+հարյուր | сто (100) | hundred (100) | hарюр
+# Числа 4: большие и доли | Numbers 4: big & parts
+հազար | тысяча (1000) | thousand (1000) | hазар
+միլիոն | миллион | million | милион
+միլիարդ | миллиард | billion | милиард
+կես | половина (½) | half (½) | кес
+մեկուկես | полтора (1½) | one and a half (1½) | мекукес
+քառորդ | четверть (¼) | quarter (¼) | карорд
+# Числа 5: составные | Numbers 5: compound
+քսանմեկ | двадцать один (21) | twenty-one (21) | ксанмек
+քսանհինգ | двадцать пять (25) | twenty-five (25) | ксанhинг
+երեսունհինգ | тридцать пять (35) | thirty-five (35) | ересунhинг
+իննսունինը | девяносто девять (99) | ninety-nine (99) | иннсунины
+երկու հարյուր | двести (200) | two hundred (200) | ерку hарюр
+հինգ հարյուր | пятьсот (500) | five hundred (500) | hинг hарюр
+երկու հազար | две тысячи (2000) | two thousand (2000) | ерку hазар
+# Числа 6: порядковые | Numbers 6: ordinals
+առաջին | первый (1-й) | first (1st) | араджин
+երկրորդ | второй (2-й) | second (2nd) | еркрорд
+երրորդ | третий (3-й) | third (3rd) | еррорд
+չորրորդ | четвёртый (4-й) | fourth (4th) | чоррорд
+հինգերորդ | пятый (5-й) | fifth (5th) | hингерорд
+վեցերորդ | шестой (6-й) | sixth (6th) | вецерорд
+յոթերորդ | седьмой (7-й) | seventh (7th) | йотерорд
+ութերորդ | восьмой (8-й) | eighth (8th) | утерорд
+իններորդ | девятый (9-й) | ninth (9th) | иннерорд
+տասներորդ | десятый (10-й) | tenth (10th) | таснерорд
 # Цвета и признаки | Colours & qualities
 սպիտակ | белый | white | спитак
 սև | чёрный | black | сев
@@ -631,10 +678,6 @@ const RAW = `
 մատ | палец | finger | мат
 մարմին | тело | body | мармин
 արյուն | кровь | blood | арьюн
-# Числа | Numbers
-հարյուր | сто | hundred | hарьюр
-հազար | тысяча | thousand | hазар
-կես | половина | half | кес
 # Цвета и признаки | Colours & qualities
 վատ | плохой | bad | ват
 երկար | длинный | long | еркар
@@ -857,7 +900,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.7';
+const APP_VERSION='0.6.8';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -879,7 +922,9 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(defaults(
 if(!S.lang){let l='en';try{l=/^(ru|uk|be|kk|hy)/i.test(navigator.language||'')?'ru':'en';}catch(e){}S.lang=l;}
 if(Array.isArray(S.lettersOn)){S.sel=S.lettersOn;}delete S.lettersOn;
 // people who already practised before 0.6.4 are not asked about the goal: they keep the one they have
-function oldGoal(){if(!S.goalSet&&(Object.keys(S.xp||{}).length||(S.known||[]).length||S.goal!==30))S.goalSet=true;}
+function oldGoal(){if(!S.goalSet&&(Object.keys(S.xp||{}).length||(S.known||[]).length||S.goal!==30))S.goalSet=true;
+  // 0.6.8: the single "Числа" topic was split into 6 number sets; a saved filter on it now means all of them
+  if((S.themes||[]).includes('Числа'))S.themes=[...new Set(S.themes.flatMap(x=>x==='Числа'?[...RAW.matchAll(/^# (Числа [^|]+?) \|/gm)].map(m=>m[1]):[x]))];}
 oldGoal();
 function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   if(!(ses&&screen==='session'))syncSoon();}   // during a training the cloud copy is written once, at the end
@@ -905,7 +950,9 @@ const OTHER='Другие слова';
 // part of speech for the RAW words that are not in words.json (they have no rank)
 const RAW_POS=(()=>{const m={},add=(p,s)=>s.split(' ').forEach(w=>m[w]=p);
   add('intj','բարև խնդրեմ ցտեսություն երանի');
-  add('num','ինը տաս');
+  add('num','ինը տաս զրո տասներեք տասնվեց տասնյոթ տասնութ տասնինը երեսուն քառասուն հիսուն վաթսուն յոթանասուն ութսուն իննսուն միլիարդ քսանմեկ քսանհինգ երեսունհինգ իննսունինը');
+  add('adj','յոթերորդ ութերորդ իններորդ տասներորդ');
+  m['երկու հարյուր']=m['հինգ հարյուր']=m['երկու հազար']='num';
   add('pron','նրան իրեն');
   add('verb','կա արա արի եկ տուր կեր վաճառել');
   add('adj','դեղին համեղ կեղտոտ տկար մանր հիմար');
