@@ -230,6 +230,25 @@ nav button.on{color:var(--accent);font-weight:700}
 .aside button{border:1px solid rgba(240,130,30,.5);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:16px;cursor:pointer}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
 .ov .card{max-width:420px;width:100%;margin:0}
+/* word set button + bottom sheet */
+.setbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.setbtn.on{border-color:var(--accent);background:var(--accent-soft)}
+.setbtn .sb-l{display:flex;flex-direction:column;min-width:0}
+.setbtn small{font-size:12px;color:var(--muted)}
+.setbtn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setbtn .sb-r{color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.setbtn .sb-r em{font-style:normal;margin-left:6px;color:var(--ink)}
+.ov.sheet{align-items:flex-end;padding:0}
+.sh{width:100%;max-width:560px;max-height:85vh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:shUp .22s ease-out}
+@keyframes shUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sh{animation:none}}
+.sh-grip{width:40px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 8px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sh-h b{font-size:18px}
+.sh-reset{border:0;background:none;color:var(--accent);font:inherit;font-weight:600;padding:4px 0;cursor:pointer}
+.sh-body{overflow-y:auto;overscroll-behavior:contain;margin:4px -4px 12px;padding:0 4px}
+.sh-hint{font-size:13px;margin:2px 0 0}
+.sh-done{flex:none;width:100%}
 
 /* dictionary */
 .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin-bottom:10px}
@@ -770,10 +789,10 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
  f_avail:'🔓 Доступные',shown:'Показано {0} из {1}',showMore:'Показать ещё',
  orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',
- levelsT:'Частотный словарь',goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
+ levelsT:'Частотный словарь',goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
- setAside:'Отложим это слово, вернёмся к нему позже',setAsideL:'Отложим эту букву до следующего раза',lettersAside:'Отложено букв: {0}. Вернёмся к ним в следующий раз',noHard:'Трудных слов нет 🎉',hardGo:'Потренировать →',mistT:'Мои ошибки',mistD:'Слова, на которых ты ошибался. Потренируй их отдельно',mistOut:'Ещё {0} вне выбранного набора слов',mistAllOut:'Все такие слова вне выбранного набора слов ({0}). Поменяй фильтры ниже',
+ setAside:'Отложим это слово, вернёмся к нему позже',setAsideL:'Отложим эту букву до следующего раза',lettersAside:'Отложено букв: {0}. Вернёмся к ним в следующий раз',noHard:'Трудных слов нет 🎉',hardGo:'Потренировать →',mistT:'Мои ошибки',mistD:'Слова, на которых ты ошибался. Потренируй их отдельно',mistOut:'Ещё {0} вне выбранного набора слов',mistAllOut:'Все такие слова вне выбранного набора слов ({0}). Поменяй «Набор слов» ниже',
  setAsideN:'Отложено',stubborn:'Сегодня слова упрямые. Они вернутся в следующий раз',close:'Закрыть'},
 en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'in a row',weekL:'Last 7 days',goalLeft:'{0} XP to go — about {1} min',goalMet:"Today's goal is done",goalOver:'Goal done, plus {0} XP extra',goalHit:"🎉 Today's goal is done!",streakRisk:'Practise today to keep your streak (≈{0} min)',streakStart:'Start a streak: just ≈{0} min today',streakUp:'+1 day today',st_new:'new',st_learning:'learning',st_learned:'learned',st_due:'to review',
  themes:'Topics',all:'All',exercises:'Exercises',dict:'Dictionary',alphabet:'Alphabet',lettersN:'letters',
@@ -830,15 +849,15 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
  f_avail:'🔓 Available',shown:'Showing {0} of {1}',showMore:'Show more',
  orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',
- levelsT:'Frequency dictionary',goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
+ levelsT:'Frequency dictionary',goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
- setAside:"Let's set this word aside for now",setAsideL:"Let's set this letter aside until next time",lettersAside:"Letters set aside: {0}. We'll come back to them next time",noHard:'No tricky words 🎉',hardGo:'Practice →',mistT:'My mistakes',mistD:'Words you got wrong. Practise them on their own',mistOut:'{0} more outside the chosen word set',mistAllOut:'All of them are outside the chosen word set ({0}). Change the filters below',
+ setAside:"Let's set this word aside for now",setAsideL:"Let's set this letter aside until next time",lettersAside:"Letters set aside: {0}. We'll come back to them next time",noHard:'No tricky words 🎉',hardGo:'Practice →',mistT:'My mistakes',mistD:'Words you got wrong. Practise them on their own',mistOut:'{0} more outside the chosen word set',mistAllOut:'All of them are outside the chosen word set ({0}). Change the word set below',
  setAsideN:'Set aside',stubborn:"These words are stubborn today. They'll be back next time",close:'Close'}
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.6';
+const APP_VERSION='0.6.7';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1397,6 +1416,7 @@ function render(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('.fb,.ov').forEach(e=>e.remove());
   if(!READY){$app.innerHTML=loadScreen();return;}
+  if(screen!=='home')setOpen=false;
   if(screen==='home')rHome();
   else if(screen==='dict')rDict();
   else if(screen==='abc')rAbc();
@@ -1451,7 +1471,6 @@ function rHome(){
   const all=allWords(),cnt={new:0,learning:0,hard:0,learned:0,due:0,mastered:0};
   all.forEach(w=>cnt[status(w)]++);
   const xp=S.xp[today()]||0,g=S.goal;
-  const tc=th=>all.filter(w=>w.th===th).length;
   const noLetters=S.onlyKnown&&pool().length===0;   // nothing to train yet: the alphabet card stays on top as the first step
   $app.innerHTML=`
   ${topBar('Բառեր',t('appSub'))}
@@ -1469,22 +1488,18 @@ function rHome(){
   ${dailyCard()}
   ${mistakesCard(cnt.hard)}
   <h2>${t('exercises')}</h2>
+  ${setBtn()}
   <div class="grid">
     ${TR.map(x=>{const n=available(x.k);return `<button class="tr-card ${n?'':'dim'}" onclick="${x.k==='letters'?"A.go('lsetup')":`A.start('${x.k}')`}">
       <span class="cnt">${x.k==='letters'?n+' '+t('lettersN'):n}</span><div class="ico">${x.ico}</div><b>${trName(x.k)}</b><span>${x.k==='hard'&&!n?t('noHard'):trDesc(x.k)}</span></button>`;}).join('')}
   </div>
   <h2>${t('progressH')}</h2>
   <div class="card minis">${noLetters?'':miniLetters()}${miniLevels()}</div>
-  <h2>${t('wordSet')}</h2>
-  <div class="flt"><span class="muted">${t('themes')}</span><div class="chips">
-    <button class="chip ${S.themes.length?'':'on'}" onclick="A.theme('')">${t('all')}<em>${all.length}</em></button>
-    ${themesAll().map(th=>`<button class="chip ${S.themes.includes(th)?'on':''}" onclick="A.theme('${esc(th)}')">${esc(themeName(th))}<em>${tc(th)}</em></button>`).join('')}
-  </div></div>
-  ${filterChips(S.lvlF,S.posF,'A.lvl','A.pos')}
   <p class="muted" style="margin-top:16px">${t('foot')}</p>
   <a class="ver" href="https://github.com/OlegEgorychev/armenian-words/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v${APP_VERSION}</a>
   ${navHtml()}`;
   growRing(Math.min(1,xp/g));
+  if(setOpen)openSet();
 }
 /* ---------- Today's goal + day streak ----------
    One day counts toward the streak when it has any XP (same rule as before).
@@ -1570,6 +1585,45 @@ function dailyCard(){
     <div class="d-sub">${empty?t('dailyEmpty'):(done?t('dailyDone'):t('dailyD'))}</div>
     ${mix.length?`<div class="d-mix">${mix.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
   </button>`;
+}
+/* ---------- Word set: one button + bottom sheet (like "All words" in Lingualeo) ----------
+   The home screen shows only a summary of the chosen topics / level / part of speech
+   and the number of words in the set; the chips live in a bottom sheet.
+   A chip tap saves and re-renders as before; the sheet is re-opened with its scroll kept. */
+let setOpen=false,setScroll=0;
+function setSummary(){
+  const parts=[];
+  if(S.themes.length===1)parts.push(themeName(S.themes[0]));else if(S.themes.length>1)parts.push(t('setThemes',S.themes.length));
+  if(S.lvlF)parts.push(t('lvlTop',S.lvlF));
+  if(S.posF!=='all')parts.push(L().posF[S.posF]);
+  return parts.length?parts.join(' · '):t('setAll');
+}
+function nWords(n){return `${n} ${plural(n,L().wordForms)}`;}
+function setBtn(){
+  const custom=S.themes.length||S.lvlF||S.posF!=='all';
+  return `<button class="setbtn ${custom?'on':''}" onclick="A.setOpen()" aria-haspopup="dialog">
+    <span class="sb-l"><small>${t('wordSet')}</small><b>${esc(setSummary())}</b></span>
+    <span class="sb-r">${nWords(themed().length)}<em>▾</em></span></button>`;
+}
+function openSet(){
+  document.querySelectorAll('.ov').forEach(e=>e.remove());
+  const all=allWords(),tc=th=>all.filter(w=>w.th===th).length;
+  const custom=S.themes.length||S.lvlF||S.posF!=='all';
+  document.body.insertAdjacentHTML('beforeend',`<div class="ov sheet" onclick="if(event.target===this)A.setClose()">
+    <div class="sh" role="dialog" aria-modal="true" aria-label="${t('wordSet')}">
+      <div class="sh-grip"></div>
+      <div class="sh-h"><b>${t('wordSet')}</b>${custom?`<button class="sh-reset" onclick="A.setReset()">${t('setReset')}</button>`:''}</div>
+      <div class="sh-body" onscroll="setScroll=this.scrollTop">
+        <p class="muted sh-hint">${t('setHint')}</p>
+        <div class="flt"><span class="muted">${t('themes')}</span><div class="chips">
+          <button class="chip ${S.themes.length?'':'on'}" onclick="A.theme('')">${t('all')}<em>${all.length}</em></button>
+          ${themesAll().map(th=>`<button class="chip ${S.themes.includes(th)?'on':''}" onclick="A.theme('${esc(th)}')">${esc(themeName(th))}<em>${tc(th)}</em></button>`).join('')}
+        </div></div>
+        ${filterChips(S.lvlF,S.posF,'A.lvl','A.pos')}
+      </div>
+      <button class="btn sh-done" onclick="A.setClose()">${t('done')} · ${nWords(themed().length)}</button>
+    </div></div>`);
+  const b=document.querySelector('.sh-body');if(b)b.scrollTop=setScroll;
 }
 /* "My mistakes" card on the home screen (like Duolingo's mistakes collection).
    Shows "Struggling" words with a red counter; tap starts the Tricky words training.
@@ -1909,6 +1963,9 @@ const A={
   dsort(v){dictSort=v;dictN=100;render();},
   more(){dictN+=200;rList();},
   lvl(v){S.lvlF=v;save();render();},
+  setOpen(){setOpen=true;setScroll=0;openSet();},
+  setClose(){setOpen=false;document.querySelectorAll('.ov.sheet').forEach(e=>e.remove());},
+  setReset(){S.themes=[];S.lvlF=0;S.posF='all';save();render();},
   pos(v){S.posF=v;save();render();},
   order(v){S.order=v;save();render();},
   add(){
@@ -1971,7 +2028,7 @@ function keyDigit(e){
   return /^[0-9]$/.test(e.key)?+e.key:0;
 }
 window.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){const o=document.querySelector('.ov');if(o){o.remove();return;}}
+  if(e.key==='Escape'){const o=document.querySelector('.ov');if(o){if(o.classList.contains('sheet'))A.setClose();else o.remove();return;}}
   if(screen!=='session'||!ses||e.ctrlKey||e.metaKey||e.altKey)return;
   if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   const tk=cur();if(!tk)return;

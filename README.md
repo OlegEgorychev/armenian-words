@@ -125,7 +125,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 - **2068 words** with Russian and English translations: the 2000 most frequent words of Eastern Armenian (`words.json`) plus 68 everyday words from the original list (greetings, food, animals: բարև, լավաշ, խորոված…)
 - every word has a **frequency rank** (1 = most frequent), a **part of speech** and a **level**: Top 500 / 1000 / 1500 / 2000
 - **new words come in frequency order** — the most useful words first. In Settings you can switch to "By topic"
-- **filters**: level and part of speech (nouns, verbs, adjectives, adverbs, pronouns, function words). On the home screen they apply to all exercises; the dictionary has its own filters and sorting (by frequency, A–Z, by topic). They combine with "Only words made of learned letters"
+- **filters**: level and part of speech (nouns, verbs, adjectives, adverbs, pronouns, function words). On the home screen they sit behind one *Word set ▾* button (a bottom sheet) and apply to all exercises; the dictionary has its own filters and sorting (by frequency, A–Z, by topic). They combine with "Only words made of learned letters"
 - the Dictionary tab shows progress per level: "Top 500: 37 / 500 learned"; the home screen shows one line for the first level not finished yet
 - 15 topics from the original list are kept (basics, common words, family, food, home, city, nature, animals, body, numbers, colours & qualities, time, verbs, study & work, misc); new words are in the topic "Other words"
 - words appear early: with the 8 most frequent letters learned (ա ն ր ո ե ի մ ու) about 28 words are available, with 10 letters about 90, with 15 letters about 390, with 20 letters about 720
@@ -136,7 +136,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 
 - Transcription in Latin (English mode) or Cyrillic (Russian mode)
 - Add your own words (topic “My words”); their transcription is generated automatically
-- **Home screen order:** today's goal and streak → 🎯 Daily lesson (the one main button) → exercise tiles → a compact *Progress* block (alphabet and frequency dictionary, one line each; tap to open the full card) → *Word set* (topics, level, part of speech).
+- **Home screen order:** today's goal and streak → 🎯 Daily lesson (the one main button) → the *Word set ▾* button (a summary of the chosen topics, level and part of speech plus the word count; tap opens a bottom sheet with the filters) → exercise tiles → a compact *Progress* block (alphabet and frequency dictionary, one line each; tap to open the full card).
 - XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak when it has any XP. Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`. The daily goal is picked from four presets (`GOALS` in `index.html`): Easy 10 XP, Regular 20, Serious 30, Intense 50. A new user is asked on the home screen; later the goal is changed by tapping the goal ring or in Dictionary → Settings.
 - On-screen Armenian keyboard with sound hints; a physical Armenian keyboard layout also works
 - Hotkeys: `1–5` pick an option · `Enter` continue / check · `Enter` with no answer = “I don't know” (also `Shift+Enter`) · `Tab` show transcription (translation in Dictation) · `→` next letter hint · `Backspace` delete
@@ -175,7 +175,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.6** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.7** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|

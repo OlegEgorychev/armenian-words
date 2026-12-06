@@ -9,6 +9,11 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.7] — 2026-12-06
+
+### Changed
+- **Word set filters in one button**, like "All words" in Lingualeo. Topics, level and part of speech no longer take half of the home screen: right above the exercise tiles there is one *Word set ▾* button with a short summary ("all words", "Family · Top 500", "3 topics · Verbs") and the number of words in the set. A tap opens a bottom sheet with the same chips, a *Reset* link and a *Done · N words* button. The sheet closes with *Done*, a tap outside or Esc. The button is highlighted when the set is narrowed by any filter.
+
 ## [0.6.6] — 2026-12-06
 
 ### Added
