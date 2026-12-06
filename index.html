@@ -900,7 +900,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.8';
+const APP_VERSION='0.6.9';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -914,6 +914,17 @@ const HARD_IN_NEW   = 2;   // max Struggling words in one Brainstorm / daily les
 const HARD_SHARE    = 0.3; // max share of Struggling words in a single-exercise training
 const HARD_MAX      = 10;  // words in one "Tricky words" training
 const retryXP = x=>Math.floor(x/2);   // XP for a correct answer on a retry
+/* Spaced repetition: FSRS-5 with its default parameters (since 0.6.9, see DESIGN_srs_fsrs.md).
+   Every learned word has a stability (stb, days until the chance to remember drops to FSRS_RETENTION)
+   and a difficulty (dif, 1–10). The app grades a review itself, no buttons:
+   1 = forgot (a mistake), 2 = hard (hint or a slow answer), 3 = good, 4 = easy (fast and clean, with a typed exercise). */
+const FSRS_RETENTION = 0.9;   // wanted chance to remember a word when it comes up; higher = more reviews a day
+const FSRS_MAX_DAYS  = 365;   // longest gap between two reviews
+const FSRS_W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const SLOW_MS        = 20000; // an answer slower than this makes the grade "hard"
+const FAST_TYPED_MS  = 12000; // "easy" needs a Writing / Builder / Dictation answer faster than this…
+const FAST_CHOICE_MS = 6000;  // …and every multiple-choice answer of the word faster than this
+const TYPED=new Set(['write','build','dict']);
 const MY='Мои слова';
 function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
   kb:{},kbSet:{},kbBest:0};}   // kb* = Keyboard trainer (0.6.0): per-letter stats, settings, best letters per minute
@@ -1326,7 +1337,7 @@ function cur(){return ses.tasks[ses.i];}
 function prep(tk){
   if(tk.p&&tk.p.lang===S.lang)return tk.p;
   if(tk.p&&(tk.t==='build'||tk.t==='write'||tk.t==='dict'||tk.t==='W')){tk.p.lang=S.lang;return tk.p;}
-  const w=tk.w,p={lang:S.lang};
+  const w=tk.w,p={lang:S.lang,t0:Date.now()};
   if(tk.t==='wt')p.opts=options(w,MEAN,5);
   if(tk.t==='tw')p.opts=options(w,x=>x.hy,5,true);
   if(tk.t==='read')p.opts=options(w,TR_,4);
@@ -1350,13 +1361,16 @@ function addXP(n){const d=today();S.xp[d]=(S.xp[d]||0)+n;ses.xp+=n;}
 function setFlag(w,f,ok){
   const s=st(w.id);
   if(ok)s.f[f]=true;else s.f[f]=false;
-  if(s.lvl===0&&FLAGS.every(x=>s.f[x])){s.lvl=1;s.next=Date.now()+DAY;if(ses)ses.learned.push(w);}
+  if(s.lvl===0&&FLAGS.every(x=>s.f[x])){fsrsLearn(s,Date.now());if(ses)ses.learned.push(w);}
 }
 function answer(ok,extra){
   const tk=cur();
   const isWord=!/^[LW]/.test(tk.t);
   if(!tk.retry){
-    {const r=resOf(tk.w);ok?r.ok++:r.bad++;}
+    {const r=resOf(tk.w);ok?r.ok++:r.bad++;
+      if(isWord){const ms=tk.p&&tk.p.t0?Date.now()-tk.p.t0:0;   // for the review grade (FSRS)
+        if(ses.hint)r.hint=1;if(ms>SLOW_MS)r.slow=1;if(ok&&TYPED.has(tk.t)&&ms&&ms<FAST_TYPED_MS)r.fast=1;
+        if(!ms||ms>=(TYPED.has(tk.t)?FAST_TYPED_MS:FAST_CHOICE_MS))r.notFast=1;}}
     if(FLAGS.includes(tk.t)&&ses.kind!=='review'&&!tk.rev&&isWord)setFlag(tk.w,tk.t,ok);
   }
   if(!isWord&&!(tk.t==='W'&&tk.mode==='trace')){
@@ -1406,7 +1420,7 @@ function wordMiss(tk,isWord){
 function dropWord(w){
   const s=st(w.id),now=Date.now();
   s.hard=1;s.hardAt=now;s.okSes=0;
-  if(s.lvl>0){s.lvl=1;s.next=now+DAY;}   // failed in review: back to the start of the review ladder, due tomorrow
+  if(s.lvl>0)fsrsReview(s,1);   // failed in review: graded "forgot", FSRS brings it back soon
   if(!ses.dropped.includes(w))ses.dropped.push(w);
   toast(t('setAside'));
 }
@@ -1418,14 +1432,51 @@ function next(){
   fb=null;ses.hint=false;ses.i++;
   if(ses.i>=ses.tasks.length)finish();else{render();const n=cur();if(n.t==='intro'&&hyVoice)say(n.w.hy);}
 }
-// one step of spaced repetition for a learned word: a mistake moves it one level down (not below 1), a clean answer one level up
-function reviewStep(s,bad){s.lvl=bad?Math.max(1,s.lvl-1):Math.min(s.lvl+1,IV.length-1);s.next=Date.now()+IV[s.lvl]*DAY;}
+/* ---- FSRS (spaced repetition) ---- */
+const FSRS_DECAY=-0.5,FSRS_FACTOR=19/81;
+const clampD=d=>Math.min(10,Math.max(1,d));
+const fsrsD0=g=>clampD(FSRS_W[4]-Math.exp(FSRS_W[5]*(g-1))+1);
+const fsrsR=(t,stb)=>Math.pow(1+FSRS_FACTOR*t/stb,FSRS_DECAY);   // chance to remember after t days
+// days until the next review: the chance to remember falls to FSRS_RETENTION; a small spread so words learned together part ways
+function fsrsDays(stb){let d=stb/FSRS_FACTOR*(Math.pow(FSRS_RETENTION,1/FSRS_DECAY)-1);
+  if(d>=3)d*=0.95+Math.random()*0.1;
+  return Math.min(FSRS_MAX_DAYS,Math.max(1,Math.round(d)));}
+// the review level shown in the app ("lvl 3", mastered = 5+) now follows the stability
+const LVL_STB=[2,5,10,21,45,90];
+const lvlOf=stb=>1+LVL_STB.filter(x=>stb>=x).length;
+// a word learned before 0.6.9 gets FSRS values from its old ladder step the first time it is reviewed
+function fsrsInit(s,now){
+  if(s.stb)return;
+  const iv=IV[Math.max(1,Math.min(s.lvl||1,IV.length-1))];
+  s.stb=iv;s.dif=clampD(5+(s.err>=5?2:s.err>=2?1:s.err?0:-1));
+  s.rv=s.next?s.next-iv*DAY:now-iv*DAY;s.lap=s.lap||0;
+}
+// a word becomes learned (all 5 exercises passed): its first FSRS step
+function fsrsLearn(s,now){const g=s.err?2:3;s.dif=fsrsD0(g);s.stb=FSRS_W[g-1];s.rv=now;s.lap=0;
+  s.next=now+fsrsDays(s.stb)*DAY;s.lvl=lvlOf(s.stb);}
+// one review of a learned word with grade g (1 forgot … 4 easy)
+function fsrsReview(s,g){
+  const now=Date.now();fsrsInit(s,now);
+  const t=Math.max(0,(now-s.rv)/DAY),R=fsrsR(t,s.stb),W=FSRS_W,D=s.dif,S0=s.stb;
+  if(t<1)s.stb=S0*Math.exp(W[17]*(g-3+W[18]));   // second review on the same day
+  else if(g===1)s.stb=Math.min(S0,W[11]*Math.pow(D,-W[12])*(Math.pow(S0+1,W[13])-1)*Math.exp(W[14]*(1-R)));
+  else s.stb=S0*(1+Math.exp(W[8])*(11-D)*Math.pow(S0,-W[9])*(Math.exp(W[10]*(1-R))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
+  s.stb=Math.max(0.1,Math.round(s.stb*100)/100);
+  const d2=D-W[6]*(g-3)*(10-D)/9;
+  s.dif=Math.round(clampD(W[7]*fsrsD0(4)+(1-W[7])*d2)*100)/100;
+  if(g===1)s.lap=(s.lap||0)+1;
+  s.rv=now;s.next=now+fsrsDays(s.stb)*DAY;s.lvl=lvlOf(s.stb);
+}
+// the grade of a word for the whole session, from how its answers went
+const gradeOf=r=>r.bad?1:(r.hint||r.slow)?2:(r.fast&&!r.notFast)?4:3;
+// Keyboard trainer and other places that only know right / wrong
+function reviewStep(s,bad){fsrsReview(s,bad?1:3);}
 function finish(){
   if(ses.kind==='review'||ses.kind==='daily'){
     for(const r of ses.res.values()){
       if(ses.kind==='daily'&&!ses.rev.has(r.w))continue;
-      if(ses.dropped.includes(r.w))continue;   // already moved to lvl 1, due tomorrow
-      reviewStep(st(r.w.id),r.bad);
+      if(ses.dropped.includes(r.w))continue;   // already graded "forgot" when it was set aside
+      fsrsReview(st(r.w.id),gradeOf(r));
     }
   }
   // Struggling words: a mistake-free session counts towards clearing the status
@@ -1975,7 +2026,7 @@ const A={
   quit(){ses=null;fb=null;screen='home';syncSoon();render();},
   next,say,
   hint(){ses.hint=true;render();},
-  know(){const tk=cur();const s=st(tk.w.id);FLAGS.forEach(f=>s.f[f]=true);if(s.lvl===0){s.lvl=1;s.next=Date.now()+DAY;}
+  know(){const tk=cur();const s=st(tk.w.id);FLAGS.forEach(f=>s.f[f]=true);if(s.lvl===0)fsrsLearn(s,Date.now());
     const left=ses.tasks.slice(ses.i+1).filter(x=>x.w===tk.w).length;
     ses.tasks=ses.tasks.filter((x,i)=>i<=ses.i||x.w!==tk.w);ses.total=Math.max(ses.done,ses.total-left);save();toast(t('marked'));next();},
   choose(i){if(fb)return;const tk=cur(),p=prep(tk);p.picked=i;answer(p.opts[i]===tk.w);},
@@ -2498,7 +2549,9 @@ function mergeState(a,b){
     if(k.startsWith('m:')&&va!==undefined&&vb!==undefined)v=(JSON.parse(vb).seen||0)>(JSON.parse(va).seen||0)?vb:va;   // letter mastery: the newer practice wins
     else if(ta>tb)v=va;else if(tb>ta)v=vb;
     else if(va===undefined||vb===undefined)v=va===undefined?vb:va;   // never stamped: keep whatever exists
-    else if(k.startsWith('w:')){const x=JSON.parse(va),y=JSON.parse(vb);v=((y.lvl||0)>(x.lvl||0)||((y.lvl||0)===(x.lvl||0)&&(y.next||0)>(x.next||0)))?vb:va;}
+    else if(k.startsWith('w:')){const x=JSON.parse(va),y=JSON.parse(vb);
+      if(x.rv||y.rv)v=(y.rv||0)>(x.rv||0)?vb:va;   // FSRS: the later real review wins
+      else v=((y.lvl||0)>(x.lvl||0)||((y.lvl||0)===(x.lvl||0)&&(y.next||0)>(x.next||0)))?vb:va;}
     else v=va;
     if(k.startsWith('x:')&&va!==undefined&&vb!==undefined)v=JSON.stringify(Math.max(JSON.parse(va),JSON.parse(vb)));
     if(ta||tb)out.u[k]=Math.max(ta,tb);

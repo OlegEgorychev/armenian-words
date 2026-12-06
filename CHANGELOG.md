@@ -9,6 +9,18 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.9] — 2026-12-06
+
+### Changed
+- **Smart spaced repetition (FSRS).** Review no longer moves every word along the same 1-3-7-14-30-60-120 day ladder. Each word now has its own stability and difficulty, and the next review is planned for when you would still remember it with a 90 % chance. Easy words go away for weeks and months quickly, words you keep missing come back often. A forgotten word comes back in a day or two instead of only one step down.
+- **The app grades each word itself**, no extra buttons: a mistake = *forgot*, a hint or a slow answer (over 20 s) = *hard*, a fast typed answer (Writing, Builder, Dictation under 12 s) with quick choice answers = *easy*, otherwise *good*. This works in Review, in the review part of the Daily lesson and in "Type the translation" of the Keyboard trainer.
+- A newly learned word now comes back in about 3 days (about 1 day if it had mistakes while learning), not always the next day.
+- The review level badge ("lvl 1–7") and the *Mastered* status now follow the word's stability (mastered = 21+ days).
+
+### Notes
+- Nothing is lost: words learned earlier keep their current due dates and get FSRS values from their old level on the first review.
+- New synced fields per word: `stb`, `dif`, `rv`, `lap`. Older app versions on other devices keep working; with two devices the more recent review wins.
+
 ## [0.6.8] — 2026-12-06
 
 ### Added

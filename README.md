@@ -20,10 +20,22 @@ The interface is available in **English and Russian**. Use the RU / EN button in
 | 🎧 Dictation | typing the word from its transcription (spelling) |
 | 🖊️ Handwriting | draw letters with finger or mouse on a lined pad: trace the model first, then write from memory and compare with the model (self-graded). Print or handwritten script |
 | Աա Letters | first pick the letters (tap to add / remove, “+ next 5”), then: alphabet trainer in the style of [chev.me/armenian](https://chev.me/armenian/): letter → pick its transliteration out of 5, 15 questions |
-| 🔁 Review | spaced repetition of learned words: 1-3-7-14-30-60-120 days |
+| 🔁 Review | smart spaced repetition of learned words (FSRS): easy words come back rarely, hard ones often |
 | 💪 Tricky words | only the words marked *Struggling*: up to 10, two different exercises each |
 
 A word counts as **learned** once it is answered correctly on the first try in all five core exercises. After that it moves into spaced-repetition review.
+
+### Spaced repetition (FSRS, since 0.6.9)
+
+Review uses the [FSRS-5](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm) algorithm with its default parameters. Every learned word keeps:
+
+- `stb` — stability: days until the chance to remember it drops to `FSRS_RETENTION` (90 %);
+- `dif` — difficulty from 1 to 10;
+- `rv` — time of the last review; `lap` — how many times it was forgotten after being learned.
+
+There are no grade buttons: the app grades each word for the whole session itself — **forgot** (any mistake, or the word was set aside), **hard** (a hint or an answer slower than `SLOW_MS`), **easy** (a typed exercise faster than `FAST_TYPED_MS` and every choice answer faster than `FAST_CHOICE_MS`), otherwise **good**. The next review is when the chance to remember falls to 90 %, at most `FSRS_MAX_DAYS` (365) days, with a ±5 % spread. A newly learned word starts at about 3 days (about 1 day if it had mistakes while learning).
+
+`lvl` and `next` are still stored: `next` is the due date, `lvl` (1–7) now follows the stability (`LVL_STB`: 2, 5, 10, 21, 45, 90 days), so statuses and badges work as before. Words learned before 0.6.9 get FSRS values from their old ladder step on their first review; their due dates are not moved. When two devices disagree, the record with the later `rv` wins. All numbers are in one block at the top of the script in `index.html`.
 
 ## ⌨️ Keyboard trainer
 
@@ -68,7 +80,7 @@ Every word has a status, shown as a coloured badge in the dictionary (with a sta
 | **Struggling / Не выучено** | set aside by the mistake limit (see below) |
 | Due / Пора повторить | learned and its review date has come |
 | Learned / Выучено | learned, review date not yet |
-| Mastered / Закреплено | review level 5+ (interval 30 days or more) |
+| Mastered / Закреплено | review level 5+ (stability 21 days or more) |
 
 **Mistake limit in a session.** A word can no longer drag a session on forever:
 
@@ -176,7 +188,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.8** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.9** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|
