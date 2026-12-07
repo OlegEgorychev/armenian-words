@@ -9,6 +9,13 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.12] — 2026-12-07
+
+### Changed
+- **Friendlier Statistics screen.** Summary numbers are now four tiles with icons. The XP chart shows the 30-day total in large type, *≈XP a day* and *goal: N of 30* badges, rounded bars and a softer goal line.
+- **Compact practice calendar:** small rounded squares that no longer stretch on wide screens, 18 weeks, colours that read well in the dark theme too; the legend shows XP (0 … twice the goal).
+- **Tap a bar or a calendar day** to see its date and XP under the chart (🎯 when the goal was met).
+
 ## [0.6.11] — 2026-12-07
 
 ### Added

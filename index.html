@@ -218,30 +218,48 @@ nav button.on{color:var(--accent);font-weight:700}
 .s-learned{background:rgba(52,168,83,.15);color:#2e9a4c}
 .s-due{background:rgba(240,190,0,.2);color:#b38600}
 .s-mastered{background:rgba(20,110,60,.2);color:#1d8a4a}
-.st-h{margin:0 0 10px;font-size:17px}
+.st-h{margin:0;font-size:17px}
 .st-sum{margin:10px 0 0;font-size:13px}
-.xpc{position:relative;display:grid;grid-template-columns:repeat(30,1fr);gap:2px;height:120px;align-items:end;border-bottom:1px solid var(--line)}
-.xpc-c{height:100%;display:flex;align-items:flex-end}
-.xpc-c i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--accent-soft)}
-.xpc-c i.met{background:var(--accent)}
-.xpc-c i.now{outline:2px dashed var(--accent);outline-offset:1px}
-.xpc-goal{position:absolute;left:0;right:0;border-top:2px dashed var(--muted);opacity:.6;pointer-events:none}
-.xpc-goal span{position:absolute;left:0;top:-17px;font-size:11px;color:var(--muted);background:var(--card);padding:0 3px;border-radius:4px}
-.xpc-x{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;font-size:10px;color:var(--muted);text-align:center;margin-top:3px}
-.xpc-x span{overflow:visible;white-space:nowrap}
-.cal-wrap{display:flex;gap:6px}
-.cal-wd{display:grid;grid-template-rows:14px repeat(7,1fr);gap:3px;font-size:10px;color:var(--muted)}
-.cal-wrap>div:last-child{flex:1}
-.cal-m{display:grid;gap:3px;font-size:10px;color:var(--muted);height:14px;margin-bottom:3px;white-space:nowrap}
-.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
-.cal i,.cal-leg i{display:block;aspect-ratio:1;border-radius:3px;background:var(--line)}
-.cal i.fut{background:none}
-.cal i.l1,.cal-leg i.l1{background:var(--accent-soft)}
-.cal i.l2,.cal-leg i.l2{background:var(--accent);opacity:.7}
-.cal i.l3,.cal-leg i.l3{background:var(--accent)}
-.cal i.now{outline:2px solid var(--ink);outline-offset:-1px}
-.cal-leg{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;font-size:11px;color:var(--muted)}
-.cal-leg i{width:12px}
+/* intensity colours from the accent: work the same in light and dark themes */
+.stc{--c0:var(--line);--c1:#E8833A55;--c2:#E8833AA8;--c3:var(--accent)}
+@supports (color:color-mix(in srgb,red,blue)){.stc{--c1:color-mix(in srgb,var(--accent) 35%,transparent);--c2:color-mix(in srgb,var(--accent) 68%,transparent)}}
+.st-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.st-tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.st-tile .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--accent-soft);flex:none}
+.st-tile b{display:block;font-size:22px;line-height:1.1}
+.st-tile span{font-size:12px;color:var(--muted)}
+.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.st-big{font-size:28px;font-weight:800;line-height:1.1;margin-top:4px}
+.st-big small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+.st-pills{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.st-pills span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-cap{margin-top:10px;font-size:13px;color:var(--muted);min-height:18px}
+.st-cap b{color:var(--ink)}
+.xpc{position:relative;display:grid;grid-template-columns:repeat(30,1fr);gap:3px;height:130px;align-items:end}
+.xpc-c{height:100%;display:flex;align-items:flex-end;background:none;border:0;padding:0;cursor:pointer}
+.xpc-c i{display:block;width:100%;min-height:4px;border-radius:5px;background:var(--c0);transition:opacity .15s,transform .15s}
+.xpc-c i.some{background:var(--c2)}
+.xpc-c i.met{background:linear-gradient(180deg,#F4A261,var(--accent))}
+.xpc-c.sel i{outline:2px solid var(--ink);outline-offset:1px}
+.xpc-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.55;pointer-events:none}
+.xpc-goal span{position:absolute;right:0;bottom:3px;font-size:11px;font-weight:600;color:var(--muted)}
+.xpc-x{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+.cal-wrap{display:flex;gap:6px;justify-content:center}
+.cal-wd{display:grid;grid-template-rows:14px repeat(7,var(--cs));gap:4px;font-size:10px;color:var(--muted);line-height:var(--cs)}
+.cal-m{display:grid;gap:4px;font-size:10px;color:var(--muted);height:14px;margin-bottom:4px;white-space:nowrap}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--cs));gap:4px}
+.cal-wrap{--cs:clamp(10px,3.1vw,15px)}
+.cal-m,.cal{grid-auto-columns:var(--cs)}
+.cal i,.cal-leg i{display:block;width:var(--cs);height:var(--cs);border-radius:4px;background:var(--c0);border:0;padding:0}
+.cal i{cursor:pointer}
+.cal i.fut{background:none;cursor:default}
+.cal i.l1,.cal-leg i.l1{background:var(--c1)}
+.cal i.l2,.cal-leg i.l2{background:var(--c2)}
+.cal i.l3,.cal-leg i.l3{background:var(--c3)}
+.cal i.now{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--accent)}
+.cal i.sel{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}
+.cal-leg{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:12px;font-size:11px;color:var(--muted)}
+.cal-leg i{--cs:11px}
 .erow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:var(--ink)}
 .erow .grow{flex:1;min-width:0}
 .erow .hy{font-size:18px;font-weight:600;margin-right:6px}
@@ -864,7 +882,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
  f_avail:'🔓 Доступные',shown:'Показано {0} из {1}',showMore:'Показать ещё',
  orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',emoT:'Картинки к словам',on:'Вкл',off:'Выкл',
- levelsT:'Частотный словарь',statsT:'Статистика',statsSub:'XP по дням, календарь, слова с ошибками',statsMini:'{0} XP за 7 дней',stCur:'Серия сейчас',stBest:'Лучшая серия',stDays:'Дней занятий',stTotal:'Всего XP',xpDaysT:'XP за 30 дней',xpDaysSum:'{0} XP · в среднем {1} в день · цель выполнена {2} раз',calT:'Календарь занятий',calLegend:'Меньше',calMore:'Больше',calNote:'Цвет считается от текущей цели. Тёмный — цель выполнена, самый тёмный — вдвое больше цели.',errT:'Слова с ошибками',errD:'Больше всего ошибок за всё время. Нажми на слово, чтобы открыть его карточку.',errNone:'Ошибок пока нет 🎉',errN:'{0} ош.',errGo:'Потренировать эти слова ({0})',errOut:'Сейчас эти слова недоступны: они вне набора слов или в них есть невыученные буквы.',back:'Назад',wdShort:['Пн','','Ср','','Пт','',''],goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
+ levelsT:'Частотный словарь',statsT:'Статистика',statsSub:'XP по дням, календарь, слова с ошибками',statsMini:'{0} XP за 7 дней',stCur:'Серия сейчас',stBest:'Лучшая серия',stDays:'Дней занятий',stTotal:'Всего XP',xpDaysT:'XP за 30 дней',stAvg:'≈{0} XP в день',stMet:'цель: {0} из 30',todayW:'сегодня',calT:'Календарь занятий',calAct:'{0} дн. из {1} нед.',calMore:'{0}+ XP',calNote:'Чем ярче день, тем больше XP. Нажми на день, чтобы увидеть XP. Цель сейчас {0} XP.',errT:'Слова с ошибками',errD:'Больше всего ошибок за всё время. Нажми на слово, чтобы открыть его карточку.',errNone:'Ошибок пока нет 🎉',errN:'{0} ош.',errGo:'Потренировать эти слова ({0})',errOut:'Сейчас эти слова недоступны: они вне набора слов или в них есть невыученные буквы.',back:'Назад',wdShort:['Пн','','Ср','','Пт','',''],goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
  setAside:'Отложим это слово, вернёмся к нему позже',setAsideL:'Отложим эту букву до следующего раза',lettersAside:'Отложено букв: {0}. Вернёмся к ним в следующий раз',noHard:'Трудных слов нет 🎉',hardGo:'Потренировать →',mistT:'Мои ошибки',mistD:'Слова, на которых ты ошибался. Потренируй их отдельно',mistOut:'Ещё {0} вне выбранного набора слов',mistAllOut:'Все такие слова вне выбранного набора слов ({0}). Поменяй «Набор слов» ниже',
@@ -924,7 +942,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
  f_avail:'🔓 Available',shown:'Showing {0} of {1}',showMore:'Show more',
  orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',emoT:'Word pictures',on:'On',off:'Off',
- levelsT:'Frequency dictionary',statsT:'Statistics',statsSub:'XP by day, calendar, words with mistakes',statsMini:'{0} XP in 7 days',stCur:'Current streak',stBest:'Best streak',stDays:'Days practised',stTotal:'Total XP',xpDaysT:'XP in 30 days',xpDaysSum:'{0} XP · {1} a day on average · goal met {2} times',calT:'Practice calendar',calLegend:'Less',calMore:'More',calNote:'Colours use your current goal. Dark = goal met, darkest = twice the goal.',errT:'Words with mistakes',errD:'Most mistakes of all time. Tap a word to open its card.',errNone:'No mistakes yet 🎉',errN:'{0} ×',errGo:'Practise these words ({0})',errOut:'These words are not available now: they are outside the word set or have letters you have not learned yet.',back:'Back',wdShort:['Mon','','Wed','','Fri','',''],goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
+ levelsT:'Frequency dictionary',statsT:'Statistics',statsSub:'XP by day, calendar, words with mistakes',statsMini:'{0} XP in 7 days',stCur:'Current streak',stBest:'Best streak',stDays:'Days practised',stTotal:'Total XP',xpDaysT:'XP in 30 days',stAvg:'≈{0} XP a day',stMet:'goal: {0} of 30',todayW:'today',calT:'Practice calendar',calAct:'{0} days in {1} wks',calMore:'{0}+ XP',calNote:'The brighter the day, the more XP. Tap a day to see its XP. Current goal: {0} XP.',errT:'Words with mistakes',errD:'Most mistakes of all time. Tap a word to open its card.',errNone:'No mistakes yet 🎉',errN:'{0} ×',errGo:'Practise these words ({0})',errOut:'These words are not available now: they are outside the word set or have letters you have not learned yet.',back:'Back',wdShort:['Mon','','Wed','','Fri','',''],goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
  setAside:"Let's set this word aside for now",setAsideL:"Let's set this letter aside until next time",lettersAside:"Letters set aside: {0}. We'll come back to them next time",noHard:'No tricky words 🎉',hardGo:'Practice →',mistT:'My mistakes',mistD:'Words you got wrong. Practise them on their own',mistOut:'{0} more outside the chosen word set',mistAllOut:'All of them are outside the chosen word set ({0}). Change the word set below',
@@ -932,7 +950,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.11';
+const APP_VERSION='0.6.12';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1773,46 +1791,52 @@ function openSet(){
    Everything comes from data the app already keeps, no new synced fields:
    S.xp {day: XP} for the summary, the 30-day chart and the calendar; S.w[id].err (all-time mistakes) for the word list.
    Colours use the current goal (goals of past days are not stored). */
-const CAL_WEEKS=17;   // calendar columns (weeks), about 4 months
+const CAL_WEEKS=18;   // calendar columns (weeks), about 4 months
 function bestStreak(){
   const days=Object.keys(S.xp).filter(k=>S.xp[k]>0).sort();let best=0,n=0,prev=null;
   for(const k of days){const d=new Date(k+'T12:00');if(prev&&Math.round((d-prev)/864e5)===1)n++;else n=1;if(n>best)best=n;prev=d;}
   return best;
 }
+const stFmt=()=>new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{weekday:'short',day:'numeric',month:'short'});
+// caption under a chart: "Mon, 7 Dec · 34 XP"; tapping a bar / a day shows that day
+function stCap(lab,v){return `<b>${esc(lab)}</b> · ${v} XP${v>=S.goal?' 🎯':''}`;}
 function xpChart(){
-  const g=S.goal,days=[];let sum=0,met=0;
+  const g=S.goal,days=[],f=stFmt();let sum=0,met=0;
   for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;sum+=v;if(v>=g)met++;days.push({d,v,i});}
-  const max=Math.max(g*1.25,...days.map(x=>x.v)),gl=g/max*100;
-  const fmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{day:'numeric',month:'short'});
-  return `<div class="card"><h3 class="st-h">${t('xpDaysT')}</h3>
-    <div class="xpc" role="img" aria-label="${esc(t('xpDaysT'))}">
-      <div class="xpc-goal" style="bottom:${gl}%"><span>${g}</span></div>
-      ${days.map(x=>`<div class="xpc-c" title="${esc(fmt.format(x.d))}: ${x.v} XP"><i class="${x.v>=g?'met':x.v?'some':''} ${x.i===0?'now':''}" style="height:${x.v?Math.max(3,x.v/max*100):0}%"></i></div>`).join('')}
+  const max=Math.max(g*1.3,...days.map(x=>x.v)),gl=g/max*100,df=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{day:'numeric',month:'short'});
+  const now=days[29];
+  return `<div class="card stc">
+    <div class="st-head"><div><h3 class="st-h">${t('xpDaysT')}</h3><div class="st-big">${sum}<small>XP</small></div></div>
+      <div class="st-pills"><span>${t('stAvg',Math.round(sum/30))}</span><span>🎯 ${t('stMet',met)}</span></div></div>
+    <div class="xpc">
+      <div class="xpc-goal" style="bottom:${gl}%"><span>🎯 ${g}</span></div>
+      ${days.map(x=>`<button class="xpc-c" data-l="${esc(f.format(x.d))}" data-v="${x.v}" onclick="A.stDay(this)" aria-label="${esc(f.format(x.d))}: ${x.v} XP"><i class="${x.v>=g?'met':x.v?'some':''}" style="height:${x.v?Math.max(4,x.v/max*100):0}%"></i></button>`).join('')}
     </div>
-    <div class="xpc-x">${days.map(x=>`<span>${x.i===0||x.i%7===0?x.d.getDate():''}</span>`).join('')}</div>
-    <p class="muted st-sum">${t('xpDaysSum',sum,Math.round(sum/30),met)}</p>
+    <div class="xpc-x"><span>${esc(df.format(days[0].d))}</span><span>${esc(df.format(days[15].d))}</span><span>${t('todayW')}</span></div>
+    <div class="st-cap">${stCap(f.format(now.d),now.v)}</div>
   </div>`;
 }
 function calendar(){
-  const g=S.goal,now=new Date();now.setHours(12,0,0,0);
+  const g=S.goal,now=new Date();now.setHours(12,0,0,0);const f=stFmt();
   const start=new Date(now);start.setDate(start.getDate()-((start.getDay()+6)%7)-7*(CAL_WEEKS-1));   // Monday, CAL_WEEKS-1 weeks back
-  const fmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{day:'numeric',month:'short'}),mfmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{month:'short'});
-  let cells='',months='';
+  const mfmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{month:'short'});
+  let cells='',months='',act=0;
   for(let w=0;w<CAL_WEEKS;w++){
     const first=new Date(start);first.setDate(first.getDate()+w*7);
     const m=new Date(first);m.setDate(m.getDate()+6);   // label a column when its week starts a new month
     months+=`<span>${m.getDate()<=7?esc(mfmt.format(m).replace('.','')):''}</span>`;
     for(let k=0;k<7;k++){const d=new Date(first);d.setDate(d.getDate()+k);
       if(d>now){cells+='<i class="fut"></i>';continue;}
-      const v=S.xp[today(d)]||0,lv=!v?0:v<g?1:v<2*g?2:3;
-      cells+=`<i class="l${lv} ${+d===+now?'now':''}" title="${esc(fmt.format(d))}: ${v} XP"></i>`;}
+      const v=S.xp[today(d)]||0,lv=!v?0:v<g?1:v<2*g?2:3;if(v)act++;
+      cells+=`<i class="l${lv} ${+d===+now?'now':''}" data-l="${esc(f.format(d))}" data-v="${v}" onclick="A.stDay(this)"></i>`;}
   }
-  return `<div class="card"><h3 class="st-h">${t('calT')}</h3>
+  return `<div class="card stc">
+    <div class="st-head"><h3 class="st-h">${t('calT')}</h3><div class="st-pills"><span>📅 ${t('calAct',act,CAL_WEEKS)}</span></div></div>
     <div class="cal-wrap"><div class="cal-wd"><span></span>${L().wdShort.map(x=>`<span>${x}</span>`).join('')}</div>
-      <div><div class="cal-m" style="grid-template-columns:repeat(${CAL_WEEKS},1fr)">${months}</div>
-      <div class="cal" style="grid-template-columns:repeat(${CAL_WEEKS},1fr)">${cells}</div></div></div>
-    <div class="cal-leg"><span>${t('calLegend')}</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span>${t('calMore')}</span></div>
-    <p class="muted st-sum">${t('calNote')}</p>
+      <div><div class="cal-m" style="grid-template-columns:repeat(${CAL_WEEKS},var(--cs))">${months}</div>
+      <div class="cal">${cells}</div></div></div>
+    <div class="cal-leg"><span>0</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span>${t('calMore',2*g)}</span></div>
+    <div class="st-cap" style="text-align:center">${t('calNote',g)}</div>
   </div>`;
 }
 function errCard(){
@@ -1826,12 +1850,12 @@ function errCard(){
 function rStats(){
   const tot=Object.values(S.xp).reduce((a,b)=>a+(b||0),0),act=Object.values(S.xp).filter(v=>v>0).length;
   $app.innerHTML=`<div class="s-top"><button class="x" onclick="A.go('home')" aria-label="${t('back')}">←</button><b style="flex:1;font-size:20px">📊 ${t('statsT')}</b></div>
-  <div class="card"><div class="stats" style="margin-top:0">
-    <div><b>🔥 ${streak()}</b><span>${t('stCur')}</span></div>
-    <div><b>${bestStreak()}</b><span>${t('stBest')}</span></div>
-    <div><b>${act}</b><span>${t('stDays')}</span></div>
-    <div><b>${tot}</b><span>${t('stTotal')}</span></div>
-  </div></div>
+  <div class="st-tiles">
+    <div class="st-tile"><div class="ic">🔥</div><div><b>${streak()}</b><span>${t('stCur')}</span></div></div>
+    <div class="st-tile"><div class="ic">🏆</div><div><b>${bestStreak()}</b><span>${t('stBest')}</span></div></div>
+    <div class="st-tile"><div class="ic">📅</div><div><b>${act}</b><span>${t('stDays')}</span></div></div>
+    <div class="st-tile"><div class="ic">⚡</div><div><b>${tot}</b><span>${t('stTotal')}</span></div></div>
+  </div>
   ${xpChart()}${calendar()}${errCard()}
   ${navHtml()}`;
 }
@@ -2134,6 +2158,9 @@ const A={
   syncNow(){syncNow(true);},
   go(s){const was=screen==='session';screen=s;if(s!=='session')ses=null;fb=null;if(was)syncSoon();render();window.scrollTo(0,0);},
   start(k){start(k);window.scrollTo(0,0);},
+  // Statistics: tap a bar or a calendar day to see its date and XP under the chart
+  stDay(el){const c=el.closest('.card');c.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');
+    c.querySelector('.st-cap').innerHTML=stCap(el.dataset.l,+el.dataset.v);},
   lang(){S.lang=S.lang==='en'?'ru':'en';save();render();},
   theme(th){if(!th)S.themes=[];else S.themes=S.themes.includes(th)?S.themes.filter(x=>x!==th):S.themes.concat(th);save();render();},
   quit(){ses=null;fb=null;screen='home';syncSoon();render();},

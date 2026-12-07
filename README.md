@@ -83,7 +83,7 @@ Home → *Progress* → **Statistics**. Everything is built from data the app al
 
 - **Summary:** current streak, best streak ever, days practised, total XP.
 - **XP in 30 days:** a bar per day with the daily-goal line; dark bars = goal met. Below: the 30-day total, the average per day and how many times the goal was met.
-- **Practice calendar:** the last 17 weeks, one square per day (Monday at the top). Pale = some XP, dark = goal met, darkest = twice the goal. It uses the *current* goal, because goals of past days are not stored.
+- **Practice calendar:** the last 18 weeks, one square per day (Monday at the top). The brighter the square, the more XP: some XP / goal met / twice the goal. Tap a bar or a day to see its date and XP. It uses the *current* goal, because goals of past days are not stored.
 - **Words with mistakes:** the 10 words with the most mistakes of all time (`err` of each word). Tap a word to open its card; *Practise these words* starts a training with up to 10 of them that are in the current word set and use learned letters, with two different exercises each (like 💪 Tricky words).
 
 ## Word statuses and the mistake limit
@@ -205,7 +205,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.11** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.12** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|
