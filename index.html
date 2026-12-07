@@ -30,28 +30,31 @@
 }}
 :root[data-theme=dark]{--fill:rgba(76,190,110,.26);--fill-top:rgba(100,210,135,.9);--fill-glow:#6FD892;--rust:rgba(160,154,104,.26);--rust-top:rgba(175,168,115,.9);--sel:#4A4220;--sel-b:#8F7F35;--bg:#1A1714;--card:#25211D;--ink:#F1EAE2;--muted:#A89C90;--line:#3A342E;--accent-soft:#3B2A1C;--ok-soft:#1E3326;--bad-soft:#3A2220}
 :root[data-theme=dark]{--accent-soft:#3B2A1C}
-/* Pastel palette (calm warm since 0.6.15): near-neutral warm background, muted clay accent,
-   lightly tinted big cards instead of bright fills, soft contrast in dark. Light first, then dark. */
+/* Pastel palette (0.6.16), built on what Notion, Airbnb, Headspace and Duolingo share:
+   - a calm warm-neutral canvas (Notion paper #F7F6F3, white cards), never pure black text (Notion ink #37352F);
+   - ONE accent for actions only (Headspace orange #F47D31), everything else neutral;
+   - colour on big cards only as soft flat tints (Notion highlight colours: orange #FAEBDD, yellow #FBF3DB);
+   - dark theme on soft greys (#191919 / #252525) with off-white text, not pure white. Light first, then dark. */
 :root[data-pal=pastel]{
-  --bg:#F7F4F0;--card:#FFFFFF;--ink:#3A3330;--muted:#85796F;--line:#EAE3DC;
-  --accent:#C47D5E;--accent-ink:#FFFFFF;--accent-soft:#F4E8E1;--accent-txt:#A65F42;
-  --ok:#6FA884;--ok-soft:#E7F1EA;--bad:#C9666E;--bad-soft:#F7E4E4;--sel:#FAF0CF;--sel-b:#D9BE6E;
-  --hero-a:#F2E2D8;--hero-b:#F7EDE6;--hero-ink:#4A2E22;--hero-da:#EEEAE6;--hero-db:#F4F1EE;
-  --wide-a:#F0E5CD;--wide-b:#F6EFDF;--wide-ink:#544215;--bar-top:#E3B6A1;
+  --bg:#F7F6F3;--card:#FFFFFF;--ink:#37352F;--muted:#787774;--line:#E9E7E2;
+  --accent:#F47D31;--accent-ink:#FFFFFF;--accent-soft:#FAEBDD;--accent-txt:#C2581A;
+  --ok:#0F7B6C;--ok-soft:#DDEDEA;--bad:#E03E3E;--bad-soft:#FBE4E4;--sel:#FBF3DB;--sel-b:#DFAB01;
+  --hero-a:#FAEBDD;--hero-b:#FAEBDD;--hero-ink:#64473A;--hero-da:#F1F0ED;--hero-db:#F1F0ED;
+  --wide-a:#FBF3DB;--wide-b:#FBF3DB;--wide-ink:#6B5310;--bar-top:#F7A36E;
 }
 @media (prefers-color-scheme:dark){:root[data-pal=pastel]:not([data-theme=light]){
-  --bg:#1E1B19;--card:#282422;--ink:#E6DFD9;--muted:#A0958C;--line:#3A3431;
-  --accent:#D19A80;--accent-ink:#2A160E;--accent-soft:#3B2C25;--accent-txt:#DBA88F;
-  --ok:#86BF98;--ok-soft:#22302A;--bad:#DE8A90;--bad-soft:#3A2729;--sel:#3F3820;--sel-b:#8A7840;
-  --hero-a:#3A2D27;--hero-b:#433530;--hero-ink:#F0E3DA;--hero-da:#2F2A27;--hero-db:#36302C;
-  --wide-a:#3A3324;--wide-b:#433B2B;--wide-ink:#EADBB5;--bar-top:#E5BBA6;
+  --bg:#191919;--card:#252525;--ink:#E6E5E3;--muted:#9B9A97;--line:#373737;
+  --accent:#F28C4E;--accent-ink:#1E120A;--accent-soft:#3A2E25;--accent-txt:#FFA36B;
+  --ok:#4DAB9A;--ok-soft:#22332F;--bad:#FF7369;--bad-soft:#3D2726;--sel:#3B3524;--sel-b:#B5952F;
+  --hero-a:#3A2E25;--hero-b:#3A2E25;--hero-ink:#F3DFCB;--hero-da:#2C2C2C;--hero-db:#2C2C2C;
+  --wide-a:#3B3524;--wide-b:#3B3524;--wide-ink:#EEDC9E;--bar-top:#F7B080;
 }}
 :root[data-pal=pastel][data-theme=dark]{
-  --bg:#1E1B19;--card:#282422;--ink:#E6DFD9;--muted:#A0958C;--line:#3A3431;
-  --accent:#D19A80;--accent-ink:#2A160E;--accent-soft:#3B2C25;--accent-txt:#DBA88F;
-  --ok:#86BF98;--ok-soft:#22302A;--bad:#DE8A90;--bad-soft:#3A2729;--sel:#3F3820;--sel-b:#8A7840;
-  --hero-a:#3A2D27;--hero-b:#433530;--hero-ink:#F0E3DA;--hero-da:#2F2A27;--hero-db:#36302C;
-  --wide-a:#3A3324;--wide-b:#433B2B;--wide-ink:#EADBB5;--bar-top:#E5BBA6;
+  --bg:#191919;--card:#252525;--ink:#E6E5E3;--muted:#9B9A97;--line:#373737;
+  --accent:#F28C4E;--accent-ink:#1E120A;--accent-soft:#3A2E25;--accent-txt:#FFA36B;
+  --ok:#4DAB9A;--ok-soft:#22332F;--bad:#FF7369;--bad-soft:#3D2726;--sel:#3B3524;--sel-b:#B5952F;
+  --hero-a:#3A2E25;--hero-b:#3A2E25;--hero-ink:#F3DFCB;--hero-da:#2C2C2C;--hero-db:#2C2C2C;
+  --wide-a:#3B3524;--wide-b:#3B3524;--wide-ink:#EEDC9E;--bar-top:#F7B080;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -249,7 +252,7 @@ nav button.on{color:var(--accent-txt);font-weight:700}
 .pal{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
 .pal.on{border-color:var(--accent);background:var(--accent-soft)}
 .sw{display:flex;border-radius:8px;overflow:hidden;width:44px;height:26px}.sw i{flex:1}
-.sw-pastel i:nth-child(1){background:#F7F4F0}.sw-pastel i:nth-child(2){background:#F2E2D8}.sw-pastel i:nth-child(3){background:#F0E5CD}.sw-pastel i:nth-child(4){background:#C47D5E}
+.sw-pastel i:nth-child(1){background:#F7F6F3}.sw-pastel i:nth-child(2){background:#FAEBDD}.sw-pastel i:nth-child(3){background:#FBF3DB}.sw-pastel i:nth-child(4){background:#F47D31}
 .sw-classic i:nth-child(1){background:#FBF7F2}.sw-classic i:nth-child(2){background:#E8833A}.sw-classic i:nth-child(3){background:#3FA27A}.sw-classic i:nth-child(4){background:#2B2622}
 .st-h{margin:0;font-size:17px}
 .st-sum{margin:10px 0 0;font-size:13px}
@@ -983,7 +986,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.15';
+const APP_VERSION='0.6.16';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};

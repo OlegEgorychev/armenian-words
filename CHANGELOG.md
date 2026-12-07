@@ -9,6 +9,15 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.16] — 2026-12-07
+
+### Changed
+- **New Pastel palette modelled on apps people like for their look** (Notion, Airbnb, Headspace, Duolingo):
+  - calm warm-grey paper background and white cards, soft near-black text (never pure black);
+  - one accent colour, Headspace-like orange, used only for buttons, the goal ring and charts;
+  - big cards get flat soft tints (pale orange *Daily lesson*), like Notion's highlight colours;
+  - the dark theme uses soft greys with off-white text instead of brown tones.
+
 ## [0.6.15] — 2026-12-07
 
 ### Changed
