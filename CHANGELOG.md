@@ -9,6 +9,11 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.15] — 2026-12-07
+
+### Changed
+- **Calmer Pastel colours, easier on the eyes.** The background is a near-neutral warm off-white, buttons and accents are a muted clay colour instead of bright peach, and the big cards (*Daily lesson*, *Brainstorm*) are only lightly tinted instead of filled with bright colour. The dark version uses softer text and quiet tinted cards.
+
 ## [0.6.14] — 2026-12-07
 
 ### Changed

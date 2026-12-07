@@ -30,28 +30,28 @@
 }}
 :root[data-theme=dark]{--fill:rgba(76,190,110,.26);--fill-top:rgba(100,210,135,.9);--fill-glow:#6FD892;--rust:rgba(160,154,104,.26);--rust-top:rgba(175,168,115,.9);--sel:#4A4220;--sel-b:#8F7F35;--bg:#1A1714;--card:#25211D;--ink:#F1EAE2;--muted:#A89C90;--line:#3A342E;--accent-soft:#3B2A1C;--ok-soft:#1E3326;--bad-soft:#3A2220}
 :root[data-theme=dark]{--accent-soft:#3B2A1C}
-/* Pastel palette (warm since 0.6.14): cream background, peach-coral accent, apricot Daily lesson,
-   butter-yellow Brainstorm tile, warm brown text. Light first, then dark. */
+/* Pastel palette (calm warm since 0.6.15): near-neutral warm background, muted clay accent,
+   lightly tinted big cards instead of bright fills, soft contrast in dark. Light first, then dark. */
 :root[data-pal=pastel]{
-  --bg:#FFF6EE;--card:#FFFDFA;--ink:#3D2C27;--muted:#8C776D;--line:#F1E1D4;
-  --accent:#F4A27D;--accent-ink:#4A2116;--accent-soft:#FDE7DA;--accent-txt:#C45F3A;
-  --ok:#74B98A;--ok-soft:#E5F3E5;--bad:#E0707A;--bad-soft:#FDE2E0;--sel:#FFF0BE;--sel-b:#E6C25E;
-  --hero-a:#F6B395;--hero-b:#FBD8B9;--hero-ink:#4A2116;--hero-da:#EAD7CB;--hero-db:#F4E7DE;
-  --wide-a:#F9D77E;--wide-b:#FCEBB4;--wide-ink:#57400C;--bar-top:#FBD0B8;
+  --bg:#F7F4F0;--card:#FFFFFF;--ink:#3A3330;--muted:#85796F;--line:#EAE3DC;
+  --accent:#C47D5E;--accent-ink:#FFFFFF;--accent-soft:#F4E8E1;--accent-txt:#A65F42;
+  --ok:#6FA884;--ok-soft:#E7F1EA;--bad:#C9666E;--bad-soft:#F7E4E4;--sel:#FAF0CF;--sel-b:#D9BE6E;
+  --hero-a:#F2E2D8;--hero-b:#F7EDE6;--hero-ink:#4A2E22;--hero-da:#EEEAE6;--hero-db:#F4F1EE;
+  --wide-a:#F0E5CD;--wide-b:#F6EFDF;--wide-ink:#544215;--bar-top:#E3B6A1;
 }
 @media (prefers-color-scheme:dark){:root[data-pal=pastel]:not([data-theme=light]){
-  --bg:#211A17;--card:#2C2420;--ink:#F6EBE4;--muted:#B39F94;--line:#45372F;
-  --accent:#F2A886;--accent-ink:#3A170C;--accent-soft:#4A2F25;--accent-txt:#F5B79B;
-  --ok:#8CCE9F;--ok-soft:#22342A;--bad:#F0939A;--bad-soft:#3E2527;--sel:#4A4020;--sel-b:#9A8340;
-  --hero-a:#B9714F;--hero-b:#CC9166;--hero-ink:#FFF5EE;--hero-da:#4A3A33;--hero-db:#5A4840;
-  --wide-a:#B8963F;--wide-b:#CBAE60;--wide-ink:#2A1E06;--bar-top:#FAC9AF;
+  --bg:#1E1B19;--card:#282422;--ink:#E6DFD9;--muted:#A0958C;--line:#3A3431;
+  --accent:#D19A80;--accent-ink:#2A160E;--accent-soft:#3B2C25;--accent-txt:#DBA88F;
+  --ok:#86BF98;--ok-soft:#22302A;--bad:#DE8A90;--bad-soft:#3A2729;--sel:#3F3820;--sel-b:#8A7840;
+  --hero-a:#3A2D27;--hero-b:#433530;--hero-ink:#F0E3DA;--hero-da:#2F2A27;--hero-db:#36302C;
+  --wide-a:#3A3324;--wide-b:#433B2B;--wide-ink:#EADBB5;--bar-top:#E5BBA6;
 }}
 :root[data-pal=pastel][data-theme=dark]{
-  --bg:#211A17;--card:#2C2420;--ink:#F6EBE4;--muted:#B39F94;--line:#45372F;
-  --accent:#F2A886;--accent-ink:#3A170C;--accent-soft:#4A2F25;--accent-txt:#F5B79B;
-  --ok:#8CCE9F;--ok-soft:#22342A;--bad:#F0939A;--bad-soft:#3E2527;--sel:#4A4020;--sel-b:#9A8340;
-  --hero-a:#B9714F;--hero-b:#CC9166;--hero-ink:#FFF5EE;--hero-da:#4A3A33;--hero-db:#5A4840;
-  --wide-a:#B8963F;--wide-b:#CBAE60;--wide-ink:#2A1E06;--bar-top:#FAC9AF;
+  --bg:#1E1B19;--card:#282422;--ink:#E6DFD9;--muted:#A0958C;--line:#3A3431;
+  --accent:#D19A80;--accent-ink:#2A160E;--accent-soft:#3B2C25;--accent-txt:#DBA88F;
+  --ok:#86BF98;--ok-soft:#22302A;--bad:#DE8A90;--bad-soft:#3A2729;--sel:#3F3820;--sel-b:#8A7840;
+  --hero-a:#3A2D27;--hero-b:#433530;--hero-ink:#F0E3DA;--hero-da:#2F2A27;--hero-db:#36302C;
+  --wide-a:#3A3324;--wide-b:#433B2B;--wide-ink:#EADBB5;--bar-top:#E5BBA6;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -145,6 +145,7 @@ button.ring{background:none;border:0;padding:0;cursor:pointer;font:inherit;color
 .daily .d-sub{font-size:13px;opacity:.92}
 .daily .d-mix{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .daily .d-mix span{background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+.daily{box-shadow:inset 0 0 0 1px var(--line)}
 .daily.done{background:linear-gradient(135deg,var(--hero-da),var(--hero-db))}
 .daily.dim{opacity:.55}
 .ver{display:block;text-align:center;font-size:12px;margin:14px 0 4px;color:var(--muted);text-decoration:none}
@@ -248,7 +249,7 @@ nav button.on{color:var(--accent-txt);font-weight:700}
 .pal{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
 .pal.on{border-color:var(--accent);background:var(--accent-soft)}
 .sw{display:flex;border-radius:8px;overflow:hidden;width:44px;height:26px}.sw i{flex:1}
-.sw-pastel i:nth-child(1){background:#FFF6EE}.sw-pastel i:nth-child(2){background:#FBD8B9}.sw-pastel i:nth-child(3){background:#F9D77E}.sw-pastel i:nth-child(4){background:#F4A27D}
+.sw-pastel i:nth-child(1){background:#F7F4F0}.sw-pastel i:nth-child(2){background:#F2E2D8}.sw-pastel i:nth-child(3){background:#F0E5CD}.sw-pastel i:nth-child(4){background:#C47D5E}
 .sw-classic i:nth-child(1){background:#FBF7F2}.sw-classic i:nth-child(2){background:#E8833A}.sw-classic i:nth-child(3){background:#3FA27A}.sw-classic i:nth-child(4){background:#2B2622}
 .st-h{margin:0;font-size:17px}
 .st-sum{margin:10px 0 0;font-size:13px}
@@ -982,7 +983,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.14';
+const APP_VERSION='0.6.15';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};

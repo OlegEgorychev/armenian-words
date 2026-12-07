@@ -80,7 +80,7 @@ About 340 concrete words (food, animals, body, people, weather, transport, thing
 ## 🎨 Theme and colours (since 0.6.13)
 
 - **Theme:** the 🌗 / ☀️ / 🌙 button in the header cycles *System → Light → Dark*; also in *Dictionary → Settings → Theme*.
-- **Colours:** *Pastel* (default: warm cream background, peach-coral accent, apricot and butter-yellow cards) or *Classic* (the original orange). Each has a light and a dark version.
+- **Colours:** *Pastel* (default: calm warm off-white background, muted clay accent, lightly tinted cards) or *Classic* (the original orange). Each has a light and a dark version.
 - Both settings are saved in progress and sync between devices. All colours are CSS variables on `:root`, switched by `data-theme` and `data-pal` on `<html>`.
 
 ## 📊 Statistics (since 0.6.11)
@@ -211,7 +211,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.14** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.15** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|
