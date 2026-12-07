@@ -30,28 +30,28 @@
 }}
 :root[data-theme=dark]{--fill:rgba(76,190,110,.26);--fill-top:rgba(100,210,135,.9);--fill-glow:#6FD892;--rust:rgba(160,154,104,.26);--rust-top:rgba(175,168,115,.9);--sel:#4A4220;--sel-b:#8F7F35;--bg:#1A1714;--card:#25211D;--ink:#F1EAE2;--muted:#A89C90;--line:#3A342E;--accent-soft:#3B2A1C;--ok-soft:#1E3326;--bad-soft:#3A2220}
 :root[data-theme=dark]{--accent-soft:#3B2A1C}
-/* Pastel palette (0.6.13): peach background, mint-teal accent, soft pink for the second big button.
-   Base colours: #FFB6B9 pink, #FAE3D9 peach, #BBDED6 mint, #61C0BF teal. Light first, then dark. */
+/* Pastel palette (warm since 0.6.14): cream background, peach-coral accent, apricot Daily lesson,
+   butter-yellow Brainstorm tile, warm brown text. Light first, then dark. */
 :root[data-pal=pastel]{
-  --bg:#FCF5F1;--card:#FFFFFF;--ink:#2D3B3B;--muted:#7B8786;--line:#F0E1D9;
-  --accent:#61C0BF;--accent-ink:#123837;--accent-soft:#E1F3F1;--accent-txt:#2E8C8B;
-  --ok:#4FAE82;--ok-soft:#E0F3EA;--bad:#E0707A;--bad-soft:#FFE4E5;--sel:#FFF2C6;--sel-b:#E3C96A;
-  --hero-a:#7FCFC8;--hero-b:#BBDED6;--hero-ink:#123837;--hero-da:#C3D8D5;--hero-db:#DDE9E6;
-  --wide-a:#FFB6B9;--wide-b:#FAD3C6;--wide-ink:#5B2B2F;--bar-top:#A8E0DA;
+  --bg:#FFF6EE;--card:#FFFDFA;--ink:#3D2C27;--muted:#8C776D;--line:#F1E1D4;
+  --accent:#F4A27D;--accent-ink:#4A2116;--accent-soft:#FDE7DA;--accent-txt:#C45F3A;
+  --ok:#74B98A;--ok-soft:#E5F3E5;--bad:#E0707A;--bad-soft:#FDE2E0;--sel:#FFF0BE;--sel-b:#E6C25E;
+  --hero-a:#F6B395;--hero-b:#FBD8B9;--hero-ink:#4A2116;--hero-da:#EAD7CB;--hero-db:#F4E7DE;
+  --wide-a:#F9D77E;--wide-b:#FCEBB4;--wide-ink:#57400C;--bar-top:#FBD0B8;
 }
 @media (prefers-color-scheme:dark){:root[data-pal=pastel]:not([data-theme=light]){
-  --bg:#1A2022;--card:#232B2D;--ink:#E9F1F0;--muted:#9CAEAC;--line:#34403F;
-  --accent:#7FD1CC;--accent-ink:#102B2A;--accent-soft:#213A39;--accent-txt:#8EDAD5;
-  --ok:#6CC79C;--ok-soft:#1D3329;--bad:#F08E96;--bad-soft:#3A2528;--sel:#45401F;--sel-b:#8F8040;
-  --hero-a:#3F8A86;--hero-b:#5BA39A;--hero-ink:#F2FBFA;--hero-da:#36504E;--hero-db:#45605D;
-  --wide-a:#C98487;--wide-b:#D9A293;--wide-ink:#2C1416;--bar-top:#B7EAE5;
+  --bg:#211A17;--card:#2C2420;--ink:#F6EBE4;--muted:#B39F94;--line:#45372F;
+  --accent:#F2A886;--accent-ink:#3A170C;--accent-soft:#4A2F25;--accent-txt:#F5B79B;
+  --ok:#8CCE9F;--ok-soft:#22342A;--bad:#F0939A;--bad-soft:#3E2527;--sel:#4A4020;--sel-b:#9A8340;
+  --hero-a:#B9714F;--hero-b:#CC9166;--hero-ink:#FFF5EE;--hero-da:#4A3A33;--hero-db:#5A4840;
+  --wide-a:#B8963F;--wide-b:#CBAE60;--wide-ink:#2A1E06;--bar-top:#FAC9AF;
 }}
 :root[data-pal=pastel][data-theme=dark]{
-  --bg:#1A2022;--card:#232B2D;--ink:#E9F1F0;--muted:#9CAEAC;--line:#34403F;
-  --accent:#7FD1CC;--accent-ink:#102B2A;--accent-soft:#213A39;--accent-txt:#8EDAD5;
-  --ok:#6CC79C;--ok-soft:#1D3329;--bad:#F08E96;--bad-soft:#3A2528;--sel:#45401F;--sel-b:#8F8040;
-  --hero-a:#3F8A86;--hero-b:#5BA39A;--hero-ink:#F2FBFA;--hero-da:#36504E;--hero-db:#45605D;
-  --wide-a:#C98487;--wide-b:#D9A293;--wide-ink:#2C1416;--bar-top:#B7EAE5;
+  --bg:#211A17;--card:#2C2420;--ink:#F6EBE4;--muted:#B39F94;--line:#45372F;
+  --accent:#F2A886;--accent-ink:#3A170C;--accent-soft:#4A2F25;--accent-txt:#F5B79B;
+  --ok:#8CCE9F;--ok-soft:#22342A;--bad:#F0939A;--bad-soft:#3E2527;--sel:#4A4020;--sel-b:#9A8340;
+  --hero-a:#B9714F;--hero-b:#CC9166;--hero-ink:#FFF5EE;--hero-da:#4A3A33;--hero-db:#5A4840;
+  --wide-a:#B8963F;--wide-b:#CBAE60;--wide-ink:#2A1E06;--bar-top:#FAC9AF;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -248,7 +248,7 @@ nav button.on{color:var(--accent-txt);font-weight:700}
 .pal{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
 .pal.on{border-color:var(--accent);background:var(--accent-soft)}
 .sw{display:flex;border-radius:8px;overflow:hidden;width:44px;height:26px}.sw i{flex:1}
-.sw-pastel i:nth-child(1){background:#FFB6B9}.sw-pastel i:nth-child(2){background:#FAE3D9}.sw-pastel i:nth-child(3){background:#BBDED6}.sw-pastel i:nth-child(4){background:#61C0BF}
+.sw-pastel i:nth-child(1){background:#FFF6EE}.sw-pastel i:nth-child(2){background:#FBD8B9}.sw-pastel i:nth-child(3){background:#F9D77E}.sw-pastel i:nth-child(4){background:#F4A27D}
 .sw-classic i:nth-child(1){background:#FBF7F2}.sw-classic i:nth-child(2){background:#E8833A}.sw-classic i:nth-child(3){background:#3FA27A}.sw-classic i:nth-child(4){background:#2B2622}
 .st-h{margin:0;font-size:17px}
 .st-sum{margin:10px 0 0;font-size:13px}
@@ -982,7 +982,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.13';
+const APP_VERSION='0.6.14';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};

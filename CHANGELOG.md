@@ -9,6 +9,11 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.14] — 2026-12-07
+
+### Changed
+- **Warmer Pastel colours.** Cream background, peach-coral buttons and accents, apricot *Daily lesson* card, butter-yellow *Brainstorm* tile and warm brown text instead of the cool mint and teal. The dark version is warm too: dark cocoa background with peach accents.
+
 ## [0.6.13] — 2026-12-07
 
 ### Added
