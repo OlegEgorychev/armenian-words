@@ -218,6 +218,35 @@ nav button.on{color:var(--accent);font-weight:700}
 .s-learned{background:rgba(52,168,83,.15);color:#2e9a4c}
 .s-due{background:rgba(240,190,0,.2);color:#b38600}
 .s-mastered{background:rgba(20,110,60,.2);color:#1d8a4a}
+.st-h{margin:0 0 10px;font-size:17px}
+.st-sum{margin:10px 0 0;font-size:13px}
+.xpc{position:relative;display:grid;grid-template-columns:repeat(30,1fr);gap:2px;height:120px;align-items:end;border-bottom:1px solid var(--line)}
+.xpc-c{height:100%;display:flex;align-items:flex-end}
+.xpc-c i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--accent-soft)}
+.xpc-c i.met{background:var(--accent)}
+.xpc-c i.now{outline:2px dashed var(--accent);outline-offset:1px}
+.xpc-goal{position:absolute;left:0;right:0;border-top:2px dashed var(--muted);opacity:.6;pointer-events:none}
+.xpc-goal span{position:absolute;left:0;top:-17px;font-size:11px;color:var(--muted);background:var(--card);padding:0 3px;border-radius:4px}
+.xpc-x{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;font-size:10px;color:var(--muted);text-align:center;margin-top:3px}
+.xpc-x span{overflow:visible;white-space:nowrap}
+.cal-wrap{display:flex;gap:6px}
+.cal-wd{display:grid;grid-template-rows:14px repeat(7,1fr);gap:3px;font-size:10px;color:var(--muted)}
+.cal-wrap>div:last-child{flex:1}
+.cal-m{display:grid;gap:3px;font-size:10px;color:var(--muted);height:14px;margin-bottom:3px;white-space:nowrap}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+.cal i,.cal-leg i{display:block;aspect-ratio:1;border-radius:3px;background:var(--line)}
+.cal i.fut{background:none}
+.cal i.l1,.cal-leg i.l1{background:var(--accent-soft)}
+.cal i.l2,.cal-leg i.l2{background:var(--accent);opacity:.7}
+.cal i.l3,.cal-leg i.l3{background:var(--accent)}
+.cal i.now{outline:2px solid var(--ink);outline-offset:-1px}
+.cal-leg{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;font-size:11px;color:var(--muted)}
+.cal-leg i{width:12px}
+.erow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:var(--ink)}
+.erow .grow{flex:1;min-width:0}
+.erow .hy{font-size:18px;font-weight:600;margin-right:6px}
+.erow small{display:block;color:var(--muted)}
+.erow .e-n{background:var(--bad-soft);color:var(--bad);font-weight:700;font-size:13px;border-radius:99px;padding:2px 10px;white-space:nowrap}
 .mist{width:100%;margin:0 0 14px;border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:var(--radius);padding:14px 16px;text-align:left;background:var(--card);color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:8px;cursor:pointer}
 .mist:active{transform:scale(.99)}
 .mist.dim{border-left-color:var(--line);cursor:default}
@@ -788,7 +817,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
   read:['Чтение','Как читается слово? Выбери транскрипцию'],build:['Конструктор','Собери слово из букв по порядку'],
   write:['Написание','Напиши слово на армянской клавиатуре'],dict:['Диктант','Пиши по транскрипции — тренирует орфографию'],
   letters:['Буквы','Как на chev.me: буква → транслитерация, 15 вопросов'],
-  writing:['Письмо','Пиши буквы пальцем или мышью: сначала обводка, потом по памяти. Печатные и рукописные'],review:['Повторение','Выученные слова по интервалам 1-3-7-14-30 дней'],hard:['Трудные слова','Слова, которые пока не даются: до 10 штук, разные упражнения']},
+  writing:['Письмо','Пиши буквы пальцем или мышью: сначала обводка, потом по памяти. Печатные и рукописные'],review:['Повторение','Выученные слова по интервалам 1-3-7-14-30 дней'],hard:['Трудные слова','Слова, которые пока не даются: до 10 штук, разные упражнения'],top:['Слова с ошибками','Слова, в которых больше всего ошибок: до 10 штук, разные упражнения']},
  newWord:'Новое слово',know:'Уже знаю',next:'Дальше ⏎',pickMeaning:'Выбери перевод',findHy:'Найди слово по-армянски',howRead:'Как читается это слово?',
  whatSound:'Какой это звук?',whichLetter:'Какая буква даёт этот звук?',buildQ:'Собери слово из букв',mistakes:'Ошибок: {0} из {1}',buildKbd:'Можно печатать: армянской раскладкой или по звуку кириллицей/латиницей (т → տ или թ — подставится нужная)',
  writeHy:'Напиши по-армянски',writeTr:'Напиши по транскрипции',hintTr:'Транскрипция',hintTrs:'Показать транскрипции',hintMean:'Перевод',listen:'🔊 Слушать',
@@ -835,7 +864,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
  f_avail:'🔓 Доступные',shown:'Показано {0} из {1}',showMore:'Показать ещё',
  orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',emoT:'Картинки к словам',on:'Вкл',off:'Выкл',
- levelsT:'Частотный словарь',goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
+ levelsT:'Частотный словарь',statsT:'Статистика',statsSub:'XP по дням, календарь, слова с ошибками',statsMini:'{0} XP за 7 дней',stCur:'Серия сейчас',stBest:'Лучшая серия',stDays:'Дней занятий',stTotal:'Всего XP',xpDaysT:'XP за 30 дней',xpDaysSum:'{0} XP · в среднем {1} в день · цель выполнена {2} раз',calT:'Календарь занятий',calLegend:'Меньше',calMore:'Больше',calNote:'Цвет считается от текущей цели. Тёмный — цель выполнена, самый тёмный — вдвое больше цели.',errT:'Слова с ошибками',errD:'Больше всего ошибок за всё время. Нажми на слово, чтобы открыть его карточку.',errNone:'Ошибок пока нет 🎉',errN:'{0} ош.',errGo:'Потренировать эти слова ({0})',errOut:'Сейчас эти слова недоступны: они вне набора слов или в них есть невыученные буквы.',back:'Назад',wdShort:['Пн','','Ср','','Пт','',''],goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
  f_hard:'Не выучено',f_mastered:'Закреплено',
  setAside:'Отложим это слово, вернёмся к нему позже',setAsideL:'Отложим эту букву до следующего раза',lettersAside:'Отложено букв: {0}. Вернёмся к ним в следующий раз',noHard:'Трудных слов нет 🎉',hardGo:'Потренировать →',mistT:'Мои ошибки',mistD:'Слова, на которых ты ошибался. Потренируй их отдельно',mistOut:'Ещё {0} вне выбранного набора слов',mistAllOut:'Все такие слова вне выбранного набора слов ({0}). Поменяй «Набор слов» ниже',
@@ -848,7 +877,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
   read:['Reading','How is the word read? Pick the transcription'],build:['Builder','Assemble the word letter by letter'],
   write:['Writing','Type the word on the Armenian keyboard'],dict:['Dictation','Write from the transcription — trains spelling'],
   letters:['Letters','Like chev.me: letter → transliteration, 15 questions'],
-  writing:['Handwriting','Draw letters with finger or mouse: trace first, then from memory. Print and handwritten'],review:['Review','Learned words at 1-3-7-14-30 day intervals'],hard:['Tricky words',"Words that won't stick yet: up to 10, mixed exercises"]},
+  writing:['Handwriting','Draw letters with finger or mouse: trace first, then from memory. Print and handwritten'],review:['Review','Learned words at 1-3-7-14-30 day intervals'],hard:['Tricky words',"Words that won't stick yet: up to 10, mixed exercises"],top:['Words with mistakes','Words you got wrong most often: up to 10, mixed exercises']},
  newWord:'New word',know:'I know it',next:'Continue ⏎',pickMeaning:'Choose the translation',findHy:'Find the Armenian word',howRead:'How is this word read?',
  whatSound:'What sound is this?',whichLetter:'Which letter makes this sound?',buildQ:'Build the word from letters',mistakes:'Mistakes: {0} of {1}',buildKbd:'You can type: Armenian layout, or by sound in Latin/Cyrillic (t → տ or թ — the right one is picked)',
  writeHy:'Write it in Armenian',writeTr:'Write from the transcription',hintTr:'Transcription',hintTrs:'Show transcriptions',hintMean:'Translation',listen:'🔊 Listen',
@@ -895,7 +924,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
  f_avail:'🔓 Available',shown:'Showing {0} of {1}',showMore:'Show more',
  orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',emoT:'Word pictures',on:'On',off:'Off',
- levelsT:'Frequency dictionary',goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
+ levelsT:'Frequency dictionary',statsT:'Statistics',statsSub:'XP by day, calendar, words with mistakes',statsMini:'{0} XP in 7 days',stCur:'Current streak',stBest:'Best streak',stDays:'Days practised',stTotal:'Total XP',xpDaysT:'XP in 30 days',xpDaysSum:'{0} XP · {1} a day on average · goal met {2} times',calT:'Practice calendar',calLegend:'Less',calMore:'More',calNote:'Colours use your current goal. Dark = goal met, darkest = twice the goal.',errT:'Words with mistakes',errD:'Most mistakes of all time. Tap a word to open its card.',errNone:'No mistakes yet 🎉',errN:'{0} ×',errGo:'Practise these words ({0})',errOut:'These words are not available now: they are outside the word set or have letters you have not learned yet.',back:'Back',wdShort:['Mon','','Wed','','Fri','',''],goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
  f_hard:'Struggling',f_mastered:'Mastered',
  setAside:"Let's set this word aside for now",setAsideL:"Let's set this letter aside until next time",lettersAside:"Letters set aside: {0}. We'll come back to them next time",noHard:'No tricky words 🎉',hardGo:'Practice →',mistT:'My mistakes',mistD:'Words you got wrong. Practise them on their own',mistOut:'{0} more outside the chosen word set',mistAllOut:'All of them are outside the chosen word set ({0}). Change the word set below',
@@ -903,7 +932,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.10';
+const APP_VERSION='0.6.11';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1222,6 +1251,10 @@ const isHard=w=>!!peek(w.id).hard;
 const byHardAt=(a,b)=>(peek(a.id).hardAt||0)-(peek(b.id).hardAt||0);
 // Struggling words available now (filters + learned letters), oldest first
 function hardPool(){return pool().filter(isHard).sort(byHardAt);}
+// words by total mistakes (s.err, counted since the start), most first; used by the Statistics screen
+const byErr=(a,b)=>(peek(b.id).err||0)-(peek(a.id).err||0)||byHardAt(a,b);
+function errWords(list){return list.filter(w=>(peek(w.id).err||0)>0).sort(byErr);}
+function topPool(){return errWords(pool()).slice(0,HARD_MAX);}
 // single-exercise training: Struggling words first, but at most HARD_SHARE of the set
 function pickFor(flag,n){
   const p=pool();
@@ -1319,9 +1352,10 @@ function start(kind){
   }else if(kind==='review'){
     const ws=due().slice(0,15);if(!ws.length)return toast(t('noReview'));
     tasks=shuffle(ws.map(w=>({t:rnd(['wt','tw','read']),w}))).concat(shuffle(ws.map(w=>({t:rnd(['write','build']),w}))));
-  }else if(kind==='hard'){
-    // Tricky words: only Struggling words, 2 different exercise types each, rotating through all 5
-    const ws=hardPool().slice(0,HARD_MAX);if(!ws.length)return toast(t('noHard'));
+  }else if(kind==='hard'||kind==='top'){
+    // Tricky words: only Struggling words; "top" (from Statistics): words with the most mistakes.
+    // 2 different exercise types each, rotating through all 5
+    const ws=kind==='top'?topPool():hardPool().slice(0,HARD_MAX);if(!ws.length)return toast(t(kind==='top'?'errNone':'noHard'));
     const type=(w,i,r)=>{const left=peek(w.id).lvl>0?FLAGS:todo(w);return left[(i+r)%left.length];};
     const r1=ws.map((w,i)=>({t:type(w,i,0),w})),r2=ws.map((w,i)=>({t:type(w,i,1),w})).filter((x,i)=>x.t!==r1[i].t);
     tasks=shuffle(r1).concat(shuffle(r2));
@@ -1531,6 +1565,7 @@ function render(){
   else if(screen==='kb')rKb();
   else if(screen==='kbs')rKbS();
   else if(screen==='kbe')rKbE();
+  else if(screen==='stats')rStats();
 }
 function letterProgress(sc,dim){
   const K=new Set(knownList(sc)),n=ABC.length,k=K.size;
@@ -1572,6 +1607,10 @@ function miniLevels(){
   let i=LEVELS.findIndex((n,j)=>total[j]&&learned[j]<total[j]);if(i<0)i=LEVELS.length-1;   // first level not finished yet
   return miniRow("A.go('dict')",`${t('levelsT')} · ${t('levelRow',LEVELS[i])}`,`${learned[i]}/${total[i]}`,total[i]?learned[i]/total[i]:0,'');
 }
+function miniStats(){
+  let xp7=0,met=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;xp7+=v;if(v>=S.goal)met++;}
+  return miniRow("A.go('stats')",`📊 ${t('statsT')}`,t('statsMini',xp7),met/7,t('statsSub'));
+}
 function rHome(){
   const all=allWords(),cnt={new:0,learning:0,hard:0,learned:0,due:0,mastered:0};
   all.forEach(w=>cnt[status(w)]++);
@@ -1599,7 +1638,7 @@ function rHome(){
       <span class="cnt">${x.k==='letters'?n+' '+t('lettersN'):n}</span><div class="ico">${x.ico}</div><b>${trName(x.k)}</b><span>${x.k==='hard'&&!n?t('noHard'):trDesc(x.k)}</span></button>`;}).join('')}
   </div>
   <h2>${t('progressH')}</h2>
-  <div class="card minis">${noLetters?'':miniLetters()}${miniLevels()}</div>
+  <div class="card minis">${noLetters?'':miniLetters()}${miniLevels()}${miniStats()}</div>
   <p class="muted" style="margin-top:16px">${t('foot')}</p>
   <a class="ver" href="https://github.com/OlegEgorychev/armenian-words/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v${APP_VERSION}</a>
   ${navHtml()}`;
@@ -1729,6 +1768,72 @@ function openSet(){
       <button class="btn sh-done" onclick="A.setClose()">${t('done')} · ${nWords(themed().length)}</button>
     </div></div>`);
   const b=document.querySelector('.sh-body');if(b)b.scrollTop=setScroll;
+}
+/* ---------- Statistics screen (0.6.11) ----------
+   Everything comes from data the app already keeps, no new synced fields:
+   S.xp {day: XP} for the summary, the 30-day chart and the calendar; S.w[id].err (all-time mistakes) for the word list.
+   Colours use the current goal (goals of past days are not stored). */
+const CAL_WEEKS=17;   // calendar columns (weeks), about 4 months
+function bestStreak(){
+  const days=Object.keys(S.xp).filter(k=>S.xp[k]>0).sort();let best=0,n=0,prev=null;
+  for(const k of days){const d=new Date(k+'T12:00');if(prev&&Math.round((d-prev)/864e5)===1)n++;else n=1;if(n>best)best=n;prev=d;}
+  return best;
+}
+function xpChart(){
+  const g=S.goal,days=[];let sum=0,met=0;
+  for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;sum+=v;if(v>=g)met++;days.push({d,v,i});}
+  const max=Math.max(g*1.25,...days.map(x=>x.v)),gl=g/max*100;
+  const fmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{day:'numeric',month:'short'});
+  return `<div class="card"><h3 class="st-h">${t('xpDaysT')}</h3>
+    <div class="xpc" role="img" aria-label="${esc(t('xpDaysT'))}">
+      <div class="xpc-goal" style="bottom:${gl}%"><span>${g}</span></div>
+      ${days.map(x=>`<div class="xpc-c" title="${esc(fmt.format(x.d))}: ${x.v} XP"><i class="${x.v>=g?'met':x.v?'some':''} ${x.i===0?'now':''}" style="height:${x.v?Math.max(3,x.v/max*100):0}%"></i></div>`).join('')}
+    </div>
+    <div class="xpc-x">${days.map(x=>`<span>${x.i===0||x.i%7===0?x.d.getDate():''}</span>`).join('')}</div>
+    <p class="muted st-sum">${t('xpDaysSum',sum,Math.round(sum/30),met)}</p>
+  </div>`;
+}
+function calendar(){
+  const g=S.goal,now=new Date();now.setHours(12,0,0,0);
+  const start=new Date(now);start.setDate(start.getDate()-((start.getDay()+6)%7)-7*(CAL_WEEKS-1));   // Monday, CAL_WEEKS-1 weeks back
+  const fmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{day:'numeric',month:'short'}),mfmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{month:'short'});
+  let cells='',months='';
+  for(let w=0;w<CAL_WEEKS;w++){
+    const first=new Date(start);first.setDate(first.getDate()+w*7);
+    const m=new Date(first);m.setDate(m.getDate()+6);   // label a column when its week starts a new month
+    months+=`<span>${m.getDate()<=7?esc(mfmt.format(m).replace('.','')):''}</span>`;
+    for(let k=0;k<7;k++){const d=new Date(first);d.setDate(d.getDate()+k);
+      if(d>now){cells+='<i class="fut"></i>';continue;}
+      const v=S.xp[today(d)]||0,lv=!v?0:v<g?1:v<2*g?2:3;
+      cells+=`<i class="l${lv} ${+d===+now?'now':''}" title="${esc(fmt.format(d))}: ${v} XP"></i>`;}
+  }
+  return `<div class="card"><h3 class="st-h">${t('calT')}</h3>
+    <div class="cal-wrap"><div class="cal-wd"><span></span>${L().wdShort.map(x=>`<span>${x}</span>`).join('')}</div>
+      <div><div class="cal-m" style="grid-template-columns:repeat(${CAL_WEEKS},1fr)">${months}</div>
+      <div class="cal" style="grid-template-columns:repeat(${CAL_WEEKS},1fr)">${cells}</div></div></div>
+    <div class="cal-leg"><span>${t('calLegend')}</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><span>${t('calMore')}</span></div>
+    <p class="muted st-sum">${t('calNote')}</p>
+  </div>`;
+}
+function errCard(){
+  const list=errWords(allWords()).slice(0,10),n=topPool().length;
+  if(!list.length)return `<div class="card"><h3 class="st-h">${t('errT')}</h3><p class="muted">${t('errNone')}</p></div>`;
+  return `<div class="card"><h3 class="st-h">${t('errT')}</h3><p class="muted st-sum" style="margin-top:0">${t('errD')}</p>
+    ${list.map(w=>`<button class="erow" onclick="A.card('${esc(w.id)}')"><span class="grow"><span class="hy">${esc(w.hy)}</span>${sBadge(w)}<small>${emoIn(w)}${esc(MEAN(w))}</small></span><span class="e-n">${t('errN',peek(w.id).err)}</span></button>`).join('')}
+    ${n?`<button class="btn" style="width:100%;margin-top:12px" onclick="A.start('top')">${t('errGo',n)}</button>`:`<p class="muted st-sum">${t('errOut')}</p>`}
+  </div>`;
+}
+function rStats(){
+  const tot=Object.values(S.xp).reduce((a,b)=>a+(b||0),0),act=Object.values(S.xp).filter(v=>v>0).length;
+  $app.innerHTML=`<div class="s-top"><button class="x" onclick="A.go('home')" aria-label="${t('back')}">←</button><b style="flex:1;font-size:20px">📊 ${t('statsT')}</b></div>
+  <div class="card"><div class="stats" style="margin-top:0">
+    <div><b>🔥 ${streak()}</b><span>${t('stCur')}</span></div>
+    <div><b>${bestStreak()}</b><span>${t('stBest')}</span></div>
+    <div><b>${act}</b><span>${t('stDays')}</span></div>
+    <div><b>${tot}</b><span>${t('stTotal')}</span></div>
+  </div></div>
+  ${xpChart()}${calendar()}${errCard()}
+  ${navHtml()}`;
 }
 /* "My mistakes" card on the home screen (like Duolingo's mistakes collection).
    Shows "Struggling" words with a red counter; tap starts the Tricky words training.

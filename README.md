@@ -77,6 +77,15 @@ About 340 concrete words (food, animals, body, people, weather, transport, thing
 - Where the Armenian word is the question (Word → translation, Reading, Dictation) the picture appears only after the answer, so it never gives the answer away.
 - It can be turned off in *Dictionary → Settings → Word pictures*.
 
+## 📊 Statistics (since 0.6.11)
+
+Home → *Progress* → **Statistics**. Everything is built from data the app already keeps (no new synced fields):
+
+- **Summary:** current streak, best streak ever, days practised, total XP.
+- **XP in 30 days:** a bar per day with the daily-goal line; dark bars = goal met. Below: the 30-day total, the average per day and how many times the goal was met.
+- **Practice calendar:** the last 17 weeks, one square per day (Monday at the top). Pale = some XP, dark = goal met, darkest = twice the goal. It uses the *current* goal, because goals of past days are not stored.
+- **Words with mistakes:** the 10 words with the most mistakes of all time (`err` of each word). Tap a word to open its card; *Practise these words* starts a training with up to 10 of them that are in the current word set and use learned letters, with two different exercises each (like 💪 Tricky words).
+
 ## Word statuses and the mistake limit
 
 Every word has a status, shown as a coloured badge in the dictionary (with a status filter) and on the session summary:
@@ -196,13 +205,13 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.9** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.11** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|
 | 0.5.0 | Baseline | everything built before versioning |
 | **0.6.0** | Every day | ✅ Daily lesson · ✅ dictionary moved to `words.json` (2000 words) · ✅ Enter without an answer = "I don't know" · ✅ PWA (install + offline) · ✅ Keyboard trainer |
-| **0.7.0** | Memory and sound | emoji for words (moved from 0.6.0) · smart spaced repetition (FSRS/SM-2) · recorded mp3 audio · listening exercise · stats · ✅ word statuses and "hard words" · ✅ "My mistakes" card |
+| **0.7.0** | Memory and sound | ✅ emoji for words (moved from 0.6.0) · ✅ smart spaced repetition (FSRS) · recorded mp3 audio · listening exercise · ✅ statistics · ✅ word statuses and "hard words" · ✅ "My mistakes" card |
 | **0.8.0** | Everywhere | ✅ cloud sync (Google sign-in) · reminders (push) · own words: edit + RU/EN · CSV/Anki import · topics for life in Yerevan |
 | **0.9.0** | Living language | phrases and short sentences · "Expressions" exercise · grammar mini-lessons · reading real signs |
 | **1.0.0** | Release | AI conversation practice · citizenship exam track · Android app in Google Play · promotion in Armenian communities |

@@ -9,6 +9,20 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.11] — 2026-12-07
+
+### Added
+- **Statistics screen.** Open it from the home screen: *Progress* → 📊 *Statistics* (the row also shows XP of the last 7 days).
+  - Summary: current streak, best streak, days practised, total XP.
+  - **XP in 30 days:** a bar chart with the daily-goal line, the total, the average per day and how often the goal was met.
+  - **Practice calendar** for the last 17 weeks: the darker the square, the more XP that day (goal met / twice the goal).
+  - **Words with mistakes:** top 10 words with the most mistakes of all time. Tap a word to open its card.
+- **Training "Words with mistakes"** from the Statistics screen: up to 10 words with the most mistakes (from the current word set and learned letters), two different exercises each.
+
+### Notes
+- No new data: the screen uses the XP history and the mistake counter each word already had, so it works on old progress right away.
+- Calendar colours are based on the current daily goal, since goals of past days are not stored.
+
 ## [0.6.10] — 2026-12-06
 
 ### Added
