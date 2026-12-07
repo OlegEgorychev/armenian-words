@@ -77,6 +77,12 @@ About 340 concrete words (food, animals, body, people, weather, transport, thing
 - Where the Armenian word is the question (Word → translation, Reading, Dictation) the picture appears only after the answer, so it never gives the answer away.
 - It can be turned off in *Dictionary → Settings → Word pictures*.
 
+## 🎨 Theme and colours (since 0.6.13)
+
+- **Theme:** the 🌗 / ☀️ / 🌙 button in the header cycles *System → Light → Dark*; also in *Dictionary → Settings → Theme*.
+- **Colours:** *Pastel* (default: peach background, mint-teal accent, soft pink) or *Classic* (the original orange). Each has a light and a dark version.
+- Both settings are saved in progress and sync between devices. All colours are CSS variables on `:root`, switched by `data-theme` and `data-pal` on `<html>`.
+
 ## 📊 Statistics (since 0.6.11)
 
 Home → *Progress* → **Statistics**. Everything is built from data the app already keeps (no new synced fields):
@@ -205,7 +211,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.12** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.13** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|

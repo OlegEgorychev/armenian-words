@@ -9,6 +9,19 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.13] — 2026-12-07
+
+### Added
+- **Theme switch.** A 🌗 / ☀️ / 🌙 button in the header cycles *System → Light → Dark*. The same choice is in *Dictionary → Settings → Theme*. *System* follows the device as before.
+- **Colour schemes** in *Dictionary → Settings → Colours*: **Pastel** (new, default) and **Classic** (the old orange look).
+- **Pastel** uses peach, mint-teal and soft pink (#FAE3D9, #BBDED6, #61C0BF, #FFB6B9) and has its own light and dark versions. The Daily lesson card is mint, the Brainstorm tile is pink.
+
+### Changed
+- The app title and its subtitle no longer squeeze into the header buttons on narrow phones.
+
+### Notes
+- New synced settings `look` (auto / light / dark) and `pal` (pastel / classic).
+
 ## [0.6.12] — 2026-12-07
 
 ### Changed
