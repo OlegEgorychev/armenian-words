@@ -396,6 +396,19 @@ kbd{display:none;font:600 11px system-ui;border:1px solid var(--line);border-bot
 .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
 .switch input{width:44px;height:24px;accent-color:var(--accent)}
 .next-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.path h3{margin:0;font-size:17px}
+.path-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.path-now{display:flex;gap:8px}
+.path-now button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
+.path-now button b{font-size:26px;font-weight:600}
+.path-now button small{color:var(--muted);font-size:12px}
+.path-now button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.path-now button.ok small::before{content:'✓ ';color:var(--ok);font-weight:700}
+.path-map{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.path-map span{border:1px solid var(--line);border-radius:8px;padding:1px 6px;opacity:.55}
+.path-map span b{font-size:13px;font-weight:500}
+.path-map span.done{opacity:1;border-color:var(--ok);color:var(--ok)}
+.path-map span.cur{opacity:1;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .next-l span{border:1px solid var(--line);border-radius:10px;padding:2px 8px;font-size:13px}
 .next-l b{font:600 18px var(--hy)}
 .next-l button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:2px 8px;font-size:13px;cursor:pointer}
@@ -858,6 +871,12 @@ const ABC = [
 ];
 // frequency order (source: chev.me/armenian, simia.net letter frequencies)
 const FREQ=['ա','ն','ր','ո','ե','ի','մ','ու','կ','տ','յ','վ','ս','լ','հ','թ','գ','ը','դ','ց','բ','է','պ','ք','ղ','ծ','շ','և','զ','ռ','խ','ջ','չ','ժ','փ','ձ','ֆ','օ','ճ'];
+/* Letter path: a fixed order of learning the letters, in steps of 3.
+   Picked from words.json (tools/letter_path.py): each step adds the letters that unlock the most common words,
+   and look-alike letters (դ/ղ, գ/զ, ո/ս/ռ, հ/ի, պ/փ, չ/ջ) never share a step. See DESIGN_letter_path.md in the project docs. */
+const PATH=[['ա','մ','ի'],['հ','ր','ն'],['ս','կ','ե'],['լ','տ','պ'],['ո','վ','յ'],['ու','ք','դ'],['գ','թ','ց'],
+ ['ղ','բ','շ'],['խ','զ','ծ'],['ռ','ջ','ժ'],['չ','փ','ձ'],['և','ը','ճ'],['օ','է','ֆ']];
+const PATH_ORDER=PATH.flat();
 const byL=Object.fromEntries(ABC.map(a=>[a[0],a]));
 const baseSnd = s => s.split(' ')[0];
 
@@ -906,7 +925,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  selAll:'Выбрать все',unselAll:'Снять все',practice:'▶ Тренировать',myWords:'Мои слова',
  lsetT:'Буквы для теста',lsetHint:'Нажми на букву, чтобы добавить её в тест или убрать. ✓ — уже выученные.',
  lsetCount:'Выбрано: {0}',lsetNone:'Ничего не выбрано — тест будет по всем 39 буквам',lsetStart:'▶ Начать ({0})',lsetStartAll:'▶ Начать — все буквы',
- lsetNext:'+ 5 следующих',nextTap:'Нажми на букву, чтобы добавить её в тест',trainPicked:'▶ Учить выбранные ({0})',
+ lsetNext:'+ 5 следующих',pathT:'План изучения букв',pathOn:'Учить буквы по плану',pathOnY:'Приложение само ведёт по буквам, шаг за шагом',pathOnN:'Буквы выбираешь сам',pathStep:'Шаг {0} из {1}',pathGo:'▶ Учить шаг {0}',pathDone:'Все буквы плана выучены 🎉',pathHint:'Буквы идут группами по 3. Порядок подобран так, чтобы как можно раньше открывалось больше частых слов, а похожие буквы не попадали в один шаг. Шаг пройден, когда все его буквы выучены.',pathNext:'Дальше: {0}',pathStepDone:'Шаг {0} пройден!',pathNextNow:'Следующие буквы:',sortPath:'По плану',nextTap:'Нажми на букву, чтобы добавить её в тест',trainPicked:'▶ Учить выбранные ({0})',
  dailyT:'Урок дня',dailyD:'Повторение, новые буквы и новые слова — одной кнопкой',dailyDone:'✅ Сегодня пройден — можно ещё раз',
  dailyRev:'🔁 повторить: {0}',dailyLet:'Աա букв: {0}',dailyNew:'🆕 слов: {0}',dailyMin:'≈{0} мин',dailyEmpty:'Пока нечего проходить: выучи буквы во вкладке «Алфавит»',
  loading:'Загружаю словарь…',loadFail:'Не получилось загрузить словарь (words.json).',
@@ -966,7 +985,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  selAll:'Select all',unselAll:'Clear all',practice:'▶ Practise',myWords:'My words',
  lsetT:'Letters for the quiz',lsetHint:'Tap a letter to add it to the quiz or remove it. ✓ — already learned.',
  lsetCount:'Selected: {0}',lsetNone:'Nothing selected — the quiz will use all 39 letters',lsetStart:'▶ Start ({0})',lsetStartAll:'▶ Start — all letters',
- lsetNext:'+ next 5',nextTap:'Tap a letter to add it to the quiz',trainPicked:'▶ Train selected ({0})',
+ lsetNext:'+ next 5',pathT:'Letter path',pathOn:'Learn letters by the plan',pathOnY:'The app leads you through the letters step by step',pathOnN:'You pick the letters yourself',pathStep:'Step {0} of {1}',pathGo:'▶ Learn step {0}',pathDone:'All letters of the plan are learned 🎉',pathHint:'Letters come in groups of 3. The order is picked so that the most common words open up as early as possible, and look-alike letters never share a step. A step is done when all its letters are learned.',pathNext:'Next: {0}',pathStepDone:'Step {0} done!',pathNextNow:'Next letters:',sortPath:'By plan',nextTap:'Tap a letter to add it to the quiz',trainPicked:'▶ Train selected ({0})',
  dailyT:'Daily lesson',dailyD:'Review, new letters and new words — in one tap',dailyDone:'✅ Done today — you can go again',
  dailyRev:'🔁 review: {0}',dailyLet:'Աա letters: {0}',dailyNew:'🆕 words: {0}',dailyMin:'≈{0} min',dailyEmpty:'Nothing to do yet: learn some letters in the Alphabet tab',
  loading:'Loading the dictionary…',loadFail:'Could not load the dictionary (words.json).',
@@ -986,7 +1005,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.16';
+const APP_VERSION='0.6.17';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1012,7 +1031,7 @@ const FAST_TYPED_MS  = 12000; // "easy" needs a Writing / Builder / Dictation an
 const FAST_CHOICE_MS = 6000;  // …and every multiple-choice answer of the word faster than this
 const TYPED=new Set(['write','build','dict']);
 const MY='Мои слова';
-function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,emo:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',look:'auto',pal:'pastel',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
+function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,lpath:true,emo:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',look:'auto',pal:'pastel',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
   kb:{},kbSet:{},kbBest:0};}   // kb* = Keyboard trainer (0.6.0): per-letter stats, settings, best letters per minute
 let S=defaults();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(defaults(),s);}catch(e){}
@@ -1262,13 +1281,20 @@ function pool(){return memo('pool',filtKey()+'|'+S.onlyKnown+'|'+knownKey(),()=>
 function okAll(){return memo('okAll',knownKey(),()=>{const K=knownSet();return allWords().filter(w=>wordOK(w,K));});}
 // letters that unlock the most words within the current filters (words missing exactly this one letter)
 function nextLetters(n){
-  const all=memo('next',filtKey()+'|'+knownKey(),()=>{
+  const all=memo('next',filtKey()+'|'+knownKey()+'|'+S.lpath,()=>{
     const K=knownSet(),cnt={};
     themed().forEach(w=>{const m=missing(w,K);if(m.length===1)cnt[m[0]]=(cnt[m[0]]||0)+1;});
+    if(S.lpath)return PATH_ORDER.filter(l=>!K.has(l)).map(l=>({l,n:cnt[l]||0}));   // path: fixed order
     return FREQ.filter(l=>!K.has(l)).map(l=>({l,n:cnt[l]||0})).sort((a,b)=>b.n-a.n||FREQ.indexOf(a.l)-FREQ.indexOf(b.l));
   });
   return all.slice(0,n);
 }
+// the order letters are offered in: the letter path, or plain frequency when the path is off
+const letterOrder=()=>S.lpath?PATH_ORDER:FREQ;
+// index of the first path step with a letter not learned yet (PATH.length = all done); K = learned letters of the current script
+function pathStage(K){K=K||new Set(knownList());const i=PATH.findIndex(st=>st.some(l=>!K.has(l)));return i<0?PATH.length:i;}
+// letters of the current step that are not learned yet
+function pathLeft(K){K=K||new Set(knownList());const i=pathStage(K);return i<PATH.length?PATH[i].filter(l=>!K.has(l)):[];}
 function isDue(w){const s=peek(w.id);return s.lvl>0&&s.next<=Date.now();}
 // due for review; with "only learned letters" on, a word with a letter marked as forgotten waits until it is learned again
 function due(){const K=knownSet();return allWords().filter(w=>isDue(w)&&(!S.onlyKnown||wordOK(w,K))).sort((a,b)=>peek(a.id).next-peek(b.id).next);}
@@ -1377,7 +1403,7 @@ let screen='home',ses=null,fb=null,dictQ='',dictF='all',dictLvl=0,dictPos='all',
 /* Daily lesson: review that is due + the letters that unlock the most words + a few new words */
 function dailyPlan(){
   const rev=due().slice(0,8);
-  const lets=nextLetters(3).map(x=>byL[x.l]).filter(Boolean);
+  const lets=(S.lpath?pathLeft(knownSet()):nextLetters(3).map(x=>x.l)).map(l=>byL[l]).filter(Boolean);
   const nNew=lets.length?3:(rev.length?4:5);
   const fresh=pickNew(nNew);
   const tasks=rev.length*2+lets.length*3+fresh.length*(FLAGS.length+1);
@@ -1428,11 +1454,11 @@ function start(kind){
   }else if(kind==='writing'){
     let picks;
     if(S.sel.length)picks=shuffle(lettersOn()).slice(0,8);
-    else{const KL=new Set(knownList());const unk=FREQ.filter(l=>!KL.has(l));picks=(unk.length?unk.slice(0,5):shuffle(FREQ).slice(0,5)).map(l=>byL[l]);}
+    else{const KL=new Set(knownList());const unk=S.lpath?(pathLeft(KL).length?pathLeft(KL):PATH_ORDER.filter(l=>!KL.has(l))):FREQ.filter(l=>!KL.has(l));picks=(unk.length?unk.slice(0,5):shuffle(FREQ).slice(0,5)).map(l=>byL[l]);}
     const cs=()=>S.abcUp&&S.abcLo?rnd(['lo','lo','up']):(S.abcUp?'up':'lo');
     tasks=picks.map(a=>({t:'W',w:a,mode:'trace',cs:cs(),sc:S.script})).concat(shuffle(picks).map(a=>({t:'W',w:a,mode:'mem',cs:cs(),sc:S.script})));
   }
-  ses={kind,tasks,i:0,done:0,total:tasks.length,res:new Map(),xp:0,hint:false,learned:[],newKnown:[],before:pool().length,sc:S.script,rev,
+  ses={kind,tasks,i:0,done:0,total:tasks.length,res:new Map(),xp:0,hint:false,learned:[],newKnown:[],before:pool().length,sc:S.script,rev,stage0:pathStage(new Set(knownList())),
     missT:{},missW:{},dropped:[],droppedL:[],wc:{}};   // mistake counters for this session only (not saved)
   fb=null;screen='session';render();
 }
@@ -1640,6 +1666,27 @@ function letterProgress(sc,dim){
     ${started?`<div class="lp-sub">${t('inProgress',started)}</div>`:''}
   </div>`;
 }
+/* Letter path card (Alphabet tab): the current step, a button to learn it, and the whole route as small dots */
+function pathCard(){
+  const K=new Set(knownList()),i=pathStage(K),n=PATH.length,hand=isHand();
+  const map=`<div class="path-map">${PATH.map((st,j)=>`<span class="${j<i?'done':j===i?'cur':''}" title="${esc(st.join(' '))}"><b class="${gcls()}">${esc(st.join(' '))}</b></span>`).join('')}</div>`;
+  if(i>=n)return `<div class="card path"><h3>🗺 ${t('pathT')}</h3><p class="muted" style="margin:4px 0 0">${t('pathDone')}</p>${map}</div>`;
+  const st=PATH[i],left=st.filter(l=>!K.has(l));
+  return `<div class="card path">
+    <div class="path-h"><h3>🗺 ${t('pathT')}</h3><span class="muted">${t('pathStep',i+1,n)}</span></div>
+    <div class="lp-bar" style="margin:8px 0 12px"><i class="kn" style="width:${Math.round((i+(st.length-left.length)/st.length)/n*1000)/10}%"></i></div>
+    <div class="path-now">${st.map(l=>`<button class="${K.has(l)?'ok':''}" onclick="A.abcT('${l}')"><b class="${gcls()}">${esc(l)}</b><small>${esc(snd(byL[l]))}</small></button>`).join('')}</div>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="A.pathGo()">${t('pathGo',i+1)}</button>
+    <p class="muted" style="margin:10px 0 0;font-size:13px">${t('pathHint')}${i+1<n?' '+t('pathNext',PATH[i+1].join(' ')):''}</p>
+    ${map}
+  </div>`;
+}
+// one line for the home screen alphabet card
+function pathMini(){
+  const K=new Set(knownList()),i=pathStage(K);
+  return `<div class="muted" style="margin-top:10px">🗺 ${t('pathStep',i+1,PATH.length)}: <b class="${gcls()}" style="font-size:18px">${esc(PATH[i].join(' '))}</b></div>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="A.pathGo()">${t('pathGo',i+1)}</button>`;
+}
 function lettersCard(onAbc){   // onAbc: drawn on the Alphabet tab itself, so no "go to Alphabet" button
   const K=knownSet(),ok=pool().length,tot=themed().length,nl=nextLetters(4);
   const empty=S.onlyKnown&&ok===0;
@@ -1648,8 +1695,10 @@ function lettersCard(onAbc){   // onAbc: drawn on the Alphabet tab itself, so no
     ${letterProgress('print')}${letterProgress('hand',!S.hknown.length)}
     <div style="margin-top:12px;font-weight:600">${t('wordsAvail',S.onlyKnown?ok:tot,tot)}</div>
     ${empty?`<p class="muted" style="margin:8px 0">${t('startAbc')}</p>${onAbc?'':`<button class="btn" style="width:100%" onclick="A.go('abc')">${t('goAbc')}</button>`}`:''}
-    ${S.onlyKnown&&nl.length?`<div class="muted" style="margin-top:10px">${t('nextLetters')} <small>${t('nextTap')}</small></div><div class="next-l">${nl.map(x=>`<button class="${S.sel.includes(x.l)?'on':''}" onclick="A.abcT('${x.l}')"><b>${esc(x.l)}</b> ${esc(snd(byL[x.l]))}${x.n?` · ${t('plusWords',x.n)}`:''}</button>`).join('')}</div>
+    ${S.lpath&&!onAbc&&pathStage()<PATH.length?pathMini():''}
+    ${!S.lpath&&S.onlyKnown&&nl.length?`<div class="muted" style="margin-top:10px">${t('nextLetters')} <small>${t('nextTap')}</small></div><div class="next-l">${nl.map(x=>`<button class="${S.sel.includes(x.l)?'on':''}" onclick="A.abcT('${x.l}')"><b>${esc(x.l)}</b> ${esc(snd(byL[x.l]))}${x.n?` · ${t('plusWords',x.n)}`:''}</button>`).join('')}</div>
     ${S.sel.length?`<button class="btn" style="width:100%;margin-top:10px" onclick="A.go('lsetup')">${t('trainPicked',S.sel.length)}</button>`:''}`:''}
+    <label class="switch"><span>${t('pathOn')}<small class="muted" style="display:block;font-size:12px">${t(S.lpath?'pathOnY':'pathOnN')}</small></span><input type="checkbox" ${S.lpath?'checked':''} onchange="A.lpath(this.checked)"></label>
     <label class="switch"><span>${t('onlyKnown')}</span><input type="checkbox" ${S.onlyKnown?'checked':''} onchange="A.only(this.checked)"></label>
   </div>`;
 }
@@ -2043,10 +2092,18 @@ function rEnd(){
   </div>`;
   growGoalEnd();
 }
+// end of a session: "Step 2 done! Next letters: ս կ ե" when the letter path moved on
+function pathEndNote(){
+  if(!S.lpath||!ses||ses.stage0===undefined)return '';
+  const K=new Set(knownList(ses.sc)),i=pathStage(K);if(i<=ses.stage0)return '';
+  return `<div class="card path"><b>🎉 ${t('pathStepDone',i)}</b>${i<PATH.length?`<p class="muted" style="margin:6px 0 10px">${t('pathNextNow')} <b class="${gcls(ses.sc)}" style="font-size:18px">${esc(PATH[i].join(' '))}</b></p>
+    <button class="btn" style="width:100%" onclick="A.pathGo()">${t('pathGo',i+1)}</button>`:`<p class="muted" style="margin:6px 0 0">${t('pathDone')}</p>`}</div>`;
+}
 function lettersEnd(){
   const r=[...ses.res.values()].filter(x=>Array.isArray(x.w)),ok=r.filter(x=>!x.bad).length,gain=pool().length-ses.before;
   return `<p style="font-size:20px;font-weight:700">${ok} / ${r.length}</p>
   ${ses.newKnown.length?`<div class="card"><b>${t('newKnown')}</b><div class="next-l" style="justify-content:center">${ses.newKnown.map(l=>`<span><b class="${gcls(ses.sc)}">${esc(l)}</b> ${esc(snd(byL[l]))}</span>`).join('')}</div>${gain>0?`<p class="muted" style="margin:8px 0 0">${t('unlocked',gain)}</p>`:''}</div>`:''}
+  ${pathEndNote()}
   ${ses.droppedL.length?`<p class="muted">${t('lettersAside',ses.droppedL.length)}</p>`:''}
   <div class="next-l" style="justify-content:center;margin:14px 0">${r.map(x=>`<span style="border-color:${x.bad?'var(--bad)':'var(--ok)'}"><b class="${gcls(ses.sc)}">${esc(x.w[0])}</b> ${esc(snd(x.w))}</span>`).join('')}</div>`;
 }
@@ -2153,7 +2210,7 @@ function rList(){
 }
 function rLetSetup(){
   const sel=new Set(S.sel),K=new Set(knownList()),hand=isHand();
-  const order=FREQ.map(l=>byL[l]);
+  const order=letterOrder().map(l=>byL[l]);
   $app.innerHTML=`<div class="s-top"><button class="x" onclick="A.go('home')">✕</button><b style="flex:1;font-size:18px">Աա ${t('lsetT')}</b></div>
   <div class="seg" style="display:flex;margin-bottom:10px"><button style="flex:1;padding:10px" class="${hand?'':'on'}" onclick="A.script('print')">${t('scPrint')} <span class="hy">Աա</span></button><button style="flex:1;padding:10px" class="${hand?'on':''}" onclick="A.script('hand')">${t('scHand')} <span class="cur">Աա</span></button></div>
   <p class="muted" style="margin:0 0 10px">${t('lsetHint')}</p>
@@ -2164,14 +2221,15 @@ function rLetSetup(){
 }
 function rAbc(){
   const sel=new Set(S.sel),K=new Set(knownList()),hand=isHand(),mode=lmMode();
-  const order=S.abcSort==='freq'?FREQ.map(l=>byL[l]):ABC;
+  const order=S.abcSort==='freq'?letterOrder().map(l=>byL[l]):ABC;
   const glyph=a=>(S.abcUp?esc(a[1]):'')+(S.abcLo?`<span class="lo">${esc(a[0])}</span>`:'');
   $app.innerHTML=`${topBar('Այբուբեն',t('abcSub'))}
   <div class="seg" style="display:flex;margin-bottom:12px"><button style="flex:1;padding:10px" class="${hand?'':'on'}" onclick="A.script('print')">${t('scPrint')} <span class="hy">Աա</span></button><button style="flex:1;padding:10px" class="${hand?'on':''}" onclick="A.script('hand')">${t('scHand')} <span class="cur">Աա</span></button></div>
   ${lettersCard(true)}
+  ${S.lpath?pathCard():''}
   <p class="muted" style="margin-top:0">${hand?t('noteHand'):t('abcNote')}</p>
   <div class="abc-ctl">
-    <div class="seg"><button class="${S.abcSort==='freq'?'on':''}" onclick="A.abcSet('abcSort','freq')">${t('sortFreq')}</button><button class="${S.abcSort!=='freq'?'on':''}" onclick="A.abcSet('abcSort','alpha')">${t('sortAlpha')}</button></div>
+    <div class="seg"><button class="${S.abcSort==='freq'?'on':''}" onclick="A.abcSet('abcSort','freq')">${t(S.lpath?'sortPath':'sortFreq')}</button><button class="${S.abcSort!=='freq'?'on':''}" onclick="A.abcSet('abcSort','alpha')">${t('sortAlpha')}</button></div>
     <div class="seg"><button class="${S.abcUp?'on':''}" onclick="A.abcCase('abcUp')">${t('upper')}</button><button class="${S.abcLo?'on':''}" onclick="A.abcCase('abcLo')">${t('lower')}</button></div>
   </div>
   <div class="row-btns" style="margin:0 0 10px"><button class="btn" onclick="A.start('letters')">${sel.size?t('trainSel',sel.size):t('trainAll')}</button><button class="btn ghost" style="flex:0 0 auto;padding:14px 18px" onclick="A.start('writing')">${t('trainW')}</button></div>
@@ -2282,7 +2340,7 @@ const A={
     ls.sort((a,b)=>(lmRust(b,mode,now)-lmRust(a,mode,now))||(lmVal(a,mode)-lmVal(b,mode))||(fi(a)-fi(b)));
     S.sel=ls.slice(0,5);save();A.go('lsetup');},
   selNone(){S.sel=[];save();render();},
-  selNext(){const K=new Set(knownList());const add=FREQ.filter(l=>!K.has(l)&&!S.sel.includes(l)).slice(0,5);if(!add.length)return;S.sel=S.sel.concat(add);save();render();},
+  selNext(){const K=new Set(knownList());const add=letterOrder().filter(l=>!K.has(l)&&!S.sel.includes(l)).slice(0,5);if(!add.length)return;S.sel=S.sel.concat(add);save();render();},
   abcSet(k,v){S[k]=v;save();render();},
   abcCase(k){S[k]=!S[k];if(!S.abcUp&&!S.abcLo)S[k==='abcUp'?'abcLo':'abcUp']=true;save();render();},
   mark(v){if(!S.sel.length)return toast(t('selectFirst'));
@@ -2294,6 +2352,10 @@ const A={
       const r=lmRec(l,mode);r.m=0;r.seen=now;});}   // forgot: fill back to 0
     S.sel=[];save();render();},
   only(v){S.onlyKnown=v;save();render();},
+  lpath(v){S.lpath=v;save();render();},
+  // learn the current step of the letter path: its letters that are not learned yet (or the whole step to repeat it)
+  pathGo(){const K=new Set(knownList()),i=pathStage(K);
+    S.sel=i<PATH.length?PATH[i].filter(l=>!K.has(l)):[];save();start('letters');window.scrollTo(0,0);},
   script(v){S.script=v;save();render();},
   wclear(){const p=prep(cur());p.strokes=[];render();},
   wcheck(){const p=prep(cur());if(!p.strokes.length)return toast(t('drawFirst'));p.revealed=true;render();},

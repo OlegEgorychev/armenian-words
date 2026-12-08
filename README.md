@@ -10,7 +10,7 @@ The interface is available in **English and Russian**. Use the RU / EN button in
 
 | Exercise | What it trains |
 |---|---|
-| 🎯 Daily lesson | one tap for today: due reviews + the 3 letters that unlock the most words + 3–5 new words (≈10–15 min) |
+| 🎯 Daily lesson | one tap for today: due reviews + the letters of the current letter-path step (or, with the plan off, the 3 letters that unlock the most words) + 3–5 new words (≈10–15 min) |
 | ⚡ Brainstorm | 5 new words go through every stage in a row: intro → word-translation → translation-word → reading → builder → writing |
 | 🇦🇲 Word → translation | reading and understanding |
 | 🔎 Translation → word | recognising the spelling among similar words |
@@ -120,6 +120,17 @@ Every word has a status, shown as a coloured badge in the dictionary (with a sta
 **Letters follow the same mistake limit** (letter quiz, handwriting, letters in the daily lesson): a missed letter question comes back 3 tasks later, 2 mistakes on the same question remove it, 3 mistakes on one letter set it aside until the next session. Nothing is saved for a set-aside letter (no Struggling status); its mistakes already lowered its mastery.
 
 All balance numbers (`MISS_PER_TASK`, `MISS_PER_WORD`, `RETRY_GAP`, `BUILD_SLIPS`, `HARD_EXIT`, `HARD_IN_NEW`, `HARD_SHARE`, `HARD_MAX`, `retryXP`) are in one block at the top of the script in `index.html`. New fields per word (`seen`, `hard`, `hardAt`, `okSes`) are added on first use, so old progress and old exports keep working. Letter exercises are not affected.
+
+## Letter path (learning letters by a plan)
+
+With *Learn letters by the plan* on (the default), you don't pick letters yourself. The 39 letters are split into **13 steps of 3** (`PATH` in `index.html`):
+
+`ա մ ի` → `հ ր ն` → `ս կ ե` → `լ տ պ` → `ո վ յ` → `ու ք դ` → `գ թ ց` → `ղ բ շ` → `խ զ ծ` → `ռ ջ ժ` → `չ փ ձ` → `և ը ճ` → `օ է ֆ`
+
+- The *Alphabet* tab shows the current step, a *Learn step N* button (a letter quiz on the step's letters that are not learned yet) and the whole route. A step is done when all its letters are learned (✓); the next step opens by itself.
+- The order comes from `tools/letter_path.py`: each new letter is the one that unlocks the most common words (top-500 words weigh more), with a small look-ahead; look-alike letters never share a step. After 12 letters ≈210 words are open, against ≈120 with the plain frequency order.
+- The step is counted for the current script (print or handwritten). Words still unlock by learned print letters, as before.
+- The daily lesson, the Handwriting training and *+ next 5* follow the plan. Turn the switch off to pick letters by hand as before.
 
 ## Letter mastery (fill on the alphabet cards)
 

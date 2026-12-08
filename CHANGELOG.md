@@ -9,6 +9,16 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.17] — 2026-12-08
+
+### Added
+- **Letter path: learn letters by a plan instead of picking them.** The 39 letters are split into 13 steps of 3 letters. The *Alphabet* tab shows the current step, a *Learn step N* button and the whole route; a step is done once all its letters are learned, and the next one opens on its own (the end screen of a training says so and offers the next step).
+- The order is computed from `words.json` (`tools/letter_path.py`): each step adds the letters that unlock the most common words, and look-alike letters (դ/ղ, գ/զ, ո/ս/ռ, հ/ի, պ/փ, չ/ջ) never share a step. After 12 letters about 210 words are open, against about 120 with the plain frequency order.
+- Switch *Learn letters by the plan* on the alphabet card (on by default). Turned off, everything works as before: you pick letters yourself.
+
+### Changed
+- With the plan on, the *Daily lesson*, the *Handwriting* training, *+ next 5* and the *By plan* sort of the alphabet follow the plan order.
+
 ## [0.6.16] — 2026-12-07
 
 ### Changed
