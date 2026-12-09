@@ -904,7 +904,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  copied:'Прогресс скопирован в буфер обмена',copyField:'Скопируй текст из поля ниже',loaded:'Прогресс загружен',readFail:'Не получилось прочитать',
  dictSub:'словарь',addWord:'➕ Добавить своё слово',phHy:'Армянское слово (напр. ծիծաղ)',phMean:'Перевод',phTr:'Транскрипция (необязательно)',add:'Добавить',
  search:'Поиск по-армянски, по переводу или транскрипции',f_all:'Все',f_new:'Новые',f_learning:'Изучаю',f_learned:'Выучено',f_due:'Повторить',
- settings:'⚙️ Настройки и прогресс',goalXp:'Цель XP в день',exportB:'⬇️ Экспорт прогресса',importF:'⬆️ Импорт из файла',
+ settings:'⚙️ Настройки и прогресс',goalXp:'Цель XP в день',exportB:'⬇️ Экспорт прогресса',importF:'⬆️ Импорт из файла',logB:'📋 Выгрузить лог занятий ({0})',logNone:'Лог пока пуст: пройди хотя бы одну тренировку',logSaved:'Лог сохранён в файл',logCopied:'Лог скопирован в буфер обмена',
  ioPh:'Сюда попадёт JSON при экспорте. Чтобы импортировать — вставь JSON и нажми кнопку ниже',importT:'Импорт из текста',resetAll:'Сбросить весь прогресс',
  storage:'Прогресс хранится в этом браузере.',
  acc:'👤 Аккаунт и синхронизация',accHint:'Войди через Google — и прогресс будет одинаковым на телефоне, компьютере и в любом браузере. Без входа всё работает как раньше.',
@@ -964,7 +964,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  copied:'Progress copied to clipboard',copyField:'Copy the text from the field below',loaded:'Progress loaded',readFail:'Could not read it',
  dictSub:'dictionary',addWord:'➕ Add your own word',phHy:'Armenian word (e.g. ծիծաղ)',phMean:'Translation',phTr:'Transcription (optional)',add:'Add',
  search:'Search in Armenian, translation or transcription',f_all:'All',f_new:'New',f_learning:'Learning',f_learned:'Learned',f_due:'Review',
- settings:'⚙️ Settings & progress',goalXp:'Daily XP goal',exportB:'⬇️ Export progress',importF:'⬆️ Import from file',
+ settings:'⚙️ Settings & progress',goalXp:'Daily XP goal',exportB:'⬇️ Export progress',importF:'⬆️ Import from file',logB:'📋 Export practice log ({0})',logNone:'The log is empty: finish at least one training first',logSaved:'Log saved to a file',logCopied:'Log copied to clipboard',
  ioPh:'Exported JSON appears here. To import, paste JSON and press the button below',importT:'Import from text',resetAll:'Reset all progress',
  storage:'Progress is stored in this browser.',
  acc:'👤 Account & sync',accHint:'Sign in with Google and your progress will be the same on your phone, computer and any browser. Without signing in everything works as before.',
@@ -1005,7 +1005,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.17';
+const APP_VERSION='0.6.18';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1460,6 +1460,9 @@ function start(kind){
   }
   ses={kind,tasks,i:0,done:0,total:tasks.length,res:new Map(),xp:0,hint:false,learned:[],newKnown:[],before:pool().length,sc:S.script,rev,stage0:pathStage(new Set(knownList())),
     missT:{},missW:{},dropped:[],droppedL:[],wc:{}};   // mistake counters for this session only (not saved)
+  ses.log={v:APP_VERSION,kind,start:Date.now(),planned:tasks.length,goal:S.goal,xpPerMin:XP_PER_MIN,ev:[]};
+  if(kind==='daily'){const d=dailyPlan();ses.log.estMin=d.min;ses.log.estSecPerTask=20;}
+  ses.tShown=Date.now();ses.ans=null;
   fb=null;screen='session';render();
 }
 function cur(){return ses.tasks[ses.i];}
@@ -1487,6 +1490,29 @@ function prep(tk){
 function streakOf(l,sc){const k=lkey(l,sc);const h=(S.letters[k]&&S.letters[k].h)||[];let n=0;for(let i=h.length-1;i>=0&&h[i];i--)n++;return n;}
 function resOf(w){if(!ses.res.has(w))ses.res.set(w,{w,ok:0,bad:0});return ses.res.get(w);}
 function addXP(n){const d=today();S.xp[d]=(S.xp[d]||0)+n;ses.xp+=n;}
+/* ---------- Training log ----------
+   Local only (never synced, so it costs nothing in Firebase). Keeps the last LOG_MAX sessions with
+   every task: type, word, right/wrong, ms to the first answer and ms spent on the task in total.
+   Export it from Dictionary → Settings to compare the real pace with the "≈N min" estimates. */
+const LOG_KEY='aw_log_v1',LOG_MAX=60;
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem(LOG_KEY)||'[]')||[];}catch(e){LOG=[];}
+function logSave(){LOG=LOG.slice(-LOG_MAX);try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG));}catch(e){}}
+function logWord(tk){const w=tk.w;return Array.isArray(w)?w[0]:(w&&w.hy)||'';}
+function logShow(){if(ses&&ses.log)ses.tShown=Date.now();}
+function logAnswer(tk,ok){if(!ses||!ses.log||ses.ans)return;ses.ans={ok,ms:Date.now()-ses.tShown,hint:ses.hint?1:0};}
+function logLeave(tk){
+  if(!ses||!ses.log||!tk)return;
+  const e={t:tk.t,w:logWord(tk),tot:Date.now()-ses.tShown};
+  if(tk.mode)e.mode=tk.mode;if(tk.retry)e.retry=1;if(tk.rev)e.rev=1;
+  if(ses.ans){e.ok=ses.ans.ok?1:0;e.ms=ses.ans.ms;if(ses.ans.hint)e.hint=1;}
+  ses.log.ev.push(e);ses.ans=null;
+}
+function logClose(quit){
+  if(!ses||!ses.log||ses.log.end)return;
+  const L_=ses.log;L_.end=Date.now();L_.min=Math.round((L_.end-L_.start)/6000)/10;
+  L_.done=ses.done;L_.xp=ses.xp;if(quit)L_.quit=1;
+  if(L_.ev.length)LOG.push(L_);logSave();
+}
 function setFlag(w,f,ok){
   const s=st(w.id);
   if(ok)s.f[f]=true;else s.f[f]=false;
@@ -1510,6 +1536,7 @@ function answer(ok,extra){
   }
   if(isWord){const s=st(tk.w.id);if(!s.seen)s.seen=Date.now();}
   lmAnswer(tk,ok,extra);   // letter mastery (fill of the alphabet cards)
+  logAnswer(tk,ok);
   if(ok){ses.done++;const x=XP[tk.t]||1;addXP(tk.retry&&isWord?retryXP(x):x);}
   else wordMiss(tk,isWord);
   fb={ok,extra:extra||{}};
@@ -1558,7 +1585,8 @@ function next(){
   if(!ses)return;
   const tk=cur();
   if(tk&&tk.t==='intro'&&!fb){ses.done++;const s=st(tk.w.id);if(!s.seen)s.seen=Date.now();}
-  fb=null;ses.hint=false;ses.i++;
+  logLeave(tk);
+  fb=null;ses.hint=false;ses.i++;logShow();
   if(ses.i>=ses.tasks.length)finish();else{render();const n=cur();if(n.t==='intro'&&hyVoice)say(n.w.hy);}
 }
 /* ---- FSRS (spaced repetition) ---- */
@@ -1618,6 +1646,7 @@ function finish(){
     S_.okSes++;if(S_.okSes>=HARD_EXIT){S_.hard=0;S_.okSes=0;}
   }
   if(ses.kind==='daily')S.dailyDone=today();
+  logClose(false);
   screen='end';save();render();
 }
 
@@ -2170,6 +2199,7 @@ function rDict(){
       <div class="muted">${t('palT')}<div class="pals">${PALS.map(k=>`<button class="pal ${S.pal===k?'on':''}" onclick="A.pal('${k}')"><span class="sw sw-${k}"><i></i><i></i><i></i><i></i></span>${t('pal_'+k)}</button>`).join('')}</div></div>
       <div><div class="muted" style="margin-bottom:8px">${t('goalXp')}</div>${goalBtns()}</div>
       <button class="btn ghost" onclick="A.exp()">${t('exportB')}</button>
+      <button class="btn ghost" onclick="A.expLog()">${t('logB',LOG.length)}</button>
       <label class="btn ghost" style="text-align:center">${t('importF')}<input type="file" accept=".json" style="display:none" onchange="A.imp(this)"></label>
       <textarea id="io" rows="3" placeholder="${esc(t('ioPh'))}" style="padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:12px monospace"></textarea>
       <button class="btn ghost" onclick="A.impText()">${t('importT')}</button>
@@ -2268,7 +2298,7 @@ const A={
     c.querySelector('.st-cap').innerHTML=stCap(el.dataset.l,+el.dataset.v);},
   lang(){S.lang=S.lang==='en'?'ru':'en';save();render();},
   theme(th){if(!th)S.themes=[];else S.themes=S.themes.includes(th)?S.themes.filter(x=>x!==th):S.themes.concat(th);save();render();},
-  quit(){ses=null;fb=null;screen='home';syncSoon();render();},
+  quit(){if(ses){logLeave(cur());logClose(true);}ses=null;fb=null;screen='home';syncSoon();render();},
   next,say,
   hint(){ses.hint=true;render();},
   know(){const tk=cur();const s=st(tk.w.id);FLAGS.forEach(f=>s.f[f]=true);if(s.lvl===0)fsrsLearn(s,Date.now());
@@ -2331,6 +2361,12 @@ const A={
     try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='armenian-words-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();}catch(e){}
     try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>toast(t('copyField')));}catch(e){toast(t('copyField'));}
     const ta=document.getElementById('io');if(ta)ta.value=txt;},
+  expLog(){
+    if(!LOG.length)return toast(t('logNone'));
+    const txt=JSON.stringify({app:'armenian-words',v:APP_VERSION,exported:new Date().toISOString(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,sessions:LOG},null,1);
+    try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='armenian-words-log-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast(t('logSaved'));}
+    catch(e){try{navigator.clipboard.writeText(txt).then(()=>toast(t('logCopied')),()=>toast(t('copyField')));}catch(_){toast(t('copyField'));}
+      const ta=document.getElementById('io');if(ta)ta.value=txt;}},
   imp(inp){const f=inp.files[0];if(!f)return;f.text().then(x=>{try{loadJSON(x);}catch(e){toast(t('readFail'));}});},
   impText(){try{loadJSON(document.getElementById('io').value);}catch(e){toast(t('readFail'));}},
   abcT(l){if(screen==='abc')abcInfo=l;S.sel=S.sel.includes(l)?S.sel.filter(x=>x!==l):S.sel.concat(l);save();render();},
@@ -2552,7 +2588,7 @@ function kbStart(mode){
   let words=null;
   if(mode==='word'||mode==='trans'){const ws=kbWords();if(ws.length<KB_MIN_WORDS){kbFew=ws.length;render();return;}
     words=mode==='word'?kbWordList(c.n):kbTransList(c.n);}
-  KS={mode,n:mode==='explore'?0:c.n,i:0,letters,words,acc:{},item:null,done:[],xp:0,active:0,keys:0,miss:0,saved:false};
+  KS={mode,n:mode==='explore'?0:c.n,i:0,letters,words,acc:{},item:null,done:[],xp:0,active:0,keys:0,miss:0,saved:false,start:Date.now()};
   kbSel=null;screen='kbs';
   if(mode!=='explore')kbNext(true);
   render();window.scrollTo(0,0);
@@ -2612,6 +2648,8 @@ function kbCommit(){
   if(KS.xp){const d=today();S.xp[d]=(S.xp[d]||0)+KS.xp;changed=true;}
   if(KS.mode==='trans')for(const it of KS.done){kbReview(it.w,it.revealed||it.totalMiss>KB_OK_SLIPS);changed=true;}
   KS.lpm=kbLpm();
+  if(KS.done.length){const end=Date.now();LOG.push({v:APP_VERSION,kind:'kb-'+KS.mode,start:KS.start,end,min:Math.round((end-KS.start)/6000)/10,
+    planned:KS.n,done:KS.done.length,xp:KS.xp,activeMs:KS.active,lpm:KS.lpm,goal:S.goal,xpPerMin:XP_PER_MIN});logSave();}
   if(KS.done.length>=5&&KS.lpm>(S.kbBest||0)){S.kbBest=KS.lpm;KS.record=true;changed=true;}
   if(changed)save();
 }

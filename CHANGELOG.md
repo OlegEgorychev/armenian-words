@@ -9,6 +9,15 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.18] — 2026-12-09
+
+### Added
+- **Practice log export.** Every training now writes a short log on the device: the type of each task, the word or letter, right or wrong, seconds to the first answer and total seconds spent on the task, plus the start and end of the session, the planned number of tasks and the *≈N min* estimate it showed. Keyboard-trainer sessions are logged too (duration, active typing time, letters per minute).
+- *Dictionary → Settings → 📋 Export practice log* saves it as `armenian-words-log-<date>.json` (or copies it to the clipboard if saving a file does not work). The file is meant for checking the real pace against the time estimates.
+
+### Notes
+- The log stays on this device only (not synced, so it does not use the Firebase quota) and keeps the last 60 sessions.
+
 ## [0.6.17] — 2026-12-08
 
 ### Added
