@@ -9,6 +9,16 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.19] — 2026-12-10
+
+### Fixed
+- **Time estimates were 2–3 times too long.** The practice log showed about 13 XP a minute instead of the assumed 4, and about 3–4 s per letter task instead of 20 s per task.
+  - *Daily lesson* now counts each task by its own type (letter ≈ 3–4 s, choice ≈ 5–7 s, build ≈ 9 s, typing ≈ 12 s, +15% for retries) and counts only the exercises a new word still needs (it used to count all five every time).
+  - The *≈N min* next to the daily goal and the goal options uses your real pace.
+
+### Changed
+- **Estimates adapt to you.** Once the practice log has at least 5 answers of a task type, its time is the median of your own answers (pauses over 60 s are cut). XP per minute comes from your last 30 sessions once they add up to 3 minutes. Until then the defaults above are used (10 XP a minute).
+
 ## [0.6.18] — 2026-12-09
 
 ### Added

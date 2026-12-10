@@ -1005,7 +1005,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.18';
+const APP_VERSION='0.6.19';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1406,8 +1406,12 @@ function dailyPlan(){
   const lets=(S.lpath?pathLeft(knownSet()):nextLetters(3).map(x=>x.l)).map(l=>byL[l]).filter(Boolean);
   const nNew=lets.length?3:(rev.length?4:5);
   const fresh=pickNew(nNew);
-  const tasks=rev.length*2+lets.length*3+fresh.length*(FLAGS.length+1);
-  return {rev,lets,fresh,tasks,min:Math.max(1,Math.round(tasks*20/60))};
+  // the same tasks dailyTasks() builds: review = one choice + one typing task, letters ×3, new word = intro + the exercises it still needs
+  const choice=(secOf('wt')+secOf('tw')+secOf('read'))/3,typed=(secOf('write')+secOf('build'))/2;
+  const nFresh=fresh.reduce((a,w)=>a+1+todo(w).length,0);
+  const tasks=rev.length*2+lets.length*3+nFresh;
+  const sec=Math.round((rev.length*(choice+typed)+lets.length*3*secOf('L1')+fresh.reduce((a,w)=>a+secOf('intro')+todo(w).reduce((b,f)=>b+secOf(f),0),0))*PACE_EXTRA);
+  return {rev,lets,fresh,tasks,sec,min:Math.max(1,Math.round(sec/60))};
 }
 function dailyTasks(){
   const d=dailyPlan();let tasks=[];
@@ -1460,8 +1464,8 @@ function start(kind){
   }
   ses={kind,tasks,i:0,done:0,total:tasks.length,res:new Map(),xp:0,hint:false,learned:[],newKnown:[],before:pool().length,sc:S.script,rev,stage0:pathStage(new Set(knownList())),
     missT:{},missW:{},dropped:[],droppedL:[],wc:{}};   // mistake counters for this session only (not saved)
-  ses.log={v:APP_VERSION,kind,start:Date.now(),planned:tasks.length,goal:S.goal,xpPerMin:XP_PER_MIN,ev:[]};
-  if(kind==='daily'){const d=dailyPlan();ses.log.estMin=d.min;ses.log.estSecPerTask=20;}
+  ses.log={v:APP_VERSION,kind,start:Date.now(),planned:tasks.length,goal:S.goal,xpPerMin:Math.round(xpPerMin()*10)/10,ev:[]};
+  if(kind==='daily'){const d=dailyPlan();ses.log.estMin=d.min;ses.log.estSec=d.sec;}
   ses.tShown=Date.now();ses.ans=null;
   fb=null;screen='session';render();
 }
@@ -1507,11 +1511,33 @@ function logLeave(tk){
   if(ses.ans){e.ok=ses.ans.ok?1:0;e.ms=ses.ans.ms;if(ses.ans.hint)e.hint=1;}
   ses.log.ev.push(e);ses.ans=null;
 }
+/* ---------- Pace (for the "≈N min" hints) ----------
+   Seconds per task by type: defaults measured from a real log (0.6.18), then replaced by your own
+   median from the practice log once there are PACE_MIN_N answers of that type. Each task time is
+   capped at PACE_CAP_MS so a pause (phone call, switching apps) does not spoil it. */
+const SEC_DEF={L1:4,L2:4,W:6,intro:5,wt:6,tw:5,read:7,build:9,write:12,dict:12};
+const PACE_MIN_N=5,PACE_CAP_MS=60000,PACE_EXTRA=1.15;   // +15% for retries after mistakes
+const XPM_DEF=10;   // XP per minute until the log has enough data
+let paceCache=null;
+function pace(){
+  if(paceCache)return paceCache;
+  const tt={},xp={x:0,ms:0};
+  for(const ss of LOG.slice(-30)){
+    if(ss.xp&&ss.end&&ss.start){xp.x+=ss.xp;xp.ms+=Math.min(ss.end-ss.start,30*60000);}
+    for(const e of ss.ev||[])(tt[e.t]=tt[e.t]||[]).push(Math.min(e.tot,PACE_CAP_MS));
+  }
+  const sec={...SEC_DEF};
+  for(const k in tt){const a=tt[k].slice(-60).sort((x,y)=>x-y);if(a.length>=PACE_MIN_N)sec[k]=Math.max(1,a[a.length>>1]/1000);}
+  const xpm=xp.ms>=3*60000?Math.max(3,Math.min(30,xp.x/(xp.ms/60000))):XPM_DEF;
+  return paceCache={sec,xpm};
+}
+const secOf=tt=>pace().sec[tt]||SEC_DEF[tt]||8;
+function xpPerMin(){return pace().xpm;}
 function logClose(quit){
   if(!ses||!ses.log||ses.log.end)return;
   const L_=ses.log;L_.end=Date.now();L_.min=Math.round((L_.end-L_.start)/6000)/10;
   L_.done=ses.done;L_.xp=ses.xp;if(quit)L_.quit=1;
-  if(L_.ev.length)LOG.push(L_);logSave();
+  if(L_.ev.length)LOG.push(L_);logSave();paceCache=null;
 }
 function setFlag(w,f,ok){
   const s=st(w.id);
@@ -1790,8 +1816,7 @@ function rHome(){
    One day counts toward the streak when it has any XP (same rule as before).
    The goal ring shows today's XP against S.goal; the week strip shows the last 7 days:
    goal met = filled flame, some XP = soft dot, nothing = empty, today = outlined. */
-const XP_PER_MIN=4;
-// Daily goal presets (XP per day). Minutes shown next to each come from XP_PER_MIN.
+// Daily goal presets (XP per day). Minutes shown next to each come from xpPerMin() (your pace, see pace()).
 const GOALS=[{xp:10,k:'g_easy'},{xp:20,k:'g_normal'},{xp:30,k:'g_serious'},{xp:50,k:'g_intense'}];
 function goalBtns(){
   return `<div class="gopts">${GOALS.map(g=>`<button class="gopt ${S.goalSet&&S.goal===g.xp?'on':''}" onclick="A.goal(${g.xp})"><b>${t(g.k)}</b><span>${g.xp} XP</span><small>${t('goalMin',minsLeft(g.xp))}</small></button>`).join('')}</div>
@@ -1803,10 +1828,10 @@ function goalPicker(){
   document.querySelectorAll('.ov').forEach(e=>e.remove());
   document.body.insertAdjacentHTML('beforeend',`<div class="ov" onclick="if(event.target===this)this.remove()"><div class="card"><b style="font-size:18px">${t('goalQ')}</b><p class="muted">${t('goalQs')}</p>${goalBtns()}
     <button class="btn ghost" style="width:100%;margin-top:14px" onclick="this.closest('.ov').remove()">${t('close')}</button></div></div>`);
-}   // rough pace (~1.5 XP per task, ~20 s per task); only used for the "≈N min left" hint
+}
 function plural(n,forms){if(S.lang==='en')return n===1?forms[0]:forms[1];const a=n%10,b=n%100;return a===1&&b!==11?forms[0]:a>=2&&a<=4&&(b<12||b>14)?forms[1]:forms[2];}
 function streakText(n){return `${n} ${plural(n,L().dayForms)} ${t('inARow')}`;}
-function minsLeft(rem){return Math.max(1,Math.ceil(rem/XP_PER_MIN));}
+function minsLeft(rem){return Math.max(1,Math.round(rem/xpPerMin()));}
 let ringShown=null;   // last fill shown, so the ring grows from there when you come back from a training
 function todayHero(xp,g){
   const p=Math.min(1,xp/g),C=2*Math.PI*40,st=streak(),rem=Math.max(0,g-xp);
@@ -2649,7 +2674,7 @@ function kbCommit(){
   if(KS.mode==='trans')for(const it of KS.done){kbReview(it.w,it.revealed||it.totalMiss>KB_OK_SLIPS);changed=true;}
   KS.lpm=kbLpm();
   if(KS.done.length){const end=Date.now();LOG.push({v:APP_VERSION,kind:'kb-'+KS.mode,start:KS.start,end,min:Math.round((end-KS.start)/6000)/10,
-    planned:KS.n,done:KS.done.length,xp:KS.xp,activeMs:KS.active,lpm:KS.lpm,goal:S.goal,xpPerMin:XP_PER_MIN});logSave();}
+    planned:KS.n,done:KS.done.length,xp:KS.xp,activeMs:KS.active,lpm:KS.lpm,goal:S.goal,xpPerMin:xpPerMin()});logSave();paceCache=null;}
   if(KS.done.length>=5&&KS.lpm>(S.kbBest||0)){S.kbBest=KS.lpm;KS.record=true;changed=true;}
   if(changed)save();
 }
