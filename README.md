@@ -218,7 +218,7 @@ python3 -m http.server
 
 ## Cloud sync
 
-Signing in is optional. Press 👤 at the top → "Sign in with Google", and progress is kept in Firebase (Firestore document `users/{uid}`) and merged across devices: every change carries a timestamp and the newer one wins, piece by piece. Access rules live in [`firestore.rules`](firestore.rules) and are pasted into Firebase console → Firestore → Rules. The Firebase config in `index.html` is public by design; the rules and the authorized domain (`olegegorychev.github.io`) are what protect the data.
+Signing in is optional. Press 👤 at the top → "Sign in with Google", and progress is kept in Firebase (Firestore document `users/{uid}`) and merged across devices: every change carries a timestamp and the newer one wins, piece by piece. The practice log (Dictionary → Settings → Export practice log) is stored in the same document as a separate `log` field and joined across devices. Access rules live in [`firestore.rules`](firestore.rules) and are pasted into Firebase console → Firestore → Rules. The Firebase config in `index.html` is public by design; the rules and the authorized domain (`olegegorychev.github.io`) are what protect the data.
 
 ## Version and roadmap
 

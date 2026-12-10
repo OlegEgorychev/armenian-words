@@ -9,6 +9,15 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.20] — 2026-12-10
+
+### Changed
+- **The practice log is synced across devices** when you are signed in. It travels in the same cloud document as the progress (a separate `log` field), so it adds no Firestore reads or writes and stays well inside the free plan (60 sessions ≈ 30 KB). The logs of all devices are joined: a session is identified by its start time and type, nothing is overwritten.
+- So the export button gives the whole log from any device, and the *≈N min* estimates use your pace from all devices.
+
+### Notes
+- A device still on 0.6.19 or older rewrites the cloud document without the log; the log comes back from the other device on its next sync. Update every device to keep it in the cloud.
+
 ## [0.6.19] — 2026-12-10
 
 ### Fixed
