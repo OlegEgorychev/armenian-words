@@ -184,7 +184,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 - Transcription in Latin (English mode) or Cyrillic (Russian mode)
 - Add your own words (topic “My words”); their transcription is generated automatically
 - **Home screen order:** today's goal and streak → 🎯 Daily lesson (the one main button) → the *Word set ▾* button (a summary of the chosen topics, level and part of speech plus the word count; tap opens a bottom sheet with the filters) → exercise tiles → a compact *Progress* block (alphabet and frequency dictionary, one line each; tap to open the full card).
-- XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak when it has any XP. Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`. The daily goal is picked from four presets (`GOALS` in `index.html`): Easy 10 XP, Regular 20, Serious 30, Intense 50. A new user is asked on the home screen; later the goal is changed by tapping the goal ring or in Dictionary → Settings.
+- XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak only when its XP reached that day's goal. The goal of every day is kept in `S.gd` (synced), so changing the goal does not rewrite past days; days from before 0.6.21 keep the old rule (any XP). Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`. The daily goal is picked from four presets (`GOALS` in `index.html`): Easy 10 XP, Regular 20, Serious 30, Intense 50. A new user is asked on the home screen; later the goal is changed by tapping the goal ring or in Dictionary → Settings.
 - On-screen Armenian keyboard with sound hints; a physical Armenian keyboard layout also works
 - Hotkeys: `1–5` pick an option · `Enter` continue / check · `Enter` with no answer = “I don't know” (also `Shift+Enter`) · `Tab` show transcription (translation in Dictation) · `→` next letter hint · `Backspace` delete
 - Audio playback if the system has an Armenian voice (many devices don't; the button is hidden then)
@@ -222,7 +222,7 @@ Signing in is optional. Press 👤 at the top → "Sign in with Google", and pro
 
 ## Version and roadmap
 
-Current version: **0.6.16** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
+Current version: **0.6.21** — see [CHANGELOG.md](CHANGELOG.md). Every finished backlog task bumps PATCH, finishing a milestone bumps MINOR, and **1.0.0** ships when the whole backlog is done.
 
 | Version | Milestone | Tasks |
 |---|---|---|

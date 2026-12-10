@@ -9,6 +9,18 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.21] — 2026-12-10
+
+### Changed
+- **The streak counts a day only when the daily goal is reached.** Some XP is no longer enough: today joins the streak 🔥 at the moment your XP reaches the goal. The result screen says *+1 day today* exactly then.
+- **Every day keeps its own goal.** The app now remembers which goal each day had (a new synced field `gd`, one small number per day). If you raise or lower the goal, past days are not re-judged and the streak does not break backwards.
+- **Your current streak is kept.** Days from before this version have no stored goal, so they still count under the old rule (any XP).
+- Until the goal is reached, the home screen says how much XP is left *to keep your streak*. The 7-day strip shows a flame only on days that count toward the streak; a soft dot means some XP but the goal was not reached.
+- *Best streak*, the 30-day chart, the calendar and the 🎯 marks in Statistics use the goal of each day.
+
+### Notes
+- A device still on 0.6.20 or older does not store the goal of the day. Days practised only there count under the old rule. Update every device.
+
 ## [0.6.20] — 2026-12-10
 
 ### Changed

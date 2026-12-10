@@ -882,7 +882,7 @@ const baseSnd = s => s.split(' ')[0];
 
 /* ================= I18N ================= */
 const T={
-ru:{appSub:'армянские слова',goal:'Цель на сегодня',dayForms:['день','дня','дней'],inARow:'подряд',weekL:'Последние 7 дней',goalLeft:'Ещё {0} XP до цели — примерно {1} мин',goalMet:'Цель на сегодня выполнена',goalOver:'Цель выполнена, и ещё +{0} XP сверху',goalHit:'🎉 Цель на сегодня выполнена!',streakRisk:'Позанимайся сегодня, чтобы не потерять серию (≈{0} мин)',streakStart:'Начни серию: всего ≈{0} мин сегодня',streakUp:'+1 день сегодня',st_new:'новые',st_learning:'изучаю',st_learned:'выучено',st_due:'повторить',
+ru:{appSub:'армянские слова',goal:'Цель на сегодня',dayForms:['день','дня','дней'],inARow:'подряд',weekL:'Последние 7 дней',goalLeft:'Ещё {0} XP до цели — примерно {1} мин',goalLeftSt:'Ещё {0} XP до цели, чтобы продлить серию (≈{1} мин)',goalMet:'Цель на сегодня выполнена',goalOver:'Цель выполнена, и ещё +{0} XP сверху',goalHit:'🎉 Цель на сегодня выполнена!',streakRisk:'Выполни цель сегодня, чтобы не потерять серию (≈{1} мин)',streakStart:'Начни серию: всего ≈{0} мин сегодня',streakUp:'+1 день сегодня',st_new:'новые',st_learning:'изучаю',st_learned:'выучено',st_due:'повторить',
  themes:'Темы',all:'Все',exercises:'Тренировки',dict:'Словарь',alphabet:'Алфавит',lettersN:'букв',
  foot:'Слово считается выученным, когда пройдено во всех пяти тренировках (Слово→перевод, Перевод→слово, Чтение, Конструктор, Написание). Потом оно уходит в «Повторение».',
  tr:{brain:['Брейншторм','5 новых слов через все упражнения подряд: знакомство, выбор, чтение, сборка, написание'],
@@ -942,7 +942,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  f_hard:'Не выучено',f_mastered:'Закреплено',
  setAside:'Отложим это слово, вернёмся к нему позже',setAsideL:'Отложим эту букву до следующего раза',lettersAside:'Отложено букв: {0}. Вернёмся к ним в следующий раз',noHard:'Трудных слов нет 🎉',hardGo:'Потренировать →',mistT:'Мои ошибки',mistD:'Слова, на которых ты ошибался. Потренируй их отдельно',mistOut:'Ещё {0} вне выбранного набора слов',mistAllOut:'Все такие слова вне выбранного набора слов ({0}). Поменяй «Набор слов» ниже',
  setAsideN:'Отложено',stubborn:'Сегодня слова упрямые. Они вернутся в следующий раз',close:'Закрыть'},
-en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'in a row',weekL:'Last 7 days',goalLeft:'{0} XP to go — about {1} min',goalMet:"Today's goal is done",goalOver:'Goal done, plus {0} XP extra',goalHit:"🎉 Today's goal is done!",streakRisk:'Practise today to keep your streak (≈{0} min)',streakStart:'Start a streak: just ≈{0} min today',streakUp:'+1 day today',st_new:'new',st_learning:'learning',st_learned:'learned',st_due:'to review',
+en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'in a row',weekL:'Last 7 days',goalLeft:'{0} XP to go — about {1} min',goalLeftSt:'{0} XP to go to keep your streak (≈{1} min)',goalMet:"Today's goal is done",goalOver:'Goal done, plus {0} XP extra',goalHit:"🎉 Today's goal is done!",streakRisk:'Reach your goal today to keep your streak (≈{1} min)',streakStart:'Start a streak: just ≈{0} min today',streakUp:'+1 day today',st_new:'new',st_learning:'learning',st_learned:'learned',st_due:'to review',
  themes:'Topics',all:'All',exercises:'Exercises',dict:'Dictionary',alphabet:'Alphabet',lettersN:'letters',
  foot:'A word counts as learned once you pass it in all five exercises (Word→translation, Translation→word, Reading, Builder, Writing). After that it moves to Review.',
  tr:{brain:['Brainstorm','5 new words through every exercise in a row: intro, choice, reading, building, writing'],
@@ -1005,7 +1005,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.20';
+const APP_VERSION='0.6.21';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1031,7 +1031,7 @@ const FAST_TYPED_MS  = 12000; // "easy" needs a Writing / Builder / Dictation an
 const FAST_CHOICE_MS = 6000;  // …and every multiple-choice answer of the word faster than this
 const TYPED=new Set(['write','build','dict']);
 const MY='Мои слова';
-function defaults(){return{w:{},custom:[],xp:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,lpath:true,emo:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',look:'auto',pal:'pastel',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
+function defaults(){return{w:{},custom:[],xp:{},gd:{},goal:30,themes:[],letters:{},known:[],hknown:[],script:'print',sel:[],onlyKnown:true,lpath:true,emo:true,abcSort:'freq',abcUp:true,abcLo:true,lang:null,goalSet:false,dailyDone:null,order:'freq',look:'auto',pal:'pastel',lvlF:0,posF:'all',lm:{print:{},hand:{}},u:{},
   kb:{},kbSet:{},kbBest:0};}   // kb* = Keyboard trainer (0.6.0): per-letter stats, settings, best letters per minute
 let S=defaults();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(defaults(),s);}catch(e){}
@@ -1299,7 +1299,14 @@ function isDue(w){const s=peek(w.id);return s.lvl>0&&s.next<=Date.now();}
 // due for review; with "only learned letters" on, a word with a letter marked as forgotten waits until it is learned again
 function due(){const K=knownSet();return allWords().filter(w=>isDue(w)&&(!S.onlyKnown||wordOK(w,K))).sort((a,b)=>peek(a.id).next-peek(b.id).next);}
 function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function streak(){let n=0,d=new Date();if(!S.xp[today(d)])d.setDate(d.getDate()-1);while(S.xp[today(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+/* Day streak (0.6.21): a day counts only when its XP reached the goal of that day.
+   S.gd {day: goal} keeps the goal each day had, so changing the goal later does not rewrite the past.
+   Today always uses the current goal. A day with XP but no stored goal (before 0.6.21, or from a device
+   on an older version) keeps the old rule: any XP counts, so an existing streak is not lost. */
+function goalOf(k){return k===today()?S.goal:((S.gd||{})[k]||S.goal);}
+function dayMet(k){const v=S.xp[k]||0;if(!v)return false;if(k===today())return v>=S.goal;const g=(S.gd||{})[k];return g?v>=g:true;}
+function noteGoal(){if(!S.gd||typeof S.gd!=='object')S.gd={};S.gd[today()]=S.goal;}
+function streak(){let n=0,d=new Date();if(!dayMet(today(d)))d.setDate(d.getDate()-1);while(dayMet(today(d))){n++;d.setDate(d.getDate()-1);}return n;}
 
 /* ================= UTILS ================= */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -1493,7 +1500,7 @@ function prep(tk){
 }
 function streakOf(l,sc){const k=lkey(l,sc);const h=(S.letters[k]&&S.letters[k].h)||[];let n=0;for(let i=h.length-1;i>=0&&h[i];i--)n++;return n;}
 function resOf(w){if(!ses.res.has(w))ses.res.set(w,{w,ok:0,bad:0});return ses.res.get(w);}
-function addXP(n){const d=today();S.xp[d]=(S.xp[d]||0)+n;ses.xp+=n;}
+function addXP(n){const d=today();S.xp[d]=(S.xp[d]||0)+n;ses.xp+=n;noteGoal();}
 /* ---------- Training log ----------
    Synced with the progress document (see the cloud sync notes below). Keeps the last LOG_MAX sessions with
    every task: type, word, right/wrong, ms to the first answer and ms spent on the task in total.
@@ -1778,7 +1785,7 @@ function miniLevels(){
   return miniRow("A.go('dict')",`${t('levelsT')} · ${t('levelRow',LEVELS[i])}`,`${learned[i]}/${total[i]}`,total[i]?learned[i]/total[i]:0,'');
 }
 function miniStats(){
-  let xp7=0,met=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;xp7+=v;if(v>=S.goal)met++;}
+  let xp7=0,met=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=today(d),v=S.xp[k]||0;xp7+=v;if(v>=goalOf(k))met++;}
   return miniRow("A.go('stats')",`📊 ${t('statsT')}`,t('statsMini',xp7),met/7,t('statsSub'));
 }
 function rHome(){
@@ -1816,7 +1823,7 @@ function rHome(){
   if(setOpen)openSet();
 }
 /* ---------- Today's goal + day streak ----------
-   One day counts toward the streak when it has any XP (same rule as before).
+   One day counts toward the streak only when its XP reached that day's goal (0.6.21, see dayMet()).
    The goal ring shows today's XP against S.goal; the week strip shows the last 7 days:
    goal met = filled flame, some XP = soft dot, nothing = empty, today = outlined. */
 // Daily goal presets (XP per day). Minutes shown next to each come from xpPerMin() (your pace, see pace()).
@@ -1840,22 +1847,22 @@ function todayHero(xp,g){
   const p=Math.min(1,xp/g),C=2*Math.PI*40,st=streak(),rem=Math.max(0,g-xp);
   const from=ringShown===null?p:ringShown;
   const sub=xp>=g?(xp>g?t('goalOver',xp-g):t('goalMet'))
-    :xp?t('goalLeft',rem,minsLeft(rem))
-    :st?t('streakRisk',minsLeft(g)):t('streakStart',minsLeft(g));
+    :st?t(xp?'goalLeftSt':'streakRisk',rem,minsLeft(rem))
+    :xp?t('goalLeft',rem,minsLeft(rem)):t('streakStart',minsLeft(g));
   const fmt=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{weekday:'short'});
-  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;
-    days.push({lab:fmt.format(d).replace('.','').slice(0,2),cls:(v>=g?'met':v?'some':'')+(i===0?' now':''),v});}
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=today(d),v=S.xp[k]||0;
+    days.push({lab:fmt.format(d).replace('.','').slice(0,2),cls:(dayMet(k)?'met':v?'some':'')+(i===0?' now':''),v,g:goalOf(k)});}
   return `<div class="hero">
     <button class="ring ${p>=1?'full':''}" onclick="A.goalPick()" aria-label="${t('goal')}: ${xp} / ${g} XP. ${t('goalChange')}" title="${t('goalChange')}">
       <svg viewBox="0 0 92 92" width="92" height="92"><circle cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-from)}" data-c="${C}"/></svg>
       <div class="rv"><b>${xp}</b><small>/ ${g} XP</small></div>
     </button>
     <div class="hero-t">
-      <div class="streak ${st?'':'zero'} ${!xp&&st?'risk':''}"><span class="fl">🔥</span><b>${st}</b><span>${plural(st,L().dayForms)} ${t('inARow')}</span></div>
+      <div class="streak ${st?'':'zero'} ${xp<g&&st?'risk':''}"><span class="fl">🔥</span><b>${st}</b><span>${plural(st,L().dayForms)} ${t('inARow')}</span></div>
       <div class="hero-sub ${xp>=g?'ok':''}">${sub}</div>
     </div>
   </div>
-  <div class="week" aria-label="${t('weekL')}">${days.map(d=>`<div class="${d.cls}" title="${d.v} XP"><i>${d.cls.includes('met')?'🔥':''}</i>${esc(d.lab)}</div>`).join('')}</div>`;
+  <div class="week" aria-label="${t('weekL')}">${days.map(d=>`<div class="${d.cls}" title="${d.v} / ${d.g} XP"><i>${d.cls.includes('met')?'🔥':''}</i>${esc(d.lab)}</div>`).join('')}</div>`;
 }
 function growRing(p){
   ringShown=p;const c=$app.querySelector('.ring .fg');if(!c)return;
@@ -1866,7 +1873,7 @@ function goalEnd(gained){
   const g=S.goal,xp=S.xp[today()]||0,before=xp-gained,st=streak();
   const msg=before<g&&xp>=g?`<b class="win">${t('goalHit')}</b>`
     :xp<g?t('goalLeft',g-xp,minsLeft(g-xp)):t('goalOver',xp-g);
-  const ext=before<=0&&gained>0;   // first XP today: the streak grew
+  const ext=before<g&&xp>=g;   // the goal was reached in this session: today joined the streak
   return `<div class="goal-end ${xp>=g?'done':''}">
     <div class="goal-row"><b>${t('goal')}</b><span class="muted">${xp} / ${g} XP</span></div>
     <div class="bar"><i style="width:${Math.min(100,before/g*100)}%" data-to="${Math.min(100,xp/g*100)}"></i></div>
@@ -1941,19 +1948,19 @@ function openSet(){
 /* ---------- Statistics screen (0.6.11) ----------
    Everything comes from data the app already keeps, no new synced fields:
    S.xp {day: XP} for the summary, the 30-day chart and the calendar; S.w[id].err (all-time mistakes) for the word list.
-   Colours use the current goal (goals of past days are not stored). */
+   Colours and 🎯 use the goal each day had (S.gd, since 0.6.21); older days use the current goal. */
 const CAL_WEEKS=18;   // calendar columns (weeks), about 4 months
 function bestStreak(){
-  const days=Object.keys(S.xp).filter(k=>S.xp[k]>0).sort();let best=0,n=0,prev=null;
+  const days=Object.keys(S.xp).filter(dayMet).sort();let best=0,n=0,prev=null;
   for(const k of days){const d=new Date(k+'T12:00');if(prev&&Math.round((d-prev)/864e5)===1)n++;else n=1;if(n>best)best=n;prev=d;}
   return best;
 }
 const stFmt=()=>new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{weekday:'short',day:'numeric',month:'short'});
 // caption under a chart: "Mon, 7 Dec · 34 XP"; tapping a bar / a day shows that day
-function stCap(lab,v){return `<b>${esc(lab)}</b> · ${v} XP${v>=S.goal?' 🎯':''}`;}
+function stCap(lab,v,g){return `<b>${esc(lab)}</b> · ${v} XP${v>=(g||S.goal)?' 🎯':''}`;}
 function xpChart(){
   const g=S.goal,days=[],f=stFmt();let sum=0,met=0;
-  for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=S.xp[today(d)]||0;sum+=v;if(v>=g)met++;days.push({d,v,i});}
+  for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=today(d),v=S.xp[k]||0,dg=goalOf(k);sum+=v;if(v>=dg)met++;days.push({d,v,i,g:dg});}
   const max=Math.max(g*1.3,...days.map(x=>x.v)),gl=g/max*100,df=new Intl.DateTimeFormat(S.lang==='en'?'en':'ru',{day:'numeric',month:'short'});
   const now=days[29];
   return `<div class="card stc">
@@ -1961,10 +1968,10 @@ function xpChart(){
       <div class="st-pills"><span>${t('stAvg',Math.round(sum/30))}</span><span>🎯 ${t('stMet',met)}</span></div></div>
     <div class="xpc">
       <div class="xpc-goal" style="bottom:${gl}%"><span>🎯 ${g}</span></div>
-      ${days.map(x=>`<button class="xpc-c" data-l="${esc(f.format(x.d))}" data-v="${x.v}" onclick="A.stDay(this)" aria-label="${esc(f.format(x.d))}: ${x.v} XP"><i class="${x.v>=g?'met':x.v?'some':''}" style="height:${x.v?Math.max(4,x.v/max*100):0}%"></i></button>`).join('')}
+      ${days.map(x=>`<button class="xpc-c" data-l="${esc(f.format(x.d))}" data-v="${x.v}" data-g="${x.g}" onclick="A.stDay(this)" aria-label="${esc(f.format(x.d))}: ${x.v} XP"><i class="${x.v>=x.g?'met':x.v?'some':''}" style="height:${x.v?Math.max(4,x.v/max*100):0}%"></i></button>`).join('')}
     </div>
     <div class="xpc-x"><span>${esc(df.format(days[0].d))}</span><span>${esc(df.format(days[15].d))}</span><span>${t('todayW')}</span></div>
-    <div class="st-cap">${stCap(f.format(now.d),now.v)}</div>
+    <div class="st-cap">${stCap(f.format(now.d),now.v,now.g)}</div>
   </div>`;
 }
 function calendar(){
@@ -1978,8 +1985,8 @@ function calendar(){
     months+=`<span>${m.getDate()<=7?esc(mfmt.format(m).replace('.','')):''}</span>`;
     for(let k=0;k<7;k++){const d=new Date(first);d.setDate(d.getDate()+k);
       if(d>now){cells+='<i class="fut"></i>';continue;}
-      const v=S.xp[today(d)]||0,lv=!v?0:v<g?1:v<2*g?2:3;if(v)act++;
-      cells+=`<i class="l${lv} ${+d===+now?'now':''}" data-l="${esc(f.format(d))}" data-v="${v}" onclick="A.stDay(this)"></i>`;}
+      const dk=today(d),v=S.xp[dk]||0,dg=goalOf(dk),lv=!v?0:v<dg?1:v<2*dg?2:3;if(v)act++;
+      cells+=`<i class="l${lv} ${+d===+now?'now':''}" data-l="${esc(f.format(d))}" data-v="${v}" data-g="${dg}" onclick="A.stDay(this)"></i>`;}
   }
   return `<div class="card stc">
     <div class="st-head"><h3 class="st-h">${t('calT')}</h3><div class="st-pills"><span>📅 ${t('calAct',act,CAL_WEEKS)}</span></div></div>
@@ -2323,7 +2330,7 @@ const A={
   start(k){start(k);window.scrollTo(0,0);},
   // Statistics: tap a bar or a calendar day to see its date and XP under the chart
   stDay(el){const c=el.closest('.card');c.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');
-    c.querySelector('.st-cap').innerHTML=stCap(el.dataset.l,+el.dataset.v);},
+    c.querySelector('.st-cap').innerHTML=stCap(el.dataset.l,+el.dataset.v,+el.dataset.g);},
   lang(){S.lang=S.lang==='en'?'ru':'en';save();render();},
   theme(th){if(!th)S.themes=[];else S.themes=S.themes.includes(th)?S.themes.filter(x=>x!==th):S.themes.concat(th);save();render();},
   quit(){if(ses){logLeave(cur());logClose(true);}ses=null;fb=null;screen='home';syncSoon();render();},
@@ -2383,7 +2390,7 @@ const A={
   del(id){if(!twice('del'+id,t('delAgain')))return;S.custom=S.custom.filter(c=>c.id!==id);dirty();delete S.w[id];if(!S.custom.length)S.themes=S.themes.filter(x=>x!==MY);save();render();},
   reset(id){delete S.w[id];save();rList();toast(t('wordReset'));},
   resetAll(){if(!twice('reset',t('resetAgain')))return;S.w={};S.xp={};S.letters={};S.lm={print:{},hand:{}};save();render();},
-  goal(v){S.goal=Math.max(5,Math.min(500,parseInt(v)||30));S.goalSet=true;ringShown=null;save();render();},
+  goal(v){S.goal=Math.max(5,Math.min(500,parseInt(v)||30));S.goalSet=true;noteGoal();ringShown=null;save();render();},
   goalPick(){goalPicker();},
   exp(){const txt=JSON.stringify(S);
     try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='armenian-words-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();}catch(e){}
@@ -2673,7 +2680,7 @@ function kbCommit(){
   const now=Date.now();let changed=false;
   for(const u in KS.acc){const a=KS.acc[u];if(!a.n&&!a.e)continue;const s=S.kb[u]||{n:0,e:0,rt:0,d:0},n=s.n+a.n;
     S.kb[u]={n,e:s.e+a.e,rt:n?Math.round((s.rt*s.n+a.rts)/n):0,d:now};changed=true;}
-  if(KS.xp){const d=today();S.xp[d]=(S.xp[d]||0)+KS.xp;changed=true;}
+  if(KS.xp){const d=today();S.xp[d]=(S.xp[d]||0)+KS.xp;noteGoal();changed=true;}
   if(KS.mode==='trans')for(const it of KS.done){kbReview(it.w,it.revealed||it.totalMiss>KB_OK_SLIPS);changed=true;}
   KS.lpm=kbLpm();
   if(KS.done.length){const end=Date.now();LOG.push({v:APP_VERSION,kind:'kb-'+KS.mode,start:KS.start,end,min:Math.round((end-KS.start)/6000)/10,
@@ -2838,7 +2845,7 @@ window.addEventListener('keydown',e=>{
 const FB_CONFIG={apiKey:"AIzaSyDVfWy7grtiks49b-FzhFNM5ZmOHOaHHck",authDomain:"barev-c3b95.firebaseapp.com",projectId:"barev-c3b95",storageBucket:"barev-c3b95.firebasestorage.app",messagingSenderId:"660522976860",appId:"1:660522976860:web:c766ba59d8d1826c824899"};
 const FB_SDK='https://www.gstatic.com/firebasejs/13.4.0/';
 const SYNC_FLAG='hy-sync-on';
-const MAPS={w:'w',letters:'l',xp:'x',kb:'b'};   // b: keyboard stats per letter
+const MAPS={w:'w',letters:'l',xp:'x',kb:'b',gd:'g'};   // g: goal of each day (0.6.21)   // b: keyboard stats per letter
 const SETS=['known','hknown'];   // learned letters: every letter is synced on its own
 const SCALARS=Object.keys(defaults()).filter(k=>!(k in MAPS)&&!SETS.includes(k)&&k!=='custom'&&k!=='u'&&k!=='lm');
 const SYNC={user:null,status:'off',err:'',last:0,timer:null,fb:null,busy:false,again:false,cloud:null};
@@ -2861,7 +2868,7 @@ function stamp(){const now=Date.now(),cur=entries(S);if(!S.u||typeof S.u!=='obje
 // merge two states piece by piece (a = this device, b = cloud)
 function mergeState(a,b){
   const ea=entries(a),eb=entries(b),ua=a.u||{},ub=b.u||{};
-  const out=Object.assign(defaults(),a,{w:{},letters:{},xp:{},kb:{},custom:[],known:[],hknown:[],lm:{print:{},hand:{}},u:{}});
+  const out=Object.assign(defaults(),a,{w:{},letters:{},xp:{},gd:{},kb:{},custom:[],known:[],hknown:[],lm:{print:{},hand:{}},u:{}});
   const keys=new Set([...Object.keys(ea),...Object.keys(eb),...Object.keys(ua),...Object.keys(ub)]);
   const order=[...Object.keys(ea),...Object.keys(eb)].filter(k=>k.startsWith('c:')||k.startsWith('K:'));
   const picked={};
@@ -2879,7 +2886,7 @@ function mergeState(a,b){
     if(v!==undefined)picked[k]=JSON.parse(v);
   });
   for(const k in picked){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
-    if(p==='w')out.w[id]=picked[k];else if(p==='l')out.letters[id]=picked[k];else if(p==='x')out.xp[id]=picked[k];else if(p==='b')out.kb[id]=picked[k];
+    if(p==='w')out.w[id]=picked[k];else if(p==='l')out.letters[id]=picked[k];else if(p==='x')out.xp[id]=picked[k];else if(p==='g')out.gd[id]=picked[k];else if(p==='b')out.kb[id]=picked[k];
     else if(p==='k')out[id]=picked[k];
     else if(p==='m'){const j=id.indexOf(':'),md=id.slice(0,j);if(out.lm[md])out.lm[md][id.slice(j+1)]=picked[k];}}
   const seen=new Set();order.forEach(k=>{if(!(k in picked)||seen.has(k))return;seen.add(k);
