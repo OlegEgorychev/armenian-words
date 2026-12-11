@@ -9,6 +9,16 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.22] — 2026-12-11
+
+### Fixed
+- **Keyboard trainer: the "this key" hint was almost invisible.** When the row was already highlighted, the row style won over the key style, so only the letter on the key changed colour (and in *blind* mode, with no letters, nothing changed at all). Now the hinted key gets a solid orange background. The green/red flash after a press and the selected key in *Explore* also stay visible inside a highlighted row.
+
+### Changed
+- **Highlights fill the background instead of recolouring the letter**, so they are easier to see:
+  - *Build the word* and the keyboard word modes: placed letters sit on a soft green background, the current slot on a soft orange one (before: only the letter turned green).
+  - Keyboard *Find the key*: the found letter gets a green tile (before: green text).
+
 ## [0.6.21] — 2026-12-10
 
 ### Changed
