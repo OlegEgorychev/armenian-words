@@ -1006,7 +1006,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.22';
+const APP_VERSION='0.6.23';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1370,6 +1370,12 @@ function pickNew(n){
   if(c.length<n)c=c.concat(hard.filter(w=>!c.includes(w)).slice(0,n-c.length));
   return c;
 }
+// the intro card ("new word") is shown once per word: a word you have already met goes straight to the exercises
+function needsIntro(w){const s=peek(w.id);return !(s.seen||s.lvl>0||s.hard||FLAGS.some(f=>s.f&&s.f[f]));}
+// single-exercise trainings: a word you have never seen gets its intro card right before its first task
+function withIntros(tasks){const out=[],done=new Set();
+  for(const x of tasks){if(!done.has(x.w)&&needsIntro(x.w))out.push({t:'intro',w:x.w});done.add(x.w);out.push(x);}
+  return out;}
 // exercise types a word still has to pass (a Struggling word continues from where it stopped)
 function todo(w){const s=peek(w.id),left=FLAGS.filter(f=>!s.f[f]);return left.length?left:FLAGS;}
 function pickPractice(n){
@@ -1416,9 +1422,9 @@ function dailyPlan(){
   const fresh=pickNew(nNew);
   // the same tasks dailyTasks() builds: review = one choice + one typing task, letters ×3, new word = intro + the exercises it still needs
   const choice=(secOf('wt')+secOf('tw')+secOf('read'))/3,typed=(secOf('write')+secOf('build'))/2;
-  const nFresh=fresh.reduce((a,w)=>a+1+todo(w).length,0);
+  const nFresh=fresh.reduce((a,w)=>a+(needsIntro(w)?1:0)+todo(w).length,0);
   const tasks=rev.length*2+lets.length*3+nFresh;
-  const sec=Math.round((rev.length*(choice+typed)+lets.length*3*secOf('L1')+fresh.reduce((a,w)=>a+secOf('intro')+todo(w).reduce((b,f)=>b+secOf(f),0),0))*PACE_EXTRA);
+  const sec=Math.round((rev.length*(choice+typed)+lets.length*3*secOf('L1')+fresh.reduce((a,w)=>a+(needsIntro(w)?secOf('intro'):0)+todo(w).reduce((b,f)=>b+secOf(f),0),0))*PACE_EXTRA);
   return {rev,lets,fresh,tasks,sec,min:Math.max(1,Math.round(sec/60))};
 }
 function dailyTasks(){
@@ -1428,7 +1434,7 @@ function dailyTasks(){
   let seq=[];
   for(let r=0;r<3;r++){let sh=shuffle(d.lets);if(seq.length&&d.lets.length>1&&sh[0]===seq[seq.length-1])sh.push(sh.shift());seq=seq.concat(sh);}
   tasks=tasks.concat(seq.map(a=>({t:'L1',w:a,sc:S.script})));
-  tasks=tasks.concat(d.fresh.map(w=>({t:'intro',w})));
+  tasks=tasks.concat(d.fresh.filter(needsIntro).map(w=>({t:'intro',w})));
   for(const f of FLAGS)tasks=tasks.concat(shuffle(d.fresh.filter(w=>todo(w).includes(f)).map(w=>({t:f,w}))));
   return {tasks,rev:new Set(d.rev)};
 }
@@ -1441,14 +1447,14 @@ function start(kind){
     tasks=d.tasks;rev=d.rev;
   }else if(kind==='brain'){
     const ws=pickNew(5);if(!ws.length)return toast(t('noNew'));
-    tasks=ws.map(w=>({t:'intro',w}));
+    tasks=ws.filter(needsIntro).map(w=>({t:'intro',w}));
     for(const f of FLAGS)tasks=tasks.concat(shuffle(ws.filter(w=>todo(w).includes(f)).map(w=>({t:f,w}))));
   }else if(FLAGS.includes(kind)){
     const ws=pickFor(kind,10);if(!ws.length)return toast(t('noWords'));
-    tasks=ws.map(w=>({t:kind,w}));
+    tasks=withIntros(ws.map(w=>({t:kind,w})));
   }else if(kind==='dict'){
     const ws=pickPractice(10);if(!ws.length)return toast(t('noWords'));
-    tasks=ws.map(w=>({t:'dict',w}));
+    tasks=withIntros(ws.map(w=>({t:'dict',w})));
   }else if(kind==='review'){
     const ws=due().slice(0,15);if(!ws.length)return toast(t('noReview'));
     tasks=shuffle(ws.map(w=>({t:rnd(['wt','tw','read']),w}))).concat(shuffle(ws.map(w=>({t:rnd(['write','build']),w}))));
@@ -1511,9 +1517,26 @@ let LOG=[];try{LOG=JSON.parse(localStorage.getItem(LOG_KEY)||'[]')||[];}catch(e)
 // union of two logs (this device + cloud): a session is identified by its start time and kind
 function logMerge(a,b){const m=new Map();for(const x of [...(a||[]),...(b||[])])if(x&&x.start)m.set(x.start+'|'+x.kind,x);
   return [...m.values()].sort((x,y)=>x.start-y.start).slice(-LOG_MAX);}
+// What the short codes in the exported log mean (the codes themselves stay as they are, old logs use them too)
+const LOG_LEGEND={
+  kind:{daily:'Daily lesson',brain:'Brainstorm (new words)',wt:'Word → translation',tw:'Translation → word',read:'Reading',build:'Build the word',
+    write:'Type the word (whole word)',dict:'Dictation',review:'Review',hard:'Tricky words',top:'Most mistakes',letters:'Letter quiz',
+    writing:'Handwriting letters','kb-find':'Keyboard: find the key','kb-blind':'Keyboard: blind','kb-word':'Keyboard: type the word','kb-trans':'Keyboard: type the translation'},
+  t:{intro:'New word card',wt:'Word → translation',tw:'Translation → word',read:'Reading',build:'Build the word',write:'Type the word',dict:'Dictation',
+    L1:'Letter quiz',W:'Handwriting a letter'},
+  fields:{w:'word or letter',tot:'ms on the card in total',ms:'ms to the first answer',ok:'1 right / 0 wrong (missing = no answer)',retry:'repeat after a mistake',
+    rev:'review of a learned word',hint:'a hint was used',mode:'trace / mem (from memory)',planned:'tasks planned',done:'tasks done',
+    min:'active minutes (since 0.6.23; before: wall-clock minutes)',activeMs:'active ms',quit:'closed before the end',
+    xpPerMin:'pace used for the "≈N min" hints',lpm:'letters per minute',miss:'keyboard: wrong presses per letter',
+    slow:'keyboard: 3 slowest letters, avg ms',wErr:'keyboard: words with mistakes (-1 = answer shown)',estMin:'estimated minutes',estSec:'estimated seconds'}
+};
 function logSave(){LOG=LOG.slice(-LOG_MAX);try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG));}catch(e){}}
 function logWord(tk){const w=tk.w;return Array.isArray(w)?w[0]:(w&&w.hy)||'';}
 function logShow(){if(ses&&ses.log)ses.tShown=Date.now();}
+// A tap that lands within TAP_GUARD_MS of a new card is a leftover from the previous card (a double tap,
+// or a tap at the moment the letter quiz moves on by itself), not an answer: it is ignored.
+const TAP_GUARD_MS=350;
+function tooSoon(){return !!ses&&!!ses.tShown&&Date.now()-ses.tShown<TAP_GUARD_MS;}
 function logAnswer(tk,ok){if(!ses||!ses.log||ses.ans)return;ses.ans={ok,ms:Date.now()-ses.tShown,hint:ses.hint?1:0};}
 function logLeave(tk){
   if(!ses||!ses.log||!tk)return;
@@ -1534,8 +1557,10 @@ function pace(){
   if(paceCache)return paceCache;
   const tt={},xp={x:0,ms:0};
   for(const ss of LOG.slice(-30)){
-    if(ss.xp&&ss.end&&ss.start){xp.x+=ss.xp;xp.ms+=Math.min(ss.end-ss.start,30*60000);}
-    for(const e of ss.ev||[])(tt[e.t]=tt[e.t]||[]).push(Math.min(e.tot,PACE_CAP_MS));
+    // active time when the session has it (since 0.6.23): pauses do not make the pace look slower
+    if(ss.xp&&ss.end&&ss.start){xp.x+=ss.xp;xp.ms+=Math.min(ss.activeMs||(ss.end-ss.start),30*60000);}
+    // a card left without an answer (the session was closed on it) says nothing about the pace
+    for(const e of ss.ev||[])if(e.t==='intro'||'ok' in e)(tt[e.t]=tt[e.t]||[]).push(Math.min(e.tot,PACE_CAP_MS));
   }
   const sec={...SEC_DEF};
   for(const k in tt){const a=tt[k].slice(-60).sort((x,y)=>x-y);if(a.length>=PACE_MIN_N)sec[k]=Math.max(1,a[a.length>>1]/1000);}
@@ -1546,7 +1571,9 @@ const secOf=tt=>pace().sec[tt]||SEC_DEF[tt]||8;
 function xpPerMin(){return pace().xpm;}
 function logClose(quit){
   if(!ses||!ses.log||ses.log.end)return;
-  const L_=ses.log;L_.end=Date.now();L_.min=Math.round((L_.end-L_.start)/6000)/10;
+  const L_=ses.log;L_.end=Date.now();
+  // min = active minutes: the time spent on the cards, each card capped at PACE_CAP_MS (a long pause is not practice)
+  L_.activeMs=L_.ev.reduce((a,e)=>a+Math.min(e.tot||0,PACE_CAP_MS),0);L_.min=Math.round(L_.activeMs/6000)/10;
   L_.done=ses.done;L_.xp=ses.xp;if(quit)L_.quit=1;
   if(L_.ev.length)LOG.push(L_);logSave();paceCache=null;syncSoon();
 }
@@ -2340,9 +2367,9 @@ const A={
   know(){const tk=cur();const s=st(tk.w.id);FLAGS.forEach(f=>s.f[f]=true);if(s.lvl===0)fsrsLearn(s,Date.now());
     const left=ses.tasks.slice(ses.i+1).filter(x=>x.w===tk.w).length;
     ses.tasks=ses.tasks.filter((x,i)=>i<=ses.i||x.w!==tk.w);ses.total=Math.max(ses.done,ses.total-left);save();toast(t('marked'));next();},
-  choose(i){if(fb)return;const tk=cur(),p=prep(tk);p.picked=i;answer(p.opts[i]===tk.w);},
+  choose(i){if(fb||tooSoon())return;const tk=cur(),p=prep(tk);p.picked=i;answer(p.opts[i]===tk.w);},
   tile(i){
-    if(fb)return;const p=prep(cur()),x=p.tiles[i];if(!x||x.used)return;
+    if(fb||tooSoon())return;const p=prep(cur()),x=p.tiles[i];if(!x||x.used)return;
     const exp=p.units[p.placed.length];
     if(x.u===exp){x.used=true;p.placed.push(x.u);if(p.placed.length===p.units.length)return answer(true);render();}
     else{p.mist++;addMastery(exp,'print',MASTERY.buildMiss);   // the letter you were looking for
@@ -2399,7 +2426,7 @@ const A={
     const ta=document.getElementById('io');if(ta)ta.value=txt;},
   expLog(){
     if(!LOG.length)return toast(t('logNone'));
-    const txt=JSON.stringify({app:'armenian-words',v:APP_VERSION,exported:new Date().toISOString(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,sessions:LOG},null,1);
+    const txt=JSON.stringify({app:'armenian-words',v:APP_VERSION,exported:new Date().toISOString(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,legend:LOG_LEGEND,sessions:LOG},null,1);
     try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='armenian-words-log-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast(t('logSaved'));}
     catch(e){try{navigator.clipboard.writeText(txt).then(()=>toast(t('logCopied')),()=>toast(t('copyField')));}catch(_){toast(t('copyField'));}
       const ta=document.getElementById('io');if(ta)ta.value=txt;}},
@@ -2675,6 +2702,17 @@ function kbReview(w,bad){const s=st(w.id);if(!s.seen)s.seen=Date.now();
   if(s.lvl>0){if(s.next<=Date.now())reviewStep(s,bad);}
   else setFlag(w,'write',!bad);}
 function kbLpm(){const n=KS.done.reduce((a,it)=>a+it.units.length,0);return KS.active>0?Math.round(n/(KS.active/60000)):0;}
+// what goes into the practice log about single keys (kept small, the log is synced):
+// miss = wrong presses per letter, slow = the 3 slowest letters (avg ms, at least 2 presses), wErr = words typed with mistakes
+function kbLogKeys(){
+  const o={},miss={},sl=[];
+  for(const u in KS.acc){const a=KS.acc[u];if(a.e)miss[u]=a.e;if(a.n>=2)sl.push([u,Math.round(a.rts/a.n)]);}
+  if(Object.keys(miss).length)o.miss=miss;
+  sl.sort((a,b)=>b[1]-a[1]);if(sl.length)o.slow=Object.fromEntries(sl.slice(0,3));
+  if(KS.mode==='word'||KS.mode==='trans'){const we={};for(const it of KS.done)if(it.totalMiss||it.revealed)we[it.w.hy]=it.revealed?-1:it.totalMiss;
+    if(Object.keys(we).length)o.wErr=we;}
+  return o;
+}
 // write the session into S — once per session
 function kbCommit(){
   if(!KS||KS.saved||KS.mode==='explore')return;KS.saved=true;
@@ -2684,8 +2722,9 @@ function kbCommit(){
   if(KS.xp){const d=today();S.xp[d]=(S.xp[d]||0)+KS.xp;noteGoal();changed=true;}
   if(KS.mode==='trans')for(const it of KS.done){kbReview(it.w,it.revealed||it.totalMiss>KB_OK_SLIPS);changed=true;}
   KS.lpm=kbLpm();
-  if(KS.done.length){const end=Date.now();LOG.push({v:APP_VERSION,kind:'kb-'+KS.mode,start:KS.start,end,min:Math.round((end-KS.start)/6000)/10,
-    planned:KS.n,done:KS.done.length,xp:KS.xp,activeMs:KS.active,lpm:KS.lpm,goal:S.goal,xpPerMin:xpPerMin()});logSave();paceCache=null;syncSoon();}
+  if(KS.done.length){const end=Date.now(),e={v:APP_VERSION,kind:'kb-'+KS.mode,start:KS.start,end,min:Math.round(KS.active/6000)/10,
+    planned:KS.n,done:KS.done.length,xp:KS.xp,activeMs:KS.active,lpm:KS.lpm,goal:S.goal,xpPerMin:Math.round(xpPerMin()*10)/10};
+    Object.assign(e,kbLogKeys());LOG.push(e);logSave();paceCache=null;syncSoon();}
   if(KS.done.length>=5&&KS.lpm>(S.kbBest||0)){S.kbBest=KS.lpm;KS.record=true;changed=true;}
   if(changed)save();
 }

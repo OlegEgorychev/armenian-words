@@ -9,6 +9,24 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.23] — 2026-12-11
+
+Fixes found by analysing the practice log of 9–11 December.
+
+### Fixed
+- **A word you have already met no longer gets the "new word" card again.** Before, a word that was not fully learned after its first lesson (for example, one mistake in *Build the word*) came back in the next daily lesson with its intro card, as if it were new. Now the intro card is shown only once per word, in the daily lesson, Brainstorm and every other training.
+- **Single-exercise trainings and Dictation show the intro card for a word you have never seen**, right before its first task (before, you could be asked to type a word you had never been shown).
+- **An accidental tap right after a new card appears is ignored.** In the letter quiz the next card comes up by itself after a right answer, so a second tap could land on the new card and count as a wrong answer (the log had an "answer" after 0.2 s). Taps on answer options and on *Build the word* tiles within 0.35 s of a new card are now ignored.
+- **The "≈N min" pace ignores cards that were left without an answer** (the session was closed on them), so they no longer make the pace look faster.
+
+### Changed
+- **Session minutes in the log are active minutes.** Word and letter trainings add up the time spent on the cards (each card capped at 1 minute); keyboard trainings use their active typing time. Before, the minutes included pauses, so a 54-second keyboard session could be logged as 2.1 minutes. The pace behind the "≈N min" hints now uses active time too.
+- **`xpPerMin` in the log is rounded to one decimal place** in every training (keyboard sessions used to write 12.618276726341909).
+
+### Added
+- **The keyboard trainer writes which keys went wrong** into the log: wrong presses per letter (`miss`), the three slowest letters (`slow`), and in the word modes the words typed with mistakes (`wErr`).
+- **The exported log carries a `legend`**, a short explanation of every session kind, task code (`wt`, `tw`, `L1`, `W` …) and field.
+
 ## [0.6.22] — 2026-12-11
 
 ### Fixed
