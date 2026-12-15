@@ -75,11 +75,11 @@ About 340 concrete words (food, animals, body, people, weather, transport, thing
 
 - The picture is shown on the new-word card, next to the translation in exercises where the translation is the question (Translation → word, Builder, Writing, Keyboard "Type the translation") and in the dictionary list.
 - Where the Armenian word is the question (Word → translation, Reading, Dictation) the picture appears only after the answer, so it never gives the answer away.
-- It can be turned off in *Dictionary → Settings → Word pictures*.
+- It can be turned off in *⚙️ Settings → Word pictures*.
 
 ## 🎨 Theme and colours (since 0.6.13)
 
-- **Theme:** the 🌗 / ☀️ / 🌙 button in the header cycles *System → Light → Dark*; also in *Dictionary → Settings → Theme*.
+- **Theme:** the 🌗 / ☀️ / 🌙 button in the header cycles *System → Light → Dark*; also in *⚙️ Settings → Theme*.
 - **Colours:** *Pastel* (default: Notion-like warm-grey paper and white cards, one orange accent, soft flat tints on big cards) or *Classic* (the original orange). Each has a light and a dark version.
 - Both settings are saved in progress and sync between devices. All colours are CSS variables on `:root`, switched by `data-theme` and `data-pal` on `<html>`.
 
@@ -172,7 +172,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 - every word has a **frequency rank** (1 = most frequent), a **part of speech** and a **level**: Top 500 / 1000 / 1500 / 2000
 - **new words come in frequency order** — the most useful words first. In Settings you can switch to "By topic"
 - **filters**: level and part of speech (nouns, verbs, adjectives, adverbs, pronouns, function words). On the home screen they sit behind one *Word set ▾* button (a bottom sheet) and apply to all exercises; the dictionary has its own filters and sorting (by frequency, A–Z, by topic). They combine with "Only words made of learned letters"
-- the Dictionary tab shows progress per level: "Top 500: 37 / 500 learned"; the home screen shows one line for the first level not finished yet
+- the Dictionary tab shows progress per level (folded block "Progress by level"): "Top 500: 37 / 500 learned"; the home screen shows one line for the first level not finished yet
 - 14 topics from the original list are kept (basics, common words, family, food, home, city, nature, animals, body, colours & qualities, time, verbs, study & work, misc); new words are in the topic "Other words"
 - **numbers** are split into 6 sets from easy to hard: *Numbers 1: 0–10*, *Numbers 2: 11–20*, *Numbers 3: tens* (30–100), *Numbers 4: big & parts* (1000, million, billion, ½, 1½, ¼), *Numbers 5: compound* (21, 25, 35, 99, 200, 500, 2000), *Numbers 6: ordinals* (1st–10th). Translations show the digit, e.g. "four (4)"
 - words appear early: with the 8 most frequent letters learned (ա ն ր ո ե ի մ ու) about 28 words are available, with 10 letters about 90, with 15 letters about 390, with 20 letters about 720
@@ -184,7 +184,7 @@ With **“Only words made of learned letters”** turned on (default), every wor
 - Transcription in Latin (English mode) or Cyrillic (Russian mode)
 - Add your own words (topic “My words”); their transcription is generated automatically
 - **Home screen order:** today's goal and streak → 🎯 Daily lesson (the one main button) → the *Word set ▾* button (a summary of the chosen topics, level and part of speech plus the word count; tap opens a bottom sheet with the filters) → exercise tiles → a compact *Progress* block (alphabet and frequency dictionary, one line each; tap to open the full card).
-- XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak only when its XP reached that day's goal. The goal of every day is kept in `S.gd` (synced), so changing the goal does not rewrite past days; days from before 0.6.21 keep the old rule (any XP). Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`. The daily goal is picked from four presets (`GOALS` in `index.html`): Easy 10 XP, Regular 20, Serious 30, Intense 50. A new user is asked on the home screen; later the goal is changed by tapping the goal ring or in Dictionary → Settings.
+- XP, daily goal and day streak 🔥: the home screen shows a goal ring (today's XP / goal, with "N XP to go — about M min"), the streak counter and the last 7 days; a day counts toward the streak only when its XP reached that day's goal. The goal of every day is kept in `S.gd` (synced), so changing the goal does not rewrite past days; days from before 0.6.21 keep the old rule (any XP). Result screens show how the session moved the goal and the streak. The minutes hint uses `XP_PER_MIN` in `index.html`. The daily goal is picked from four presets (`GOALS` in `index.html`): Easy 10 XP, Regular 20, Serious 30, Intense 50. A new user is asked on the home screen; later the goal is changed by tapping the goal ring or in ⚙️ Settings.
 - On-screen Armenian keyboard with sound hints; a physical Armenian keyboard layout also works
 - Hotkeys: `1–5` pick an option · `Enter` continue / check · `Enter` with no answer = “I don't know” (also `Shift+Enter`) · `Tab` show transcription (translation in Dictation) · `→` next letter hint · `Backspace` delete
 - Audio playback if the system has an Armenian voice (many devices don't; the button is hidden then)
@@ -218,7 +218,7 @@ python3 -m http.server
 
 ## Cloud sync
 
-Signing in is optional. Press 👤 at the top → "Sign in with Google", and progress is kept in Firebase (Firestore document `users/{uid}`) and merged across devices: every change carries a timestamp and the newer one wins, piece by piece. The practice log (Dictionary → Settings → Export practice log) is stored in the same document as a separate `log` field and joined across devices. Access rules live in [`firestore.rules`](firestore.rules) and are pasted into Firebase console → Firestore → Rules. The Firebase config in `index.html` is public by design; the rules and the authorized domain (`olegegorychev.github.io`) are what protect the data.
+Signing in is optional. Press 👤 (or ⚙️) at the top → "Sign in with Google", and progress is kept in Firebase (Firestore document `users/{uid}`) and merged across devices: every change carries a timestamp and the newer one wins, piece by piece. The practice log (⚙️ Settings → Export practice log) is stored in the same document as a separate `log` field and joined across devices. Access rules live in [`firestore.rules`](firestore.rules) and are pasted into Firebase console → Firestore → Rules. The Firebase config in `index.html` is public by design; the rules and the authorized domain (`olegegorychev.github.io`) are what protect the data.
 
 ## Version and roadmap
 

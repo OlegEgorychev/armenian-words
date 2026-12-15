@@ -9,6 +9,14 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.25] — 2026-12-15
+
+### Changed
+- **The Dictionary no longer needs long scrolling.** The word list is split into pages of 30 words with buttons *← 1 2 … 71 →* under it. *Show 30 more* adds the next 30 words to the current page, so the page gets longer and the number of pages goes down (30 → 60 → 90 words per page). Changing a filter, the sort order or the search goes back to page 1 with 30 words.
+- **The Dictionary opens on the new filter "📌 In progress"**: words you are learning, tricky words and words due for review. *All* and the other filters are still there.
+- **Settings and the account moved to their own screen**, opened by the new ⚙️ button in the top bar (👤 opens it too). Before, they sat under the whole word list.
+- *Progress by level* in the Dictionary is now a folded block, so the list starts higher on the screen.
+
 ## [0.6.24] — 2026-12-15
 
 ### Fixed
