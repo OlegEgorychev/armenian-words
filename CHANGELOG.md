@@ -9,6 +9,13 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.26] — 2026-12-15
+
+### Changed
+- **Dictionary filters fit in one row.** The ten status buttons, the level buttons and the sorting buttons are replaced by three small drop-downs: *Status* (📌 In progress by default), *Level* and *Sorting*. A drop-down that is not on its default value is highlighted. The part-of-speech filter is gone from the dictionary (it is still in the *Word set* picker for trainings).
+- **One line per word**, as in LinguaLeo: the Armenian word, status badge, transcription and translation. Tap a word to see the rest: topic, part of speech and rank, the letters it still needs, progress and the reset button. 🔊 stays on the line. On wide screens the progress dots stay visible on the line too.
+- *Progress by level* and *Add your own word* are slimmer.
+
 ## [0.6.25] — 2026-12-15
 
 ### Changed

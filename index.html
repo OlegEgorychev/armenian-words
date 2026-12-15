@@ -342,6 +342,19 @@ nav button.on{color:var(--accent-txt);font-weight:700}
 .pager button{min-width:38px;padding:7px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:14px}
 .pager button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .pager button:disabled{opacity:.35}
+.card.slim{padding:10px 14px;margin-bottom:8px}
+.card.slim>summary{font-size:15px}
+.dctl{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.dsel{flex:1 1 0;min-width:0;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.dsel.on{border-color:var(--accent);color:var(--accent-txt);font-weight:600}
+.wrow.c{padding:8px 2px;cursor:pointer}
+.wrow.c .line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.wrow.c .hy{font-size:19px}
+.wrow.c .tr{color:var(--muted);font-size:13px}
+.wrow.c.open{border-bottom:0}
+.wmore{display:flex;align-items:center;gap:10px;padding:0 2px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.wmore .grow{flex:1;min-width:0}
+@media (max-width:520px){.wrow.c .dst{display:none}.dctl{gap:6px}.dsel{font-size:13px;padding:8px 4px 8px 8px}}
 .wrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .wrow .hy{font-size:22px;font-weight:600}
 .wrow .grow{flex:1;min-width:0}
@@ -943,7 +956,7 @@ ru:{appSub:'армянские слова',goal:'Цель на сегодня',d
  posF:{noun:'Сущ.',verb:'Глаголы',adj:'Прил.',adv:'Наречия',pron:'Местоим.',func:'Служебные'},
  posN:{noun:'сущ.',verb:'глагол',adj:'прил.',adv:'наречие',pron:'местоим.',num:'числит.',adp:'предлог',conj:'союз',part:'частица',intj:'междом.'},
  fLevel:'Уровень',fPos:'Часть речи',sortBy:'Сортировка',sortRank:'По частоте',sortAz:'А–Я',sortTopic:'По темам',
- f_avail:'🔓 Доступные',f_work:'📌 В работе',shown:'Слова {0}–{1} из {2}',showMore:'Показать ещё {0}',pageOf:'стр. {0} из {1}',levelsSum:'📊 Прогресс по уровням',workEmpty:'Сейчас нет слов в работе: начни тренировку или открой «Все».',prefsT:'Настройки',prefsSub:'аккаунт и прогресс',prefsB:'Настройки',
+ f_avail:'🔓 Доступные',f_work:'📌 В работе',f_status:'Статус',lvlAllW:'Все уровни',shown:'Слова {0}–{1} из {2}',showMore:'Показать ещё {0}',pageOf:'стр. {0} из {1}',levelsSum:'📊 Прогресс по уровням',workEmpty:'Сейчас нет слов в работе: начни тренировку или открой «Все».',prefsT:'Настройки',prefsSub:'аккаунт и прогресс',prefsB:'Настройки',
  orderT:'Порядок новых слов',orderFreq:'По частоте',orderTopic:'По темам',emoT:'Картинки к словам',on:'Вкл',off:'Выкл',lookT:'Тема',look_auto:'Как в системе',look_light:'Светлая',look_dark:'Тёмная',palT:'Цвета',pal_pastel:'Пастель',pal_classic:'Классика',
  levelsT:'Частотный словарь',statsT:'Статистика',statsSub:'XP по дням, календарь, слова с ошибками',statsMini:'{0} XP за 7 дней',stCur:'Серия сейчас',stBest:'Лучшая серия',stDays:'Дней занятий',stTotal:'Всего XP',xpDaysT:'XP за 30 дней',stAvg:'≈{0} XP в день',stMet:'цель: {0} из 30',todayW:'сегодня',calT:'Календарь занятий',calAct:'{0} дн. из {1} нед.',calMore:'{0}+ XP',calNote:'Чем ярче день, тем больше XP. Нажми на день, чтобы увидеть XP. Цель сейчас {0} XP.',errT:'Слова с ошибками',errD:'Больше всего ошибок за всё время. Нажми на слово, чтобы открыть его карточку.',errNone:'Ошибок пока нет 🎉',errN:'{0} ош.',errGo:'Потренировать эти слова ({0})',errOut:'Сейчас эти слова недоступны: они вне набора слов или в них есть невыученные буквы.',back:'Назад',wdShort:['Пн','','Ср','','Пт','',''],goalQ:'Сколько заниматься в день?',goalQs:'Цель можно поменять в любой момент: нажмите на кольцо цели.',g_easy:'Лёгкий',g_normal:'Обычный',g_serious:'Серьёзный',g_intense:'Интенсив',goalMin:'≈{0} мин в день',goalCustom:'Сейчас своя цель: {0} XP. Выберите вариант, чтобы её заменить.',goalChange:'Изменить цель',progressH:'Прогресс',wordSet:'Набор слов',setAll:'все слова',setThemes:'Тем: {0}',setReset:'Сбросить',done:'Готово',wordForms:['слово','слова','слов'],setHint:'Темы, уровень и часть речи. Тренировки берут слова только из этого набора.',levelRow:'Топ {0}',levelLearned:'{0} / {1} выучено',
  sb_new:'Новое',sb_learning:'Учу',sb_hard:'Не выучено',sb_due:'Пора повторить',sb_learned:'Выучено',sb_mastered:'Закреплено',
@@ -1003,7 +1016,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
  posF:{noun:'Nouns',verb:'Verbs',adj:'Adjectives',adv:'Adverbs',pron:'Pronouns',func:'Function words'},
  posN:{noun:'noun',verb:'verb',adj:'adj.',adv:'adverb',pron:'pronoun',num:'numeral',adp:'adposition',conj:'conj.',part:'particle',intj:'interj.'},
  fLevel:'Level',fPos:'Part of speech',sortBy:'Sort',sortRank:'By frequency',sortAz:'A–Z',sortTopic:'By topic',
- f_avail:'🔓 Available',f_work:'📌 In progress',shown:'Words {0}–{1} of {2}',showMore:'Show {0} more',pageOf:'page {0} of {1}',levelsSum:'📊 Progress by level',workEmpty:'No words in progress yet: start a training or open "All".',prefsT:'Settings',prefsSub:'account & progress',prefsB:'Settings',
+ f_avail:'🔓 Available',f_work:'📌 In progress',f_status:'Status',lvlAllW:'All levels',shown:'Words {0}–{1} of {2}',showMore:'Show {0} more',pageOf:'page {0} of {1}',levelsSum:'📊 Progress by level',workEmpty:'No words in progress yet: start a training or open "All".',prefsT:'Settings',prefsSub:'account & progress',prefsB:'Settings',
  orderT:'Order of new words',orderFreq:'By frequency',orderTopic:'By topic',emoT:'Word pictures',on:'On',off:'Off',lookT:'Theme',look_auto:'System',look_light:'Light',look_dark:'Dark',palT:'Colours',pal_pastel:'Pastel',pal_classic:'Classic',
  levelsT:'Frequency dictionary',statsT:'Statistics',statsSub:'XP by day, calendar, words with mistakes',statsMini:'{0} XP in 7 days',stCur:'Current streak',stBest:'Best streak',stDays:'Days practised',stTotal:'Total XP',xpDaysT:'XP in 30 days',stAvg:'≈{0} XP a day',stMet:'goal: {0} of 30',todayW:'today',calT:'Practice calendar',calAct:'{0} days in {1} wks',calMore:'{0}+ XP',calNote:'The brighter the day, the more XP. Tap a day to see its XP. Current goal: {0} XP.',errT:'Words with mistakes',errD:'Most mistakes of all time. Tap a word to open its card.',errNone:'No mistakes yet 🎉',errN:'{0} ×',errGo:'Practise these words ({0})',errOut:'These words are not available now: they are outside the word set or have letters you have not learned yet.',back:'Back',wdShort:['Mon','','Wed','','Fri','',''],goalQ:'How much do you want to practise a day?',goalQs:'You can change the goal any time: tap the goal ring.',g_easy:'Easy',g_normal:'Regular',g_serious:'Serious',g_intense:'Intense',goalMin:'≈{0} min a day',goalCustom:'Your own goal now: {0} XP. Pick an option to replace it.',goalChange:'Change goal',progressH:'Progress',wordSet:'Word set',setAll:'all words',setThemes:'{0} topics',setReset:'Reset',done:'Done',wordForms:['word','words'],setHint:'Topics, level and part of speech. Trainings take words only from this set.',levelRow:'Top {0}',levelLearned:'{0} / {1} learned',
  sb_new:'New',sb_learning:'Learning',sb_hard:'Struggling',sb_due:'Due',sb_learned:'Learned',sb_mastered:'Mastered',
@@ -1013,7 +1026,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.25';
+const APP_VERSION='0.6.26';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1422,7 +1435,7 @@ function letterOptions(a,k){
 }
 
 const DICT_STEP=30;
-let screen='home',ses=null,fb=null,dictQ='',dictF='work',dictLvl=0,dictPos='all',dictSort='rank',dictPer=DICT_STEP,dictPage=0;
+let screen='home',ses=null,fb=null,dictQ='',dictF='work',dictLvl=0,dictSort='rank',dictPer=DICT_STEP,dictPage=0,dictOpen=null;
 
 /* Daily lesson: review that is due + the letters that unlock the most words + a few new words */
 function dailyPlan(){
@@ -2251,8 +2264,8 @@ function setupPad(tk){
 function rDict(){
   $app.innerHTML=`
   ${topBar('Բառարան',t('dictSub'))}
-  <details class="card"><summary>${t('levelsSum')}</summary><div style="margin-top:10px">${levelsCard(true)}</div></details>
-  <details class="card"><summary>${t('addWord')}</summary>
+  <details class="card slim"><summary>${t('levelsSum')}</summary><div style="margin-top:10px">${levelsCard(true)}</div></details>
+  <details class="card slim"><summary>${t('addWord')}</summary>
     <div class="form" style="margin-top:12px">
       <input id="f-hy" class="hy" placeholder="${esc(t('phHy'))}" lang="hy">
       <input id="f-ru" placeholder="${esc(t('phMean'))}">
@@ -2260,9 +2273,11 @@ function rDict(){
       <button class="btn" onclick="A.add()">${t('add')}</button>
     </div></details>
   <input class="search" placeholder="${esc(t('search'))}" value="${esc(dictQ)}" oninput="A.q(this.value)">
-  <div class="chips" style="margin-bottom:8px">${['work','all','avail',...STATUSES].map(k=>`<button class="chip ${dictF===k?'on':''}" onclick="A.f('${k}')">${t('f_'+k)}</button>`).join('')}</div>
-  ${filterChips(dictLvl,dictPos,'A.dlvl','A.dpos')}
-  <div class="flt" style="margin-bottom:8px"><span class="muted">${t('sortBy')}</span><div class="seg" style="align-self:flex-start">${[['rank','sortRank'],['alpha','sortAz'],['topic','sortTopic']].map(([k,l])=>`<button class="${dictSort===k?'on':''}" onclick="A.dsort('${k}')">${t(l)}</button>`).join('')}</div></div>
+  <div class="dctl">
+    ${dsel(t('f_status'),'A.f(this.value)',['work','all','avail',...STATUSES].map(k=>[k,t('f_'+k)]),dictF)}
+    ${dsel(t('fLevel'),'A.dlvl(+this.value)',[[0,t('lvlAllW')],...LEVELS.map(n=>[n,t('lvlTop',n)])],dictLvl)}
+    ${dsel(t('sortBy'),'A.dsort(this.value)',[['rank',t('sortRank')],['alpha',t('sortAz')],['topic',t('sortTopic')]],dictSort)}
+  </div>
   <div id="dlist"></div>
   ${navHtml()}`;
   rList();
@@ -2291,9 +2306,11 @@ function rPrefs(){
 }
 const themeIdx=th=>{if(th===MY)return 999;const i=THEMES.findIndex(x=>x.id===th);return i<0?998:i;};
 const byRank=(a,b)=>(a.rank||1e9)-(b.rank||1e9)||a.i-b.i;
+// one small drop-down in the dictionary control row
+function dsel(label,on,opts,cur){return `<select class="dsel ${opts[0][0]!==cur&&label!==t('sortBy')?'on':''}" aria-label="${esc(label)}" onchange="${on}">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;}
 function dictList(){
   const q=dictQ.toLowerCase().trim(),K=knownSet();
-  const list=allWords().filter(w=>passLvl(w,dictLvl)&&passPos(w,dictPos)
+  const list=allWords().filter(w=>passLvl(w,dictLvl)
     &&(dictF==='all'||(dictF==='avail'?wordOK(w,K):dictF==='work'?WORK.has(status(w)):status(w)===dictF))
     &&(!q||w.hy.includes(q)||MEAN(w).toLowerCase().includes(q)||TR_(w).toLowerCase().includes(q)));
   if(dictSort==='alpha')list.sort((a,b)=>a.hy.localeCompare(b.hy,'hy'));
@@ -2313,10 +2330,13 @@ function rList(){
     const right=s.lvl>0?`<span class="badge ${stt==='due'?'due':''}">${t('lvl')+' '+s.lvl}</span>`:dots(s);
     const ms=S.onlyKnown?missing(w,K):[];
     const meta=[w.th===OTHER?'':themeName(w.th),posRank(w)].filter(Boolean).join(' · ');
-    return `<div class="wrow"><div class="grow"><div><span class="hy">${esc(w.hy)}</span>${sBadge(w)}</div><small>[${esc(TR_(w))}] — ${emoIn(w)}${esc(MEAN(w))}${meta?' · '+esc(meta):''}</small>${ms.length?`<div class="lock">${t('needs')} <span class="hy">${ms.map(esc).join(' ')}</span></div>`:''}</div>${right}
-    ${hyVoice?`<button class="icon" onclick="A.say('${esc(w.hy)}')">🔊</button>`:''}
-    <button class="icon" title="${esc(t('resetT'))}" onclick="A.reset('${esc(w.id)}')">↺</button>
-    ${w.custom?`<button class="icon" title="${esc(t('delT'))}" onclick="A.del('${esc(w.id)}')">🗑</button>`:''}</div>`;}).join('')
+    const open=dictOpen===w.id,id=esc(w.id);
+    const st=`<span class="dst">${s.lvl>0?`<span class="badge ${stt==='due'?'due':''}">${t('lvl')+' '+s.lvl}</span>`:dots(s)}</span>`;
+    return `<div class="wrow c ${open?'open':''}" onclick="A.wopen('${id}')"><div class="grow line"><span class="hy">${esc(w.hy)}</span>${sBadge(w)} <span class="tr">[${esc(TR_(w))}]</span> — ${emoIn(w)}${esc(MEAN(w))}</div>${open?'':st}
+    ${hyVoice?`<button class="icon" onclick="event.stopPropagation();A.say('${id}')">🔊</button>`:''}</div>`
+    +(open?`<div class="wmore"><div class="grow"><div>${esc(MEAN(w))}</div>${meta?`<small class="muted">${esc(meta)}</small>`:''}${ms.length?`<div class="lock">${t('needs')} <span class="hy">${ms.map(esc).join(' ')}</span></div>`:''}</div>${right}
+    <button class="icon" title="${esc(t('resetT'))}" onclick="A.reset('${id}')">↺</button>
+    ${w.custom?`<button class="icon" title="${esc(t('delT'))}" onclick="A.del('${id}')">🗑</button>`:''}</div>`:'');}).join('')
     +pagerHtml(pages,all.length)
     :`<p class="muted">${dictF==='work'?t('workEmpty'):t('nothing')}</p>`);
 }
@@ -2421,9 +2441,9 @@ const A={
     if(tk.t==='build'){p.placed=p.units.slice();p.tiles.forEach(z=>z.used=true);}
     answer(false,{typed:''});},
   q(v){dictQ=v;dictPage=0;rList();},
+  wopen(id){dictOpen=dictOpen===id?null:id;rList();},
   f(k){dictF=k;dictPage=0;dictPer=DICT_STEP;render();},
   dlvl(v){dictLvl=v;dictPage=0;dictPer=DICT_STEP;render();},
-  dpos(v){dictPos=v;dictPage=0;dictPer=DICT_STEP;render();},
   dsort(v){dictSort=v;dictPage=0;dictPer=DICT_STEP;render();},
   // keep the first word of the current page in view: page 3 of 30 (words 61–90) becomes page 2 of 60 (61–120)
   more(){const first=dictPage*dictPer;dictPer+=DICT_STEP;dictPage=Math.floor(first/dictPer);rList();},
