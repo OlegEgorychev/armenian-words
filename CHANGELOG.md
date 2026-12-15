@@ -9,6 +9,11 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.24] — 2026-12-15
+
+### Fixed
+- Keyboard trainer, "Find the key": the green box around a correctly found letter no longer cuts off letters that go below the line (ք, ջ, ր, փ …) and is centred on the letter (the trailing letter-spacing used to push it to the right). The letter box has the same size before and after the answer, so the keyboard below does not jump.
+
 ## [0.6.23] — 2026-12-11
 
 Fixes found by analysing the practice log of 9–11 December.
