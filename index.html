@@ -1026,7 +1026,7 @@ en:{appSub:'Armenian words',goal:"Today's goal",dayForms:['day','days'],inARow:'
 };
 
 /* ================= STATE ================= */
-const APP_VERSION='0.6.26';
+const APP_VERSION='0.6.27';
 const KEY='hy-words-v1', DAY=864e5, IV=[0,1,3,7,14,30,60,120];
 const FLAGS=['wt','tw','read','build','write'];
 const XP={wt:1,tw:1,read:1,build:2,write:3,dict:3,L1:1,L2:1,W:2};
@@ -1549,9 +1549,12 @@ const LOG_LEGEND={
     L1:'Letter quiz',W:'Handwriting a letter'},
   fields:{w:'word or letter',tot:'ms on the card in total',ms:'ms to the first answer',ok:'1 right / 0 wrong (missing = no answer)',retry:'repeat after a mistake',
     rev:'review of a learned word',hint:'a hint was used',mode:'trace / mem (from memory)',planned:'tasks planned',done:'tasks done',
-    min:'active minutes (since 0.6.23; before: wall-clock minutes)',activeMs:'active ms',quit:'closed before the end',
+    min:'active minutes (since 0.6.23; before: wall-clock minutes)',activeMs:'active ms',quit:'closed before the end (keyboard trainings: since 0.6.27)',
     xpPerMin:'pace used for the "≈N min" hints',lpm:'letters per minute',miss:'keyboard: wrong presses per letter',
-    slow:'keyboard: 3 slowest letters, avg ms',wErr:'keyboard: words with mistakes (-1 = answer shown)',estMin:'estimated minutes',estSec:'estimated seconds'}
+    slow:'keyboard: 3 slowest letters, avg ms',wErr:'keyboard: words with mistakes (-1 = answer shown)',estMin:'estimated minutes',estSec:'estimated seconds',
+    estSecPerTask:'seconds per task used for the estimate (before 0.6.21)',ans:'the option picked on a wrong answer (since 0.6.27)',
+    v:'app version',kind:'training (see kind)',t:'task type (see t)',start:'start time, ms since 1970 (UTC)',end:'end time, ms since 1970 (UTC)',
+    ev:'tasks in the session',goal:'daily XP goal',xp:'XP earned'}
 };
 function logSave(){LOG=LOG.slice(-LOG_MAX);try{localStorage.setItem(LOG_KEY,JSON.stringify(LOG));}catch(e){}}
 function logWord(tk){const w=tk.w;return Array.isArray(w)?w[0]:(w&&w.hy)||'';}
@@ -1560,12 +1563,12 @@ function logShow(){if(ses&&ses.log)ses.tShown=Date.now();}
 // or a tap at the moment the letter quiz moves on by itself), not an answer: it is ignored.
 const TAP_GUARD_MS=350;
 function tooSoon(){return !!ses&&!!ses.tShown&&Date.now()-ses.tShown<TAP_GUARD_MS;}
-function logAnswer(tk,ok){if(!ses||!ses.log||ses.ans)return;ses.ans={ok,ms:Date.now()-ses.tShown,hint:ses.hint?1:0};}
+function logAnswer(tk,ok){if(!ses||!ses.log||ses.ans)return;ses.ans={ok,ms:Date.now()-ses.tShown,hint:ses.hint?1:0};if(!ok&&ses.pick)ses.ans.pick=ses.pick;ses.pick=null;}
 function logLeave(tk){
   if(!ses||!ses.log||!tk)return;
   const e={t:tk.t,w:logWord(tk),tot:Date.now()-ses.tShown};
   if(tk.mode)e.mode=tk.mode;if(tk.retry)e.retry=1;if(tk.rev)e.rev=1;
-  if(ses.ans){e.ok=ses.ans.ok?1:0;e.ms=ses.ans.ms;if(ses.ans.hint)e.hint=1;}
+  if(ses.ans){e.ok=ses.ans.ok?1:0;e.ms=ses.ans.ms;if(ses.ans.hint)e.hint=1;if(ses.ans.pick)e.ans=ses.ans.pick;}
   ses.log.ev.push(e);ses.ans=null;
 }
 /* ---------- Pace (for the "≈N min" hints) ----------
@@ -2415,7 +2418,8 @@ const A={
   know(){const tk=cur();const s=st(tk.w.id);FLAGS.forEach(f=>s.f[f]=true);if(s.lvl===0)fsrsLearn(s,Date.now());
     const left=ses.tasks.slice(ses.i+1).filter(x=>x.w===tk.w).length;
     ses.tasks=ses.tasks.filter((x,i)=>i<=ses.i||x.w!==tk.w);ses.total=Math.max(ses.done,ses.total-left);save();toast(t('marked'));next();},
-  choose(i){if(fb||tooSoon())return;const tk=cur(),p=prep(tk);p.picked=i;answer(p.opts[i]===tk.w);},
+  choose(i){if(fb||tooSoon())return;const tk=cur(),p=prep(tk);p.picked=i;const ok=p.opts[i]===tk.w;
+    if(!ok&&ses&&ses.log&&!ses.ans)ses.pick=logWord({w:p.opts[i]});answer(ok);},
   tile(i){
     if(fb||tooSoon())return;const p=prep(cur()),x=p.tiles[i];if(!x||x.used)return;
     const exp=p.units[p.placed.length];
@@ -2764,7 +2768,7 @@ function kbLogKeys(){
   return o;
 }
 // write the session into S — once per session
-function kbCommit(){
+function kbCommit(quit){
   if(!KS||KS.saved||KS.mode==='explore')return;KS.saved=true;
   const now=Date.now();let changed=false;
   for(const u in KS.acc){const a=KS.acc[u];if(!a.n&&!a.e)continue;const s=S.kb[u]||{n:0,e:0,rt:0,d:0},n=s.n+a.n;
@@ -2774,12 +2778,13 @@ function kbCommit(){
   KS.lpm=kbLpm();
   if(KS.done.length){const end=Date.now(),e={v:APP_VERSION,kind:'kb-'+KS.mode,start:KS.start,end,min:Math.round(KS.active/6000)/10,
     planned:KS.n,done:KS.done.length,xp:KS.xp,activeMs:KS.active,lpm:KS.lpm,goal:S.goal,xpPerMin:Math.round(xpPerMin()*10)/10};
+    if(quit&&KS.done.length<KS.n)e.quit=1;
     Object.assign(e,kbLogKeys());LOG.push(e);logSave();paceCache=null;syncSoon();}
   if(KS.done.length>=5&&KS.lpm>(S.kbBest||0)){S.kbBest=KS.lpm;KS.record=true;changed=true;}
   if(changed)save();
 }
 function kbFinish(){kbCommit();screen='kbe';render();window.scrollTo(0,0);}
-function kbQuit(){kbCommit();KS=null;kbSel=null;screen='kb';render();}
+function kbQuit(){kbCommit(true);KS=null;kbSel=null;screen='kb';render();}
 
 /* ---- on-screen keyboard (reusable) ----
    o.lab: 'all' | 'learned' | 'none' (blind) | 'heat' (stats colours); o.tgt: code to highlight; o.row: row to highlight; o.sel: selected code */

@@ -9,6 +9,17 @@ How versions move until 1.0.0 (see the roadmap in the README):
 - bug fixes bump **PATCH**;
 - **1.0.0** is released when the whole backlog is done.
 
+## [0.6.27] — 2026-12-16
+
+Fixes found by analysing the practice log of 9–16 December.
+
+### Fixed
+- **A keyboard training closed before the end is now marked `quit` in the practice log**, like the other trainings. Before, a session left at 3 of 20 looked the same as a finished one.
+
+### Added
+- **The practice log records which option you picked on a wrong answer** (`ans`) in the letter quiz and in the choice exercises (Word → translation, Translation → word, Reading). This shows which letters you really mix up (for example ժ and ջ) instead of guessing it.
+- **The log legend explains every field**, including `v`, `kind`, `t`, `start`, `end`, `ev`, `goal`, `xp` and the old `estSecPerTask`.
+
 ## [0.6.26] — 2026-12-15
 
 ### Changed
